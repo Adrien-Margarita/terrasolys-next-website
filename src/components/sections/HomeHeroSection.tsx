@@ -70,8 +70,8 @@ export default function HomeHeroSection() {
           ]}
           className="absolute size-0 overflow-hidden"
         />
-        <p className="app_home_hero_section_title text-white text-[clamp(38px,6.72vw,129px)] tracking-[clamp(-0.65px,-0.03vw,-0.19px)] leading-[1.18] lg:leading-[clamp(51px,8.13vw,156px)] text-center">
-          <span className="relative block lg:hidden mb-[-6px] overflow-hidden pt-[0.12em]">
+        <p className="app_home_hero_section_title text-white text-[clamp(38px,6.72vw,129px)] tracking-[clamp(-0.65px,-0.03vw,-0.19px)] leading-[1.22] lg:leading-[clamp(51px,8.13vw,156px)] text-center">
+          <span className="relative block lg:hidden mb-[-2px] overflow-hidden pt-[0.2em]">
             <span className="block translate-y-full">
               <span>Des </span>
               <span className="text-primary">
@@ -80,12 +80,12 @@ export default function HomeHeroSection() {
               <span>,</span>
             </span>
           </span>
-          <span className="relative block lg:hidden mb-[-6px] overflow-hidden pt-[0.12em]">
+          <span className="relative block lg:hidden mb-[-2px] overflow-hidden pt-[0.2em]">
             <span className="block translate-y-full">
               agricoles porteurs
             </span>
           </span>
-          <span className="relative block lg:hidden mb-0 overflow-hidden pt-[0.12em]">
+          <span className="relative block lg:hidden mb-0 overflow-hidden pt-[0.2em]">
             <span className="block translate-y-full">
               d&apos;énergie
             </span>
