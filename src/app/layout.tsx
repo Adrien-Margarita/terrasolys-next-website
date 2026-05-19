@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import type { CSSProperties, ReactNode } from "react";
+import constants from "@/constants";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -20,12 +22,17 @@ export const metadata: Metadata = {
 export default function RootLayout({
   children,
 }: Readonly<{
-  children: React.ReactNode;
+  children: ReactNode;
 }>) {
+  const colorVariables = Object.fromEntries(
+    Object.entries(constants.colors).map(([name, value]) => [`--${name}`, value]),
+  ) as CSSProperties;
+
   return (
     <html
-      lang="en"
+      lang="fr"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      style={colorVariables}
     >
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
