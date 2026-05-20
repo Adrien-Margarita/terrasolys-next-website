@@ -6,10 +6,10 @@ import Image from "next/image";
 import logoEnervia from "@/app/images/logo-enervia.webp";
 
 const navigation = [
-  { label: "Construction", href: "/service/construction" },
-  { label: "Toiture", href: "/service/toiture" },
-  { label: "Ombrière", href: "/service/ombriere" },
-  { label: "Panneaux au sol", href: "/service/panneaux-au-sol" },
+  { label: "Construction", href: "/services/construction-batiment-agricole-photovoltaique" },
+  { label: "Toiture", href: "/services/renovation-toiture-photovoltaique" },
+  { label: "Ombrière", href: "/services/ombriere-photovoltaique-agricole" },
+  { label: "Panneaux au sol", href: "/services/panneaux-sol-photovoltaiques" },
   { label: "Recrutement", href: "/recrutement" },
   { label: "Blog", href: "/blog" },
 ];
@@ -166,7 +166,7 @@ export default function HeaderSection() {
         ].join(" ")}
       >
         <a
-          href="#accueil"
+          href="/"
           aria-label="Accueil Enervia"
           className="group flex h-12 items-center rounded-full bg-white px-3 outline-none transition-transform duration-300 hover:scale-[1.02] focus-visible:ring-2 focus-visible:ring-primary/60"
         >
@@ -212,12 +212,12 @@ export default function HeaderSection() {
           <a
             ref={ctaRef}
             data-header-cta
-            href="#etude"
+            href="/etude"
             className="group relative hidden h-11 items-center overflow-hidden rounded-full bg-primary px-5 text-[15px] font-semibold text-white shadow-[0_12px_30px_rgba(32,65,135,0.28)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/55 sm:inline-flex"
           >
             <span className="absolute inset-0 origin-left scale-x-0 rounded-full bg-cyprus transition-transform duration-500 ease-out group-hover:scale-x-100" />
             <span className="relative z-10 transition-transform duration-300 ease-out group-hover:-translate-y-[1px]">
-              Contact
+              Étudier mon projet
             </span>
           </a>
 
@@ -270,7 +270,7 @@ export default function HeaderSection() {
           ))}
           <a
             data-mobile-link
-            href="#etude"
+            href="/contact"
             onClick={() => setIsOpen(false)}
             className="mt-2 inline-flex items-center justify-center rounded-[18px] bg-primary px-4 py-3 text-[17px] font-semibold text-white transition hover:bg-cyprus focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
           >

@@ -1,7 +1,8 @@
 import HomeHeroSection from "@/components/sections/HomeHeroSection";
-import HeaderSection from "@/components/sections/HeaderSection";
 import HomeProcessSection from "@/components/sections/HomeProcessSection";
+import HomeSolutionsSection from "@/components/sections/HomeSolutionsSection";
 import HomeStatsSection from "@/components/sections/HomeStatsSection";
+import HomeWhySection from "@/components/sections/HomeWhySection";
 
 export default function HomePage() {
   const structuredData = {
@@ -17,6 +18,8 @@ export default function HomePage() {
       "centrale photovoltaïque",
       "ombrière photovoltaïque",
       "toiture photovoltaïque",
+      "rénovation de toiture photovoltaïque",
+      "panneaux sol photovoltaïques",
     ],
     makesOffer: {
       "@type": "Offer",
@@ -24,7 +27,7 @@ export default function HomePage() {
         "@type": "Service",
         name: "Construction de bâtiments agricoles photovoltaïques",
         description:
-          "Étude, conception et accompagnement de bâtiments agricoles valorisés par la production solaire.",
+          "Étude, conception, rénovation de toiture, ombrières et panneaux au sol pour bâtiments agricoles valorisés par la production solaire.",
       },
     },
   };
@@ -35,10 +38,11 @@ export default function HomePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
-      <HeaderSection />
       <HomeHeroSection />
       <HomeStatsSection />
       <HomeProcessSection />
+      <HomeSolutionsSection />
+      <HomeWhySection />
     </>
   );
 }

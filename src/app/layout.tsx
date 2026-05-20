@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import type { CSSProperties, ReactNode } from "react";
+import HeaderSection from "@/components/sections/HeaderSection";
 import constants from "@/constants";
 import "./globals.css";
 
@@ -27,6 +28,8 @@ export const metadata: Metadata = {
     "hangar photovoltaïque agricole",
     "toiture photovoltaïque agricole",
     "ombrière photovoltaïque",
+    "rénovation toiture photovoltaïque",
+    "panneaux sol photovoltaïques",
     "centrale photovoltaïque agricole",
     "Enervia",
   ],
@@ -59,7 +62,10 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
       style={colorVariables}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <HeaderSection />
+        {children}
+      </body>
     </html>
   );
 }
