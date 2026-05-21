@@ -82,9 +82,11 @@ export default function HomeWhySection() {
         if (!root || !viewport || !track) return undefined;
 
         const getDistance = () => Math.max(0, track.scrollHeight - viewport.clientHeight);
-        const scrollLength = () => getDistance() + window.innerHeight * 0.45;
+        const scrollLength = () => getDistance() + window.innerHeight * 1.05;
         const step = 1.25;
-        const totalDuration = (reasons.length - 1) * step + 1;
+        const startHold = 0.7;
+        const endHold = 0.75;
+        const moveDuration = (reasons.length - 1) * step;
 
         gsap.set(panels, {
           opacity: 0.28,
@@ -124,17 +126,25 @@ export default function HomeWhySection() {
         });
 
         sequence.to(
-          track,
+          {},
           {
-            y: () => -getDistance(),
-            duration: totalDuration,
-            ease: "none",
+            duration: startHold,
           },
           0,
         );
 
+        sequence.to(
+          track,
+          {
+            y: () => -getDistance(),
+            duration: moveDuration,
+            ease: "none",
+          },
+          startHold,
+        );
+
         panels.forEach((panel, index) => {
-          const at = index * step;
+          const at = startHold + index * step;
           const content = panel.querySelectorAll("[data-why-reveal]");
           const marker = panel.querySelector("[data-why-marker]");
 
@@ -196,6 +206,8 @@ export default function HomeWhySection() {
               );
           }
         });
+
+        sequence.to({}, { duration: endHold });
 
         const progressTween = gsap.to(progressRef.current, {
           scaleY: 1,

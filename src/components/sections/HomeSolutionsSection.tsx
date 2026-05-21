@@ -3,8 +3,10 @@
 import React from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import batimentAgricolePhotovoltaique from "@/app/images/batiment-agricole-photovoltaique.webp";
+import batimentAgricolePhotovoltaique from "@/app/images/batiment-agricole.webp";
 import champsSolaires from "@/app/images/champs-solaires.webp";
+import ombrieresPhotovoltaique from "@/app/images/ombrieres-photovoltaique.webp";
+import renovationToiture from "@/app/images/renovation-toiture.webp";
 
 const solutions = [
   {
@@ -14,26 +16,26 @@ const solutions = [
     description:
       "Créer un bâtiment neuf pensé pour l'exploitation, dimensionné pour vos usages agricoles et valorisé par une toiture solaire.",
     image: batimentAgricolePhotovoltaique,
-    imagePosition: "center",
+    imagePosition: "bottom",
     details: ["Bâtiment neuf", "Usage agricole", "Toiture solaire"],
   },
   {
     label: "Toitures",
     href: "/services/renovation-toiture-photovoltaique",
-    title: "Rénovation de toiture agricole",
+    title: "Rénovation de toiture",
     description:
       "Sécuriser une couverture existante et transformer la toiture en surface de production photovoltaïque durable.",
-    image: batimentAgricolePhotovoltaique,
+    image: renovationToiture,
     imagePosition: "62% center",
     details: ["Rénovation", "Couverture", "Photovoltaïque"],
   },
   {
     label: "Ombrière",
     href: "/services/ombriere-photovoltaique-agricole",
-    title: "Ombrières agricoles productives",
+    title: "Ombrières photovoltaïques",
     description:
       "Protéger les zones de circulation, de stationnement ou de stockage tout en produisant une énergie locale.",
-    image: champsSolaires,
+    image: ombrieresPhotovoltaique,
     imagePosition: "center 42%",
     details: ["Protection", "Structure", "Production"],
   },
@@ -51,11 +53,14 @@ const solutions = [
 
 export default function HomeSolutionsSection() {
   const rootRef = React.useRef<HTMLElement>(null);
+  const panelsRef = React.useRef<HTMLDivElement>(null);
 
   React.useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
 
     const context = gsap.context(() => {
+      const media = gsap.matchMedia();
+
       gsap
         .timeline({
           scrollTrigger: {
@@ -91,61 +96,194 @@ export default function HomeSolutionsSection() {
           "-=0.32",
         );
 
-      gsap.utils.toArray<HTMLElement>("[data-solution-panel]").forEach((panel) => {
-        const image = panel.querySelector("[data-solution-image]");
-        const reveals = panel.querySelectorAll("[data-solution-reveal]");
-        const line = panel.querySelector("[data-solution-line]");
+      media.add("(max-width: 1023px)", () => {
+        const panelTriggers: ScrollTrigger[] = [];
 
-        gsap.fromTo(
-          image,
-          {
-            scale: 1.16,
-            yPercent: -5,
-          },
-          {
-            scale: 1,
-            yPercent: 5,
-            ease: "none",
+        gsap.utils.toArray<HTMLElement>("[data-solution-panel]").forEach((panel) => {
+          const image = panel.querySelector("[data-solution-image]");
+          const reveals = panel.querySelectorAll("[data-solution-reveal]");
+          const line = panel.querySelector("[data-solution-line]");
+
+          gsap.fromTo(
+            image,
+            {
+              scale: 1.16,
+              yPercent: -5,
+            },
+            {
+              scale: 1,
+              yPercent: 5,
+              ease: "none",
+              scrollTrigger: {
+                trigger: panel,
+                start: "top bottom",
+                end: "bottom top",
+                scrub: true,
+              },
+            },
+          );
+
+          gsap.from(reveals, {
+            y: 54,
+            opacity: 0,
+            duration: 0.72,
+            stagger: 0.075,
+            ease: "power4.out",
             scrollTrigger: {
               trigger: panel,
-              start: "top bottom",
-              end: "bottom top",
-              scrub: true,
+              start: "top 46%",
+              once: true,
             },
-          },
-        );
+          });
 
-        gsap.from(reveals, {
-          y: 54,
-          opacity: 0,
-          duration: 0.72,
-          stagger: 0.075,
-          ease: "power4.out",
+          gsap.fromTo(
+            line,
+            {
+              scaleX: 0,
+            },
+            {
+              scaleX: 1,
+              transformOrigin: "left center",
+              ease: "none",
+              scrollTrigger: {
+                trigger: panel,
+                start: "top 60%",
+                end: "bottom 70%",
+                scrub: true,
+              },
+            },
+          );
+
+          panelTriggers.push(
+            ...ScrollTrigger.getAll().filter((trigger) => trigger.trigger === panel),
+          );
+        });
+
+        return () => panelTriggers.forEach((trigger) => trigger.kill());
+      });
+
+      media.add("(min-width: 1024px)", () => {
+        if (!panelsRef.current) return undefined;
+
+        const panels = gsap.utils.toArray<HTMLElement>("[data-solution-panel]");
+        const timeline = gsap.timeline({
           scrollTrigger: {
-            trigger: panel,
-            start: "top 46%",
-            once: true,
+            trigger: panelsRef.current,
+            start: "top top",
+            end: () => `+=${window.innerHeight * (solutions.length - 1) * 1.75}`,
+            pin: true,
+            scrub: 0.85,
+            anticipatePin: 1,
+            invalidateOnRefresh: true,
+            snap: {
+              snapTo: "labels",
+              duration: { min: 0.32, max: 0.62 },
+              delay: 0.12,
+              ease: "power2.out",
+              inertia: false,
+            },
           },
         });
 
-        gsap.fromTo(
-          line,
-          {
-            scaleX: 0,
-          },
-          {
-            scaleX: 1,
+        panels.forEach((panel, index) => {
+          const image = panel.querySelector("[data-solution-image]");
+          const reveals = panel.querySelectorAll("[data-solution-reveal]");
+          const line = panel.querySelector("[data-solution-line]");
+
+          gsap.set(panel, {
+            autoAlpha: index === 0 ? 1 : 0,
+            yPercent: index === 0 ? 0 : 100,
+            zIndex: index + 1,
+          });
+          gsap.set(image, {
+            scale: index === 0 ? 1 : 1.12,
+            yPercent: index === 0 ? 0 : -3,
+          });
+          gsap.set(reveals, {
+            autoAlpha: index === 0 ? 1 : 0,
+            y: index === 0 ? 0 : 42,
+          });
+          gsap.set(line, {
+            scaleX: index === 0 ? 1 : 0,
             transformOrigin: "left center",
-            ease: "none",
-            scrollTrigger: {
-              trigger: panel,
-              start: "top 60%",
-              end: "bottom 70%",
-              scrub: true,
-            },
-          },
-        );
+          });
+        });
+
+        timeline.addLabel("panel-0").to({}, { duration: 1.25 });
+
+        panels.slice(1).forEach((panel, index) => {
+          const previousPanel = panels[index];
+          const image = panel.querySelector("[data-solution-image]");
+          const reveals = panel.querySelectorAll("[data-solution-reveal]");
+          const line = panel.querySelector("[data-solution-line]");
+
+          timeline
+            .to(
+              previousPanel,
+              {
+                yPercent: -18,
+                autoAlpha: 0,
+                duration: 0.72,
+                ease: "power3.inOut",
+              },
+              ">",
+            )
+            .fromTo(
+              panel,
+              {
+                yPercent: 100,
+                autoAlpha: 1,
+              },
+              {
+                yPercent: 0,
+                autoAlpha: 1,
+                duration: 0.72,
+                ease: "power3.inOut",
+              },
+              "<",
+            )
+            .fromTo(
+              image,
+              {
+                scale: 1.14,
+                yPercent: -4,
+              },
+              {
+                scale: 1,
+                yPercent: 0,
+                duration: 0.96,
+                ease: "power2.out",
+              },
+              "<",
+            )
+            .to(
+              reveals,
+              {
+                y: 0,
+                autoAlpha: 1,
+                duration: 0.46,
+                stagger: 0.045,
+                ease: "power3.out",
+              },
+              "<0.26",
+            )
+            .to(
+              line,
+              {
+                scaleX: 1,
+                duration: 0.44,
+                ease: "power2.out",
+              },
+              "<0.14",
+            )
+            .addLabel(`panel-${index + 1}`)
+            .to({}, { duration: index === panels.length - 2 ? 0.72 : 0.38 });
+        });
+
+        return () => timeline.kill();
       });
+
+      return () => media.revert();
     }, rootRef);
 
     return () => context.revert();
@@ -198,12 +336,12 @@ export default function HomeSolutionsSection() {
         </div>
       </div>
 
-      <div>
+      <div ref={panelsRef} className="lg:relative lg:h-screen lg:overflow-hidden">
         {solutions.map((solution, index) => (
           <article
             data-solution-panel
             key={solution.label}
-            className="sticky top-0 flex min-h-screen items-center overflow-hidden px-[19px] py-[104px] md:px-[64px]"
+            className="sticky top-0 flex min-h-screen items-center overflow-hidden px-[19px] py-[104px] md:px-[64px] lg:absolute lg:inset-0 lg:py-[96px]"
           >
             <div
               data-solution-image

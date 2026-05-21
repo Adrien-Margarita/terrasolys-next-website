@@ -99,7 +99,7 @@ export default function HomeProcessSection() {
         if (!root || !viewport || !track || !progress) return undefined;
 
         const getDistance = () => Math.max(0, track.scrollWidth - viewport.clientWidth);
-        const getScrollLength = () => getDistance() + window.innerHeight * 0.35;
+        const getScrollLength = () => getDistance() + window.innerHeight * 1.25;
 
         gsap.set("[data-process-card]", {
           y: 72,
@@ -107,9 +107,7 @@ export default function HomeProcessSection() {
           rotate: 1.5,
         });
 
-        const horizontalTween = gsap.to(track, {
-          x: () => -getDistance(),
-          ease: "none",
+        const horizontalTimeline = gsap.timeline({
           scrollTrigger: {
             trigger: root,
             start: "top top",
@@ -121,6 +119,15 @@ export default function HomeProcessSection() {
             invalidateOnRefresh: true,
           },
         });
+
+        horizontalTimeline
+          .to({}, { duration: 0.18 })
+          .to(track, {
+            x: () => -getDistance(),
+            duration: 0.6,
+            ease: "none",
+          })
+          .to({}, { duration: 0.22 });
 
         gsap.to(progress, {
           scaleX: 1,
@@ -152,7 +159,7 @@ export default function HomeProcessSection() {
         ScrollTrigger.refresh();
 
         return () => {
-          horizontalTween.kill();
+          horizontalTimeline.kill();
         };
       });
 

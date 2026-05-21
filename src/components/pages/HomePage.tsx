@@ -1,8 +1,11 @@
 import HomeHeroSection from "@/components/sections/HomeHeroSection";
+import HomeFinalCtaSection from "@/components/sections/HomeFinalCtaSection";
+import HomeFaqSection from "@/components/sections/HomeFaqSection";
 import HomeProcessSection from "@/components/sections/HomeProcessSection";
 import HomeSolutionsSection from "@/components/sections/HomeSolutionsSection";
 import HomeStatsSection from "@/components/sections/HomeStatsSection";
 import HomeWhySection from "@/components/sections/HomeWhySection";
+import { faqItems } from "@/components/sections/homeFaqData";
 
 export default function HomePage() {
   const structuredData = {
@@ -31,6 +34,18 @@ export default function HomePage() {
       },
     },
   };
+  const faqStructuredData = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqItems.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.answer,
+      },
+    })),
+  };
 
   return (
     <>
@@ -38,11 +53,17 @@ export default function HomePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqStructuredData) }}
+      />
       <HomeHeroSection />
       <HomeStatsSection />
       <HomeProcessSection />
       <HomeSolutionsSection />
       <HomeWhySection />
+      <HomeFaqSection />
+      <HomeFinalCtaSection />
     </>
   );
 }

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import type { CSSProperties, ReactNode } from "react";
+import FooterSection from "@/components/sections/FooterSection";
 import HeaderSection from "@/components/sections/HeaderSection";
 import constants from "@/constants";
 import "./globals.css";
@@ -64,7 +65,8 @@ export default function RootLayout({
     >
       <body className="min-h-full flex flex-col">
         <HeaderSection />
-        {children}
+        <div className="flex-1">{children}</div>
+        <FooterSection />
       </body>
     </html>
   );

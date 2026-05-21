@@ -212,12 +212,12 @@ export default function HeaderSection() {
           <a
             ref={ctaRef}
             data-header-cta
-            href="/etude"
+            href="/contact"
             className="group relative hidden h-11 items-center overflow-hidden rounded-full bg-primary px-5 text-[15px] font-semibold text-white shadow-[0_12px_30px_rgba(32,65,135,0.28)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/55 sm:inline-flex"
           >
             <span className="absolute inset-0 origin-left scale-x-0 rounded-full bg-cyprus transition-transform duration-500 ease-out group-hover:scale-x-100" />
             <span className="relative z-10 transition-transform duration-300 ease-out group-hover:-translate-y-[1px]">
-              Étudier mon projet
+              Contact
             </span>
           </a>
 
