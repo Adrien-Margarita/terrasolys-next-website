@@ -10,6 +10,7 @@ const projectTypes = [
   "Rénovation toiture",
   "Ombrière",
   "Panneaux au sol",
+  "Autre",
 ];
 
 const contactSteps = [
@@ -126,6 +127,42 @@ export default function ContactPage() {
           once: true,
         },
       });
+
+      gsap
+        .timeline({
+          scrollTrigger: {
+            trigger: "[data-contact-method]",
+            start: "top 68%",
+            once: true,
+          },
+          defaults: {
+            ease: "power3.out",
+          },
+        })
+        .from("[data-contact-method-eyebrow]", {
+          y: 18,
+          opacity: 0,
+          duration: 0.5,
+        })
+        .from(
+          "[data-contact-method-title-line] > span",
+          {
+            yPercent: 105,
+            duration: 0.76,
+            stagger: 0.08,
+          },
+          "-=0.12",
+        )
+        .from(
+          "[data-contact-method-visual]",
+          {
+            y: 46,
+            opacity: 0,
+            scale: 0.97,
+            duration: 0.68,
+          },
+          "-=0.38",
+        );
     }, rootRef);
 
     return () => context.revert();
@@ -149,7 +186,7 @@ export default function ContactPage() {
         <div className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-cyprus to-transparent" />
         <div className="absolute inset-0 bg-[linear-gradient(125deg,rgba(108,141,214,0.32)_0%,transparent_34%,rgba(255,255,255,0.08)_70%,transparent_100%)]" />
 
-        <div className="relative z-10 mx-auto grid min-h-[calc(100vh-220px)] w-[1524px] max-w-full gap-12 lg:grid-cols-[minmax(0,0.92fr)_minmax(430px,0.5fr)] lg:items-end lg:gap-20">
+        <div className="relative z-10 mx-auto grid min-h-[calc(100vh-220px)] w-[1524px] max-w-full gap-12 lg:grid-cols-[minmax(0,0.82fr)_minmax(560px,0.62fr)] lg:items-center lg:gap-16 xl:gap-24">
           <div className="max-w-[980px]">
             <p
               data-contact-kicker
@@ -157,16 +194,16 @@ export default function ContactPage() {
             >
               Contact Enervia
             </p>
-            <h1 className="text-[clamp(52px,7.2vw,146px)] font-semibold leading-[0.92] tracking-[clamp(-0.7px,-0.045vw,-0.25px)]">
+            <h1 className="text-[clamp(52px,7.2vw,146px)] font-semibold leading-[1.01] tracking-[clamp(-0.7px,-0.045vw,-0.25px)]">
               <span
                 data-contact-title-line
-                className="relative block overflow-hidden pb-[0.11em]"
+                className="relative block overflow-hidden pb-[0.16em]"
               >
                 <span className="block">Parlons de votre</span>
               </span>
               <span
                 data-contact-title-line
-                className="relative block overflow-hidden pb-[0.11em]"
+                className="relative block overflow-hidden pb-[0.16em]"
               >
                 <span className="block">
                   projet <span className="text-primary">agricole</span>
@@ -205,25 +242,25 @@ export default function ContactPage() {
           <form
             data-contact-form
             onSubmit={(event) => event.preventDefault()}
-            className="relative overflow-hidden rounded-[18px] bg-white p-5 text-cyprus shadow-[0_34px_100px_rgba(0,0,0,0.28)] md:p-7"
+            className="relative box-border w-full overflow-hidden rounded-[18px] bg-white p-6 text-cyprus shadow-[0_34px_100px_rgba(0,0,0,0.28)] md:p-9 lg:justify-self-end lg:p-10 xl:p-12"
           >
             <div className="absolute inset-x-0 top-0 h-2 bg-primary" />
-            <div className="mb-7 border-b border-cyprus/10 pb-6">
+            <div className="mb-8 border-b border-cyprus/10 pb-7">
               <p className="text-[13px] font-semibold uppercase tracking-[0.16em] text-primary">
                 Demande d'étude
               </p>
-              <h2 className="mt-4 text-[clamp(30px,2.6vw,48px)] font-semibold leading-[1] tracking-[-0.045em]">
+              <h2 className="mt-4 max-w-[520px] text-[clamp(30px,2.6vw,48px)] font-semibold leading-[1] tracking-[-0.045em]">
                 Dites-nous où commence le projet.
               </h2>
             </div>
 
-            <div className="grid gap-4 md:grid-cols-2">
+            <div className="grid gap-5 md:grid-cols-2 md:gap-x-7 md:gap-y-6">
               <label className="grid gap-2">
                 <span className="text-[14px] font-semibold text-cyprus/70">Nom</span>
                 <input
                   name="name"
                   type="text"
-                  className="h-12 rounded-[10px] border border-cyprus/10 bg-mist px-4 outline-none transition focus:border-primary focus:bg-white"
+                  className="h-[52px] min-h-[52px] rounded-[10px] border border-cyprus/10 bg-mist px-4 text-[16px] outline-none transition focus:border-primary focus:bg-white"
                 />
               </label>
               <label className="grid gap-2">
@@ -231,7 +268,7 @@ export default function ContactPage() {
                 <input
                   name="phone"
                   type="tel"
-                  className="h-12 rounded-[10px] border border-cyprus/10 bg-mist px-4 outline-none transition focus:border-primary focus:bg-white"
+                  className="h-[52px] min-h-[52px] rounded-[10px] border border-cyprus/10 bg-mist px-4 text-[16px] outline-none transition focus:border-primary focus:bg-white"
                 />
               </label>
               <label className="grid gap-2 md:col-span-2">
@@ -239,14 +276,14 @@ export default function ContactPage() {
                 <input
                   name="email"
                   type="email"
-                  className="h-12 rounded-[10px] border border-cyprus/10 bg-mist px-4 outline-none transition focus:border-primary focus:bg-white"
+                  className="h-[52px] min-h-[52px] rounded-[10px] border border-cyprus/10 bg-mist px-4 text-[16px] outline-none transition focus:border-primary focus:bg-white"
                 />
               </label>
               <label className="grid gap-2 md:col-span-2">
                 <span className="text-[14px] font-semibold text-cyprus/70">Type de projet</span>
                 <select
                   name="projectType"
-                  className="h-12 rounded-[10px] border border-cyprus/10 bg-mist px-4 outline-none transition focus:border-primary focus:bg-white"
+                  className="h-[52px] min-h-[52px] rounded-[10px] border border-cyprus/10 bg-mist px-4 text-[16px] outline-none transition focus:border-primary focus:bg-white"
                   defaultValue=""
                 >
                   <option value="" disabled>
@@ -261,20 +298,26 @@ export default function ContactPage() {
                 <span className="text-[14px] font-semibold text-cyprus/70">Message</span>
                 <textarea
                   name="message"
-                  rows={5}
-                  className="resize-none rounded-[10px] border border-cyprus/10 bg-mist px-4 py-3 outline-none transition focus:border-primary focus:bg-white"
+                  rows={6}
+                  className="resize-none rounded-[10px] border border-cyprus/10 bg-mist px-4 py-4 text-[16px] outline-none transition focus:border-primary focus:bg-white"
                   placeholder="Localisation, surface, bâtiment existant ou à construire, contraintes particulières..."
                 />
               </label>
             </div>
 
-            <button
-              type="submit"
-              className="group relative mt-6 inline-flex h-12 items-center overflow-hidden rounded-full bg-cyprus px-6 text-[16px] font-semibold text-white transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-            >
-              <span className="absolute inset-0 origin-left scale-x-0 bg-primary transition-transform duration-500 ease-out group-hover:scale-x-100" />
-              <span className="relative">Envoyer ma demande</span>
-            </button>
+            <div className="mt-7 flex flex-col gap-4 border-t border-cyprus/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
+              <p className="max-w-[330px] text-[14px] leading-[1.45] text-cyprus/54">
+                Les informations transmises servent uniquement à qualifier la
+                faisabilité de votre demande.
+              </p>
+              <button
+                type="submit"
+                className="group relative inline-flex h-12 shrink-0 items-center justify-center overflow-hidden rounded-full bg-cyprus px-6 text-[16px] font-semibold text-white transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              >
+                <span className="absolute inset-0 origin-left scale-x-0 bg-primary transition-transform duration-500 ease-out group-hover:scale-x-100" />
+                <span className="relative">Envoyer ma demande</span>
+              </button>
+            </div>
           </form>
         </div>
       </section>
@@ -285,7 +328,10 @@ export default function ContactPage() {
       >
         <div className="absolute inset-x-0 top-0 h-px bg-cyprus/10" />
         <div className="mx-auto grid w-[1524px] max-w-full gap-12 lg:grid-cols-[minmax(360px,0.46fr)_minmax(0,1fr)] lg:items-center lg:gap-20">
-          <div className="relative min-h-[520px] overflow-hidden rounded-[18px] bg-cyprus">
+          <div
+            data-contact-method-visual
+            className="relative min-h-[520px] overflow-hidden rounded-[18px] bg-cyprus"
+          >
             <div
               ref={imageRef}
               className="absolute inset-0 bg-cover bg-center opacity-80 will-change-transform"
@@ -303,11 +349,27 @@ export default function ContactPage() {
           </div>
 
           <div>
-            <p className="mb-6 text-[15px] font-medium uppercase tracking-[0.22em] text-primary">
+            <p
+              data-contact-method-eyebrow
+              className="mb-6 text-[15px] font-medium uppercase tracking-[0.22em] text-primary"
+            >
               Méthode
             </p>
-            <h2 className="max-w-[980px] text-[clamp(42px,5.2vw,92px)] font-semibold leading-[0.98] tracking-[clamp(-0.6px,-0.04vw,-0.2px)]">
-              Une prise de contact orientée décision.
+            <h2 className="max-w-[980px] text-[clamp(42px,5.2vw,92px)] font-semibold leading-[1.02] tracking-[clamp(-0.6px,-0.04vw,-0.2px)]">
+              <span
+                data-contact-method-title-line
+                className="relative block overflow-hidden pb-[0.1em]"
+              >
+                <span className="block">Une prise de contact</span>
+              </span>
+              <span
+                data-contact-method-title-line
+                className="relative block overflow-hidden pb-[0.1em]"
+              >
+                <span className="block">
+                  orientée <span className="text-primary">décision</span>.
+                </span>
+              </span>
             </h2>
             <div className="mt-10 grid gap-4">
               {contactSteps.map((step, index) => (

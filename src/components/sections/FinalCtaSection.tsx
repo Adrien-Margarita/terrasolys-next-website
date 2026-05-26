@@ -5,7 +5,25 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import batimentAgricolePhotovoltaique from "@/app/images/batiment-agricole-photovoltaique.webp";
 
-export default function HomeFinalCtaSection() {
+type FinalCtaSectionProps = {
+  kicker?: string;
+  titleFirstLine?: string;
+  titleSecondLine?: string;
+  titleHighlight?: string;
+  copy?: string;
+  href?: string;
+  buttonLabel?: string;
+};
+
+export default function FinalCtaSection({
+  kicker = "Lancer une étude",
+  titleFirstLine = "Parlons de votre",
+  titleSecondLine = "bâtiment",
+  titleHighlight = "agricole",
+  copy = "Une toiture à rénover, un bâtiment à construire, une ombrière ou un terrain à valoriser ? Enervia vous aide à identifier la bonne solution photovoltaïque.",
+  href = "/contact",
+  buttonLabel = "Étudier mon projet",
+}: FinalCtaSectionProps) {
   const rootRef = React.useRef<HTMLElement>(null);
   const imageRef = React.useRef<HTMLDivElement>(null);
   const ctaRef = React.useRef<HTMLAnchorElement>(null);
@@ -137,7 +155,7 @@ export default function HomeFinalCtaSection() {
           data-final-kicker
           className="mb-6 text-[15px] font-medium uppercase tracking-[0.22em] text-white/62"
         >
-          Lancer une étude
+          {kicker}
         </p>
         <h2
           id="final-cta-title"
@@ -147,14 +165,14 @@ export default function HomeFinalCtaSection() {
             data-final-title-line
             className="relative block overflow-hidden pb-[0.1em]"
           >
-            <span className="block">Parlons de votre</span>
+            <span className="block">{titleFirstLine}</span>
           </span>
           <span
             data-final-title-line
             className="relative block overflow-hidden pb-[0.1em]"
           >
             <span className="block">
-              bâtiment <span className="text-primary">agricole</span>
+              {titleSecondLine} <span className="text-primary">{titleHighlight}</span>
             </span>
           </span>
         </h2>
@@ -162,19 +180,17 @@ export default function HomeFinalCtaSection() {
           data-final-copy
           className="mt-8 max-w-[740px] text-[clamp(20px,1.55vw,30px)] leading-[1.38] text-white/74"
         >
-          Une toiture à rénover, un bâtiment à construire, une ombrière ou un
-          terrain à valoriser ? Enervia vous aide à identifier la bonne solution
-          photovoltaïque.
+          {copy}
         </p>
         <a
           ref={ctaRef}
           data-final-cta
-          href="/contact"
-          className="group relative mt-10 inline-flex h-13 items-center overflow-hidden rounded-full bg-primary px-7 py-4 text-[17px] font-semibold text-white shadow-[0_18px_48px_rgba(32,65,135,0.36)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
+          href={href}
+          className="group relative mt-10 inline-flex min-h-[52px] items-center overflow-hidden rounded-full bg-primary px-7 py-4 text-[17px] font-semibold text-white shadow-[0_18px_48px_rgba(32,65,135,0.36)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
         >
           <span className="absolute inset-0 origin-left scale-x-0 rounded-full bg-white transition-transform duration-500 ease-out group-hover:scale-x-100" />
           <span className="relative z-10 transition-colors duration-300 group-hover:text-cyprus">
-            Étudier mon projet
+            {buttonLabel}
           </span>
         </a>
       </div>

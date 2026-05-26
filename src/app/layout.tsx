@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import type { CSSProperties, ReactNode } from "react";
+import PageTransition from "@/components/layout/PageTransition";
 import FooterSection from "@/components/sections/FooterSection";
 import HeaderSection from "@/components/sections/HeaderSection";
 import constants from "@/constants";
@@ -65,7 +66,9 @@ export default function RootLayout({
     >
       <body className="min-h-full flex flex-col">
         <HeaderSection />
-        <div className="flex-1">{children}</div>
+        <div className="flex-1">
+          <PageTransition>{children}</PageTransition>
+        </div>
         <FooterSection />
       </body>
     </html>

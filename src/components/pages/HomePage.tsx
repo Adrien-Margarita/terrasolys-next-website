@@ -1,5 +1,5 @@
 import HomeHeroSection from "@/components/sections/HomeHeroSection";
-import HomeFinalCtaSection from "@/components/sections/HomeFinalCtaSection";
+import FinalCtaSection from "@/components/sections/FinalCtaSection";
 import HomeFaqSection from "@/components/sections/HomeFaqSection";
 import HomeProcessSection from "@/components/sections/HomeProcessSection";
 import HomeSolutionsSection from "@/components/sections/HomeSolutionsSection";
@@ -63,7 +63,7 @@ export default function HomePage() {
       <HomeSolutionsSection />
       <HomeWhySection />
       <HomeFaqSection />
-      <HomeFinalCtaSection />
+      <FinalCtaSection />
     </>
   );
 }

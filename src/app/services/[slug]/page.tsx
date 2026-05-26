@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import ConstructionServicePage from "@/components/pages/ConstructionServicePage";
+import { constructionServiceFaqItems } from "@/components/sections/construction-service/constructionServiceData";
 import { getService, services } from "../data";
 
 type Props = {
@@ -23,6 +25,30 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return {};
   }
 
+  if (slug === "construction-batiment-agricole-photovoltaique") {
+    return {
+      title: "Construction bâtiment agricole photovoltaïque",
+      description:
+        "Enervia accompagne la construction de bâtiments agricoles photovoltaïques, hangars agricoles solaires et toitures productives pour les exploitations agricoles en France.",
+      keywords: [
+        "Enervia",
+        "construction bâtiment agricole photovoltaïque",
+        "bâtiment agricole photovoltaïque",
+        "hangar agricole photovoltaïque",
+        "hangar agricole solaire",
+        "construction bâtiment agricole",
+        "bâtiment agricole solaire",
+        "toiture photovoltaïque agricole",
+      ],
+      openGraph: {
+        title: "Construction de bâtiment agricole photovoltaïque | Enervia",
+        description:
+          "Construire un bâtiment agricole utile à l'exploitation et valorisé par une toiture photovoltaïque avec Enervia.",
+        type: "website",
+      },
+    };
+  }
+
   return {
     title: service.title,
     description: service.description,
@@ -35,6 +61,56 @@ export default async function ServicePage({ params }: Props) {
 
   if (!service) {
     notFound();
+  }
+
+  if (slug === "construction-batiment-agricole-photovoltaique") {
+    const serviceStructuredData = {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      name: "Construction de bâtiment agricole photovoltaïque",
+      alternateName: [
+        "Hangar agricole photovoltaïque",
+        "Bâtiment agricole solaire",
+        "Construction de hangar agricole solaire",
+      ],
+      provider: {
+        "@type": "Organization",
+        name: "Enervia",
+      },
+      areaServed: "France",
+      serviceType: "Construction de bâtiments agricoles photovoltaïques",
+      description:
+        "Enervia accompagne les exploitations agricoles dans la construction de bâtiments agricoles photovoltaïques utiles, durables et adaptés aux usages agricoles.",
+      keywords:
+        "Enervia, bâtiment agricole photovoltaïque, hangar agricole photovoltaïque, construction bâtiment agricole, hangar agricole solaire",
+    };
+
+    const faqStructuredData = {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: constructionServiceFaqItems.map((item) => ({
+        "@type": "Question",
+        name: item.question,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: item.answer,
+        },
+      })),
+    };
+
+    return (
+      <>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceStructuredData) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqStructuredData) }}
+        />
+        <ConstructionServicePage />
+      </>
+    );
   }
 
   return (
