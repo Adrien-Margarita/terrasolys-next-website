@@ -12,8 +12,8 @@ const serviceLinks = [
     href: "/services/renovation-toiture-photovoltaique",
   },
   {
-    label: "Ombrière agricole",
-    href: "/services/ombriere-photovoltaique-agricole",
+    label: "Ombrière photovoltaïque",
+    href: "/services/ombriere-photovoltaique",
   },
   {
     label: "Panneaux au sol",

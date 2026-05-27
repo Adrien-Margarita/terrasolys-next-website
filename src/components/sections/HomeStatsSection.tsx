@@ -41,6 +41,7 @@ export default function HomeStatsSection() {
     gsap.registerPlugin(ScrollTrigger);
 
     const context = gsap.context(() => {
+      const media = gsap.matchMedia();
       const statValues = gsap.utils.toArray<HTMLElement>("[data-stat-value]");
 
       gsap
@@ -132,6 +133,21 @@ export default function HomeStatsSection() {
           },
         },
       );
+
+      media.add("(min-width: 1024px)", () => {
+        const trigger = ScrollTrigger.create({
+          trigger: rootRef.current,
+          start: "top top",
+          end: "+=55%",
+          pin: true,
+          pinSpacing: true,
+          anticipatePin: 1,
+        });
+
+        return () => trigger.kill();
+      });
+
+      return () => media.revert();
     }, rootRef);
 
     return () => context.revert();
@@ -212,8 +228,8 @@ export default function HomeStatsSection() {
             data-stats-copy
             className="mt-7 max-w-[660px] text-[clamp(19px,1.35vw,26px)] leading-[1.35] text-white/78"
           >
-            Enervia imagine des bâtiments agricoles qui répondent d'abord aux
-            usages de l'exploitation, puis valorisent leur toiture par la
+            Enervia imagine des bâtiments agricoles qui répondent d&apos;abord aux
+            usages de l&apos;exploitation, puis valorisent leur toiture par la
             production photovoltaïque.
           </p>
           <a

@@ -31,10 +31,10 @@ const solutions = [
   },
   {
     label: "Ombrière",
-    href: "/services/ombriere-photovoltaique-agricole",
+    href: "/services/ombriere-photovoltaique",
     title: "Ombrières photovoltaïques",
     description:
-      "Protéger les zones de circulation, de stationnement ou de stockage tout en produisant une énergie locale.",
+      "Couvrir parkings, zones de circulation, aires de stockage ou espaces agricoles tout en produisant une énergie locale.",
     image: ombrieresPhotovoltaique,
     imagePosition: "center 42%",
     details: ["Protection", "Structure", "Production"],

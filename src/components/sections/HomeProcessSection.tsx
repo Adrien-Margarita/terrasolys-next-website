@@ -227,7 +227,7 @@ export default function HomeProcessSection() {
       ref={rootRef}
       id="processus"
       aria-labelledby="process-title"
-      className="relative isolate overflow-hidden bg-cyprus px-[19px] py-[112px] text-white md:px-[64px] md:py-[140px] lg:flex lg:min-h-screen lg:items-center lg:py-[72px]"
+      className="relative isolate overflow-hidden bg-cyprus px-[19px] py-[112px] text-white md:px-[64px] md:py-[140px] lg:flex lg:min-h-screen lg:items-center lg:py-[48px]"
     >
       <div
         ref={imageRef}
@@ -245,7 +245,7 @@ export default function HomeProcessSection() {
       />
 
       <div className="relative z-10 mx-auto w-[1524px] max-w-full">
-        <div className="max-w-[900px] lg:translate-y-8">
+        <div className="max-w-[900px]">
           <p
             data-process-eyebrow
             className="mb-5 text-[15px] font-medium uppercase tracking-[0.22em] text-white/70"
@@ -254,7 +254,7 @@ export default function HomeProcessSection() {
           </p>
           <h2
             id="process-title"
-            className="text-[clamp(42px,5.2vw,92px)] leading-[1.02] tracking-[clamp(-0.5px,-0.03vw,-0.2px)] text-white"
+            className="text-[clamp(42px,4.7vw,82px)] leading-[1.02] tracking-[clamp(-0.5px,-0.03vw,-0.2px)] text-white"
           >
             <span
               data-process-title-line
@@ -273,17 +273,17 @@ export default function HomeProcessSection() {
           </h2>
           <p
             data-process-copy
-            className="mt-6 max-w-[720px] text-[clamp(19px,1.35vw,24px)] leading-[1.35] text-white/74"
+            className="mt-4 max-w-[720px] text-[clamp(18px,1.2vw,22px)] leading-[1.34] text-white/74"
           >
             Chaque projet de bâtiment agricole photovoltaïque avance par étapes
-            claires, depuis l'analyse du besoin jusqu'à la mise en service de
-            l'installation solaire.
+            claires, depuis l&apos;analyse du besoin jusqu&apos;à la mise en service de
+            l&apos;installation solaire.
           </p>
         </div>
 
         <div
           ref={viewportRef}
-          className="mt-12 overflow-visible lg:mt-14 lg:w-full lg:overflow-hidden"
+          className="mt-10 overflow-visible lg:mt-9 lg:w-full lg:overflow-hidden"
         >
           <div
             ref={trackRef}
@@ -294,20 +294,20 @@ export default function HomeProcessSection() {
               <article
                 data-process-card
                 key={step.number}
-                className="group relative min-h-[340px] overflow-hidden rounded-[20px] border border-white/16 bg-white/92 p-6 text-cyprus shadow-[0_24px_70px_rgba(0,0,0,0.16)] backdrop-blur-md lg:min-h-[330px] lg:w-[400px] lg:p-6"
+                className="group relative min-h-[340px] overflow-hidden rounded-[20px] border border-white/16 bg-white/92 p-6 text-cyprus shadow-[0_24px_70px_rgba(0,0,0,0.16)] backdrop-blur-md lg:min-h-[285px] lg:w-[388px] lg:p-5"
               >
                 <div className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-primary transition-transform duration-500 group-hover:scale-x-100" />
-                <p className="text-[72px] font-semibold leading-none tracking-[-0.08em] text-primary/12 lg:text-[92px]">
+                <p className="text-[72px] font-semibold leading-none tracking-[-0.08em] text-primary/12 lg:text-[78px]">
                   {step.number}
                 </p>
-                <div className="mt-7">
+                <div className="mt-5">
                   <p className="mb-3 text-[14px] font-semibold uppercase tracking-[0.16em] text-primary">
                     {step.eyebrow}
                   </p>
                   <h3 className="max-w-[320px] text-[clamp(27px,2vw,36px)] font-semibold leading-[1.05] tracking-[-0.03em] text-cyprus">
                     {step.title}
                   </h3>
-                  <p className="mt-4 text-[16px] leading-[1.45] text-cyprus/68">
+                  <p className="mt-3 text-[15px] leading-[1.42] text-cyprus/68">
                     {step.description}
                   </p>
                 </div>
@@ -316,7 +316,7 @@ export default function HomeProcessSection() {
           </div>
         </div>
 
-        <div className="mt-8 hidden h-px w-full overflow-hidden bg-white/18 lg:block">
+        <div className="mt-6 hidden h-px w-full overflow-hidden bg-white/18 lg:block">
           <div
             ref={progressRef}
             className="h-full w-full origin-left scale-x-0 bg-primary"

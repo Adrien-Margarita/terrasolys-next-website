@@ -8,7 +8,7 @@ import logoEnervia from "@/app/images/logo-enervia.webp";
 const navigation = [
   { label: "Construction", href: "/services/construction-batiment-agricole-photovoltaique" },
   { label: "Toiture", href: "/services/renovation-toiture-photovoltaique" },
-  { label: "Ombrière", href: "/services/ombriere-photovoltaique-agricole" },
+  { label: "Ombrière", href: "/services/ombriere-photovoltaique" },
   { label: "Panneaux au sol", href: "/services/panneaux-sol-photovoltaiques" },
   { label: "Recrutement", href: "/recrutement" },
   { label: "Blog", href: "/blog" },
@@ -160,9 +160,7 @@ export default function HeaderSection() {
         data-header-shell
         className={[
           "mx-auto flex h-[68px] max-w-[1524px] items-center justify-between overflow-hidden rounded-full border px-3 transition-colors duration-300 md:px-4",
-          isScrolled
-            ? "border-white/60 bg-white/85 shadow-[0_18px_60px_rgba(11,33,49,0.18)] backdrop-blur-xl"
-            : "border-white/20 bg-white/12 backdrop-blur-md",
+          "border-white/60 bg-white/85 shadow-[0_18px_60px_rgba(11,33,49,0.18)] backdrop-blur-xl",
         ].join(" ")}
       >
         <a
@@ -183,7 +181,7 @@ export default function HeaderSection() {
           aria-label="Navigation principale"
           className={[
             "hidden h-11 shrink-0 items-center overflow-hidden rounded-full border p-1 transition-colors duration-300 lg:flex",
-            isScrolled ? "border-cyprus/10 bg-cyprus/5" : "border-white/15 bg-white/10",
+            "border-cyprus/10 bg-cyprus/5",
           ].join(" ")}
         >
           {navigation.map((item) => (
@@ -194,14 +192,14 @@ export default function HeaderSection() {
               className={[
                 "group relative grid h-9 place-items-center overflow-hidden rounded-full text-[15px] font-medium leading-[1] transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50",
                 isScrolled ? "px-3" : "px-4",
-                isScrolled ? "text-cyprus/70 hover:text-cyprus" : "text-white/80 hover:text-white",
+                "text-cyprus/70 hover:text-cyprus",
               ].join(" ")}
             >
               <span className="relative z-10 block translate-y-px">{item.label}</span>
               <span
                 className={[
                   "absolute inset-0 scale-90 rounded-full opacity-0 transition duration-300 group-hover:scale-100 group-hover:opacity-100",
-                  isScrolled ? "bg-primary/10" : "bg-white/14",
+                    "bg-primary/10",
                 ].join(" ")}
               />
             </a>
@@ -228,9 +226,7 @@ export default function HeaderSection() {
             onClick={() => setIsOpen((current) => !current)}
             className={[
               "grid size-11 place-items-center rounded-full border transition-colors duration-300 lg:hidden",
-              isScrolled
-                ? "border-cyprus/10 bg-white text-cyprus"
-                : "border-white/20 bg-white/10 text-white",
+              "border-cyprus/10 bg-white text-cyprus",
             ].join(" ")}
           >
             <span className="relative block size-5" aria-hidden="true">

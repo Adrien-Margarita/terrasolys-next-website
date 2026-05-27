@@ -1,5 +1,6 @@
 import batimentAgricolePhotovoltaique from "@/app/images/batiment-agricole-photovoltaique.webp";
 import champsSolaires from "@/app/images/champs-solaires.webp";
+import ombrieresPhotovoltaique from "@/app/images/ombrieres-photovoltaique.webp";
 
 export const services = [
   {
@@ -31,25 +32,25 @@ export const services = [
     ],
   },
   {
-    slug: "ombriere-photovoltaique-agricole",
+    slug: "ombriere-photovoltaique",
     label: "Ombrière",
-    title: "Ombrière photovoltaïque agricole",
+    title: "Ombrière photovoltaïque",
     description:
-      "Les ombrières photovoltaïques créent des espaces protégés pour les exploitations agricoles tout en produisant une énergie solaire locale.",
-    image: champsSolaires,
+      "Les ombrières photovoltaïques couvrent parkings, zones de circulation, aires de stockage ou espaces agricoles tout en produisant une énergie solaire locale.",
+    image: ombrieresPhotovoltaique,
     imagePosition: "center 42%",
     benefits: [
-      "Protection des zones extérieures",
-      "Valorisation des surfaces de circulation ou stockage",
-      "Production solaire intégrée au site",
+      "Couverture de parkings et zones extérieures",
+      "Réponse aux obligations de solarisation",
+      "Production solaire locale intégrée au site",
     ],
   },
   {
     slug: "panneaux-sol-photovoltaiques",
     label: "Panneaux au sol",
-    title: "Panneaux sol photovoltaïques",
+    title: "Panneaux photovoltaïques au sol",
     description:
-      "Les centrales photovoltaïques au sol valorisent les terrains adaptés grâce à une implantation étudiée selon le foncier et les contraintes agricoles.",
+      "Les centrales photovoltaïques au sol valorisent les terrains compatibles grâce à une implantation étudiée selon le foncier, le raccordement et les contraintes du site.",
     image: champsSolaires,
     imagePosition: "center 68%",
     benefits: [

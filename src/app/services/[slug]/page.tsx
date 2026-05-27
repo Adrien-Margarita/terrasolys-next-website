@@ -1,8 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import ConstructionServicePage from "@/components/pages/ConstructionServicePage";
+import OmbriereServicePage from "@/components/pages/OmbriereServicePage";
+import PanneauxSolServicePage from "@/components/pages/PanneauxSolServicePage";
+import RenovationServicePage from "@/components/pages/RenovationServicePage";
 import { constructionServiceFaqItems } from "@/components/sections/construction-service/constructionServiceData";
+import { renovationServiceFaqItems as ombriereServiceFaqItems } from "@/components/sections/ombriere-service/renovationServiceData";
+import { renovationServiceFaqItems as panneauxSolServiceFaqItems } from "@/components/sections/panneaux-sol-service/renovationServiceData";
+import { renovationServiceFaqItems } from "@/components/sections/renovation-service/renovationServiceData";
 import { getService, services } from "../data";
 
 type Props = {
@@ -19,6 +25,15 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
+
+  if (slug === "ombriere-photovoltaique-agricole") {
+    return {
+      alternates: {
+        canonical: "/services/ombriere-photovoltaique",
+      },
+    };
+  }
+
   const service = getService(slug);
 
   if (!service) {
@@ -49,6 +64,86 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     };
   }
 
+  if (slug === "renovation-toiture-photovoltaique") {
+    return {
+      title: "Rénovation toiture photovoltaïque agricole",
+      description:
+        "Enervia accompagne la rénovation de toitures agricoles photovoltaïques : diagnostic de couverture, sécurisation du bâtiment et valorisation solaire en France.",
+      keywords: [
+        "Enervia",
+        "rénovation toiture photovoltaïque agricole",
+        "rénovation toiture agricole",
+        "toiture photovoltaïque agricole",
+        "hangar agricole photovoltaïque",
+        "couverture agricole photovoltaïque",
+        "rénovation hangar agricole",
+        "fibrociment photovoltaïque agricole",
+      ],
+      openGraph: {
+        title: "Rénovation de toiture photovoltaïque agricole | Enervia",
+        description:
+          "Rénover une toiture agricole existante et la transformer en support photovoltaïque durable avec Enervia.",
+        type: "website",
+      },
+    };
+  }
+
+  if (slug === "ombriere-photovoltaique") {
+    return {
+      title: "Ombrière photovoltaïque parking et agricole",
+      description:
+        "Enervia accompagne les projets d'ombrières photovoltaïques pour parkings, entreprises, collectivités, sites agricoles et surfaces extérieures concernées par la loi APER.",
+      keywords: [
+        "Enervia",
+        "ombrière photovoltaïque",
+        "ombrière photovoltaïque parking",
+        "ombrière solaire parking",
+        "ombrière parking loi APER",
+        "ombrière photovoltaïque agricole",
+        "parking photovoltaïque",
+        "solarisation parking",
+        "couverture parking photovoltaïque",
+      ],
+      alternates: {
+        canonical: "/services/ombriere-photovoltaique",
+      },
+      openGraph: {
+        title: "Ombrière photovoltaïque parking et agricole | Enervia",
+        description:
+          "Couvrir un parking, une aire extérieure ou une zone agricole avec une ombrière photovoltaïque utile, réglementaire et productive.",
+        type: "website",
+      },
+    };
+  }
+
+  if (slug === "panneaux-sol-photovoltaiques") {
+    return {
+      title: "Panneaux photovoltaïques au sol",
+      description:
+        "Enervia accompagne les projets de panneaux photovoltaïques au sol : qualification du foncier, faisabilité solaire, implantation, raccordement et montage en France.",
+      keywords: [
+        "Enervia",
+        "panneaux photovoltaïques au sol",
+        "panneaux sol photovoltaïques",
+        "centrale solaire au sol",
+        "centrale photovoltaïque au sol",
+        "terrain photovoltaïque",
+        "installation photovoltaïque au sol",
+        "foncier solaire",
+        "projet solaire au sol",
+      ],
+      alternates: {
+        canonical: "/services/panneaux-sol-photovoltaiques",
+      },
+      openGraph: {
+        title: "Panneaux photovoltaïques au sol | Enervia",
+        description:
+          "Valoriser un terrain compatible avec une centrale solaire au sol étudiée autour du foncier, du raccordement et des contraintes du site.",
+        type: "website",
+      },
+    };
+  }
+
   return {
     title: service.title,
     description: service.description,
@@ -57,6 +152,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ServicePage({ params }: Props) {
   const { slug } = await params;
+
+  if (slug === "ombriere-photovoltaique-agricole") {
+    permanentRedirect("/services/ombriere-photovoltaique");
+  }
+
   const service = getService(slug);
 
   if (!service) {
@@ -109,6 +209,158 @@ export default async function ServicePage({ params }: Props) {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(faqStructuredData) }}
         />
         <ConstructionServicePage />
+      </>
+    );
+  }
+
+  if (slug === "renovation-toiture-photovoltaique") {
+    const serviceStructuredData = {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      name: "Rénovation de toiture photovoltaïque agricole",
+      alternateName: [
+        "Rénovation toiture agricole",
+        "Toiture photovoltaïque agricole",
+        "Couverture agricole photovoltaïque",
+      ],
+      provider: {
+        "@type": "Organization",
+        name: "Enervia",
+      },
+      areaServed: "France",
+      serviceType: "Rénovation de toitures agricoles photovoltaïques",
+      description:
+        "Enervia accompagne les exploitations agricoles dans la rénovation de toitures existantes, la sécurisation de couvertures agricoles et l'intégration photovoltaïque.",
+      keywords:
+        "Enervia, rénovation toiture photovoltaïque agricole, toiture agricole photovoltaïque, rénovation hangar agricole, couverture agricole photovoltaïque",
+    };
+
+    const faqStructuredData = {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: renovationServiceFaqItems.map((item) => ({
+        "@type": "Question",
+        name: item.question,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: item.answer,
+        },
+      })),
+    };
+
+    return (
+      <>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceStructuredData) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqStructuredData) }}
+        />
+        <RenovationServicePage />
+      </>
+    );
+  }
+
+  if (slug === "ombriere-photovoltaique") {
+    const serviceStructuredData = {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      name: "Ombrière photovoltaïque",
+      alternateName: [
+        "Ombrière photovoltaïque parking",
+        "Ombrière solaire parking",
+        "Parking photovoltaïque",
+        "Ombrière photovoltaïque agricole",
+      ],
+      provider: {
+        "@type": "Organization",
+        name: "Enervia",
+      },
+      areaServed: "France",
+      serviceType: "Conception et accompagnement de projets d'ombrières photovoltaïques",
+      description:
+        "Enervia accompagne les entreprises, collectivités, exploitations agricoles et propriétaires de parkings dans l'étude, le cadrage et la réalisation d'ombrières photovoltaïques.",
+      keywords:
+        "Enervia, ombrière photovoltaïque, ombrière photovoltaïque parking, ombrière solaire parking, parking photovoltaïque, loi APER",
+    };
+
+    const faqStructuredData = {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: ombriereServiceFaqItems.map((item) => ({
+        "@type": "Question",
+        name: item.question,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: item.answer,
+        },
+      })),
+    };
+
+    return (
+      <>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceStructuredData) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqStructuredData) }}
+        />
+        <OmbriereServicePage />
+      </>
+    );
+  }
+
+  if (slug === "panneaux-sol-photovoltaiques") {
+    const serviceStructuredData = {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      name: "Panneaux photovoltaïques au sol",
+      alternateName: [
+        "Centrale solaire au sol",
+        "Centrale photovoltaïque au sol",
+        "Installation photovoltaïque au sol",
+        "Panneaux sol photovoltaïques",
+      ],
+      provider: {
+        "@type": "Organization",
+        name: "Enervia",
+      },
+      areaServed: "France",
+      serviceType: "Étude et accompagnement de projets photovoltaïques au sol",
+      description:
+        "Enervia accompagne les exploitations, entreprises et propriétaires fonciers dans la qualification, l'implantation et le montage de projets de panneaux photovoltaïques au sol.",
+      keywords:
+        "Enervia, panneaux photovoltaïques au sol, centrale solaire au sol, centrale photovoltaïque au sol, terrain photovoltaïque, foncier solaire",
+    };
+
+    const faqStructuredData = {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: panneauxSolServiceFaqItems.map((item) => ({
+        "@type": "Question",
+        name: item.question,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: item.answer,
+        },
+      })),
+    };
+
+    return (
+      <>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceStructuredData) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqStructuredData) }}
+        />
+        <PanneauxSolServicePage />
       </>
     );
   }

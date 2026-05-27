@@ -78,22 +78,21 @@ export default function HomeWhySection() {
       media.add("(min-width: 1024px)", () => {
         const root = rootRef.current;
         const viewport = cardsViewportRef.current;
-        const track = cardsTrackRef.current;
-        if (!root || !viewport || !track) return undefined;
+        if (!root || !viewport) return undefined;
 
-        const getDistance = () => Math.max(0, track.scrollHeight - viewport.clientHeight);
-        const scrollLength = () => getDistance() + window.innerHeight * 1.05;
-        const step = 1.25;
-        const startHold = 0.7;
-        const endHold = 0.75;
-        const moveDuration = (reasons.length - 1) * step;
+        const scrollLength = () => window.innerHeight * 9;
+        const step = 3;
+        const startHold = 0.95;
+        const endHold = 1.4;
 
         gsap.set(panels, {
-          opacity: 0.28,
-          scale: 0.96,
+          autoAlpha: 0,
+          yPercent: 18,
+          scale: 0.98,
         });
         gsap.set(panels[0], {
-          opacity: 1,
+          autoAlpha: 1,
+          yPercent: 0,
           scale: 1,
         });
         gsap.set("[data-why-reveal]", {
@@ -122,6 +121,13 @@ export default function HomeWhySection() {
             pinSpacing: true,
             anticipatePin: 1,
             invalidateOnRefresh: true,
+            snap: {
+              snapTo: "labels",
+              duration: { min: 0.26, max: 0.58 },
+              delay: 0.08,
+              ease: "power2.out",
+              inertia: false,
+            },
           },
         });
 
@@ -133,45 +139,47 @@ export default function HomeWhySection() {
           0,
         );
 
-        sequence.to(
-          track,
-          {
-            y: () => -getDistance(),
-            duration: moveDuration,
-            ease: "none",
-          },
-          startHold,
-        );
-
         panels.forEach((panel, index) => {
           const at = startHold + index * step;
           const content = panel.querySelectorAll("[data-why-reveal]");
           const marker = panel.querySelector("[data-why-marker]");
 
+          sequence.addLabel(`card-${index}`, index === 0 ? 0.12 : at + 0.32);
+
           if (index > 0) {
-            sequence.to(
-              panels[index - 1],
-              {
-                opacity: 0.28,
-                scale: 0.96,
-                duration: 0.42,
-                ease: "power3.out",
-              },
-              at - 0.18,
-            );
+            const previousPanel = panels[index - 1];
+
+            sequence
+              .to(
+                previousPanel,
+                {
+                  autoAlpha: 0,
+                  yPercent: -14,
+                  scale: 0.98,
+                  duration: 0.46,
+                  ease: "power3.inOut",
+                },
+                at - 0.16,
+              )
+              .fromTo(
+                panel,
+                {
+                  autoAlpha: 0,
+                  yPercent: 18,
+                  scale: 0.98,
+                },
+                {
+                  autoAlpha: 1,
+                  yPercent: 0,
+                  scale: 1,
+                  duration: 0.56,
+                  ease: "power3.out",
+                },
+                at,
+              );
           }
 
           sequence.to(
-            panel,
-            {
-              opacity: 1,
-              scale: 1,
-              duration: 0.48,
-              ease: "power3.out",
-            },
-            at,
-          )
-          .to(
             imageRef.current,
             {
               scale: 1 + index * 0.035,
@@ -205,6 +213,8 @@ export default function HomeWhySection() {
                 at + 0.12,
               );
           }
+
+          sequence.to({}, { duration: 1.15 }, at + 0.72);
         });
 
         sequence.to({}, { duration: endHold });
@@ -355,7 +365,7 @@ export default function HomeWhySection() {
             className="mt-7 max-w-[440px] text-[clamp(18px,1.25vw,23px)] leading-[1.42] text-white/68"
           >
             Enervia conçoit des projets solaires qui respectent la réalité du
-            terrain agricole : les bâtiments doivent servir l'exploitation avant
+            terrain agricole : les bâtiments doivent servir l&apos;exploitation avant
             de produire.
           </p>
 
@@ -387,12 +397,12 @@ export default function HomeWhySection() {
           ref={cardsViewportRef}
           className="overflow-visible lg:h-[calc(100vh-192px)] lg:overflow-hidden"
         >
-          <div ref={cardsTrackRef} className="grid gap-5">
+          <div ref={cardsTrackRef} className="grid gap-5 lg:relative lg:h-full">
             {reasons.map((reason, index) => (
               <article
                 data-why-panel
                 key={reason.kicker}
-                className="relative overflow-hidden rounded-[28px] border border-white/14 bg-white/10 p-6 shadow-[0_24px_80px_rgba(0,0,0,0.18)] backdrop-blur-md md:p-9 lg:flex lg:min-h-[calc(100vh-192px)] lg:flex-col lg:justify-center"
+                className="relative overflow-hidden rounded-[28px] border border-white/14 bg-white/10 p-6 shadow-[0_24px_80px_rgba(0,0,0,0.18)] backdrop-blur-md md:p-9 lg:absolute lg:inset-0 lg:flex lg:flex-col lg:justify-center"
               >
                 <div className="absolute right-6 top-5 text-[96px] font-semibold leading-none tracking-[-0.08em] text-white/[0.04] md:text-[140px]">
                   0{index + 1}
