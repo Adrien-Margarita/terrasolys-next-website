@@ -8,28 +8,32 @@ import champsSolaires from "@/app/images/champs-solaires.webp";
 
 const stats = [
   {
-    value: 30,
+    id: "team",
+    value: 40,
     suffix: "",
     label: "personnes mobilisées",
     description: "Une équipe terrain, technique et administrative au service des exploitants.",
   },
   {
-    value: 80,
+    id: "projects",
+    value: 600,
     suffix: "+",
-    label: "projets étudiés",
+    label: "projets accompagnés",
     description: "Des faisabilités pensées autour des usages, du foncier et du potentiel solaire.",
   },
   {
-    value: 25,
+    id: "buildings",
+    value: 600,
     suffix: "+",
-    label: "bâtiments accompagnés",
+    label: "projets accompagnés",
     description: "Des hangars, stockages et espaces agricoles conçus pour durer.",
   },
   {
+    id: "needs",
     value: 100,
     suffix: "%",
-    label: "orienté agricole",
-    description: "Une approche dédiée aux besoins des exploitations et des territoires ruraux.",
+    label: "orienté besoins",
+    description: "Des bâtiments pensés pour répondre aux usages de l’exploitation, valorisés par la production solaire.",
   },
 ];
 
@@ -37,7 +41,7 @@ export default function HomeStatsSection() {
   const rootRef = React.useRef<HTMLElement>(null);
   const ctaRef = React.useRef<HTMLAnchorElement>(null);
 
-  React.useEffect(() => {
+  React.useLayoutEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
 
     const context = gsap.context(() => {
@@ -115,7 +119,7 @@ export default function HomeStatsSection() {
           });
         }, "-=0.44");
 
-      gsap.fromTo(
+      const imageTween = gsap.fromTo(
         "[data-stats-image]",
         {
           scale: 1.08,
@@ -134,7 +138,7 @@ export default function HomeStatsSection() {
         },
       );
 
-      media.add("(min-width: 1024px)", () => {
+      media.add("(min-width: 1280px)", () => {
         const trigger = ScrollTrigger.create({
           trigger: rootRef.current,
           start: "top top",
@@ -144,10 +148,14 @@ export default function HomeStatsSection() {
           anticipatePin: 1,
         });
 
-        return () => trigger.kill();
+        return () => trigger.kill(true);
       });
 
-      return () => media.revert();
+      return () => {
+        imageTween.scrollTrigger?.kill(true);
+        imageTween.kill();
+        media.revert();
+      };
     }, rootRef);
 
     return () => context.revert();
@@ -200,7 +208,7 @@ export default function HomeStatsSection() {
       <div className="absolute inset-0 -z-10 bg-cyprus/72" />
       <div className="absolute inset-0 -z-10 bg-gradient-to-b from-cyprus/35 via-cyprus/10 to-cyprus/82" />
 
-      <div className="mx-auto grid w-[1524px] max-w-full gap-12 lg:grid-cols-[minmax(0,0.82fr)_minmax(560px,1fr)] lg:items-end lg:gap-16">
+      <div className="mx-auto grid w-[1524px] max-w-full gap-12 xl:grid-cols-[minmax(0,0.82fr)_minmax(560px,1fr)] xl:items-end xl:gap-16">
         <div>
           <p
             data-stats-eyebrow
@@ -249,7 +257,7 @@ export default function HomeStatsSection() {
           {stats.map((stat) => (
             <article
               data-stat-card
-              key={stat.label}
+              key={stat.id}
               className="rounded-[18px] border border-white/18 bg-white/12 p-5 text-white shadow-[0_24px_70px_rgba(0,0,0,0.18)] backdrop-blur-md md:p-6"
             >
               <p className="mb-5 text-[14px] font-medium uppercase tracking-[0.14em] text-white/58">

@@ -8,5 +8,4 @@ const constants = {
     foreground: "#171717",
   }
 };
-//     primary: "#204187",
 export default constants;

@@ -28,7 +28,7 @@ export default function FinalCtaSection({
   const imageRef = React.useRef<HTMLDivElement>(null);
   const ctaRef = React.useRef<HTMLAnchorElement>(null);
 
-  React.useEffect(() => {
+  React.useLayoutEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
 
     const context = gsap.context(() => {

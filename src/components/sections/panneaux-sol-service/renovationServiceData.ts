@@ -1,7 +1,7 @@
 export const proofItems = [
   { value: "100%", label: "foncier étudié selon ses contraintes" },
   { value: "1", label: "projet solaire cadré avant engagement" },
-  { value: "30", label: "personnes mobilisables selon le chantier" },
+  { value: "40", label: "personnes mobilisables selon le chantier" },
 ];
 
 export const useCases = [

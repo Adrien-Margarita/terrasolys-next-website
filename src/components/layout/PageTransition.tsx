@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -10,59 +10,135 @@ type PageTransitionProps = {
 };
 
 export default function PageTransition({ children }: PageTransitionProps) {
+  const router = useRouter();
   const pathname = usePathname();
   const overlayRef = React.useRef<HTMLDivElement>(null);
   const lineRef = React.useRef<HTMLDivElement>(null);
-  const firstRender = React.useRef(true);
+  const timelineRef = React.useRef<gsap.core.Timeline | null>(null);
+  const isTransitioningRef = React.useRef(false);
+  const pendingNavigationRef = React.useRef(false);
 
-  React.useEffect(() => {
+  React.useLayoutEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
 
     const overlay = overlayRef.current;
     const line = lineRef.current;
     if (!overlay || !line) return;
 
-    const timeline = gsap.timeline({
-      defaults: {
-        ease: "power3.inOut",
-      },
-      onComplete: () => {
-        ScrollTrigger.refresh();
-      },
-    });
+    gsap.set(overlay, { clipPath: "inset(100% 0% 0% 0%)" });
+    gsap.set(line, { scaleX: 0, transformOrigin: "left center" });
+  }, []);
 
-    if (firstRender.current) {
-      firstRender.current = false;
-      timeline
-        .set(overlay, { yPercent: 0 })
+  const coverPage = React.useCallback(() => {
+    const overlay = overlayRef.current;
+    const line = lineRef.current;
+    if (!overlay || !line) return Promise.resolve();
+
+    timelineRef.current?.kill();
+
+    return new Promise<void>((resolve) => {
+      timelineRef.current = gsap
+        .timeline({
+          defaults: {
+            ease: "power3.inOut",
+          },
+          onComplete: resolve,
+        })
+        .set(overlay, { clipPath: "inset(0% 0% 0% 0%)" })
         .set(line, { scaleX: 0, transformOrigin: "left center" })
-        .to(line, { scaleX: 1, duration: 0.55 }, 0)
-        .to(overlay, { yPercent: -101, duration: 0.9 }, 0.26);
+        .to(line, { scaleX: 0.24, duration: 0.24 });
+    });
+  }, []);
 
-      return () => {
-        timeline.kill();
-      };
-    }
+  const revealPage = React.useCallback(() => {
+    const overlay = overlayRef.current;
+    const line = lineRef.current;
+    if (!overlay || !line) return;
 
-    timeline
-      .set(overlay, { yPercent: 101 })
-      .set(line, { scaleX: 0, transformOrigin: "left center" })
-      .to(overlay, { yPercent: 0, duration: 0.54 })
-      .to(line, { scaleX: 1, duration: 0.42 }, "-=0.22")
-      .to(overlay, { yPercent: -101, duration: 0.74 }, "-=0.48");
+    timelineRef.current?.kill();
 
+    timelineRef.current = gsap
+      .timeline({
+        defaults: {
+          ease: "power3.inOut",
+        },
+        onComplete: () => {
+          gsap.set(overlay, { clipPath: "inset(100% 0% 0% 0%)" });
+          gsap.set(line, { scaleX: 0, transformOrigin: "left center" });
+          isTransitioningRef.current = false;
+          ScrollTrigger.refresh();
+        },
+      })
+      .set(overlay, { clipPath: "inset(0% 0% 0% 0%)" })
+      .set(line, { scaleX: 0.24, transformOrigin: "left center" })
+      .to(line, { scaleX: 1, duration: 0.62 })
+      .to(overlay, { clipPath: "inset(0% 0% 100% 0%)", duration: 0.82 }, "-=0.12");
+  }, []);
+
+  React.useEffect(() => {
+    if (!pendingNavigationRef.current) return;
+
+    pendingNavigationRef.current = false;
+    revealPage();
+  }, [pathname, revealPage]);
+
+  React.useEffect(() => {
     return () => {
-      timeline.kill();
+      timelineRef.current?.kill();
     };
-  }, [pathname]);
+  }, []);
+
+  const handleClickCapture = React.useCallback(
+    (event: React.MouseEvent<HTMLDivElement>) => {
+      if (
+        event.defaultPrevented ||
+        event.button !== 0 ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.shiftKey ||
+        event.altKey
+      ) {
+        return;
+      }
+
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+
+      const link = target.closest("a[href]");
+      if (!(link instanceof HTMLAnchorElement)) return;
+      if (link.target && link.target !== "_self") return;
+      if (link.hasAttribute("download")) return;
+
+      const destination = new URL(link.href, window.location.href);
+      const current = new URL(window.location.href);
+
+      if (destination.origin !== current.origin) return;
+      if (destination.pathname === current.pathname && destination.search === current.search) return;
+
+      event.preventDefault();
+      event.stopPropagation();
+      event.nativeEvent.stopImmediatePropagation();
+
+      if (isTransitioningRef.current) return;
+
+      isTransitioningRef.current = true;
+
+      coverPage().then(() => {
+        pendingNavigationRef.current = true;
+        router.push(`${destination.pathname}${destination.search}${destination.hash}`);
+      });
+    },
+    [coverPage, router],
+  );
 
   return (
-    <>
+    <div className="contents" onClickCapture={handleClickCapture}>
       {children}
       <div
         ref={overlayRef}
         aria-hidden="true"
-        className="pointer-events-none fixed inset-0 z-[9999] flex items-center justify-center overflow-hidden bg-cyprus text-white"
+        style={{ clipPath: "inset(100% 0% 0% 0%)" }}
+        className="pointer-events-none fixed inset-0 z-[11000] flex items-center justify-center overflow-hidden bg-cyprus text-white"
       >
         <video
           src="/videos/enervia.mp4"
@@ -83,6 +159,6 @@ export default function PageTransition({ children }: PageTransitionProps) {
           </div>
         </div>
       </div>
-    </>
+    </div>
   );
 }

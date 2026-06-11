@@ -1,10 +1,15 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { Suspense } from "react";
 import type { CSSProperties, ReactNode } from "react";
+import CookieConsent from "@/components/analytics/CookieConsent";
+import GoogleAnalytics from "@/components/analytics/GoogleAnalytics";
 import PageTransition from "@/components/layout/PageTransition";
+import OrganizationJsonLd from "@/components/seo/OrganizationJsonLd";
 import FooterSection from "@/components/sections/FooterSection";
 import HeaderSection from "@/components/sections/HeaderSection";
 import constants from "@/constants";
+import { siteUrl } from "@/lib/site";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -18,12 +23,13 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: {
-    default: "Enervia - Bâtiments agricoles photovoltaïques",
+    default: "Enervia - Projets photovoltaïques professionnels",
     template: "%s | Enervia",
   },
   description:
-    "Enervia accompagne les exploitations agricoles dans la construction de bâtiments photovoltaïques adaptés aux usages agricoles, aux toitures solaires et aux ombrières.",
+    "Enervia accompagne les projets photovoltaïques professionnels : bâtiments agricoles, toitures solaires, ombrières photovoltaïques et panneaux solaires au sol.",
   keywords: [
     "bâtiment agricole photovoltaïque",
     "construction bâtiment agricole",
@@ -36,9 +42,9 @@ export const metadata: Metadata = {
     "Enervia",
   ],
   openGraph: {
-    title: "Enervia - Bâtiments agricoles photovoltaïques",
+    title: "Enervia - Projets photovoltaïques professionnels",
     description:
-      "Construction et accompagnement de bâtiments agricoles photovoltaïques pour exploitations agricoles.",
+      "Construction, rénovation et valorisation photovoltaïque pour bâtiments, toitures, ombrières et centrales au sol.",
     locale: "fr_FR",
     siteName: "Enervia",
     type: "website",
@@ -65,11 +71,16 @@ export default function RootLayout({
       style={colorVariables}
     >
       <body className="min-h-full flex flex-col">
-        <HeaderSection />
-        <div className="flex-1">
-          <PageTransition>{children}</PageTransition>
-        </div>
-        <FooterSection />
+        <OrganizationJsonLd />
+        <PageTransition>
+          <HeaderSection />
+          <div className="flex-1">{children}</div>
+          <FooterSection />
+        </PageTransition>
+        <Suspense fallback={null}>
+          <GoogleAnalytics />
+        </Suspense>
+        <CookieConsent />
       </body>
     </html>
   );

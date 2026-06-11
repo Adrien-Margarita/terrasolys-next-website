@@ -3,6 +3,7 @@
 import React from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import ombrieresPhotovoltaique from "@/app/images/ombrieres-photovoltaique.webp";
 import { processSteps } from "./renovationServiceData";
 
 export default function RenovationServiceProcessSection() {
@@ -11,7 +12,7 @@ export default function RenovationServiceProcessSection() {
   const trackRef = React.useRef<HTMLDivElement>(null);
   const progressRef = React.useRef<HTMLDivElement>(null);
 
-  React.useEffect(() => {
+  React.useLayoutEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
 
     const context = gsap.context(() => {
@@ -133,7 +134,15 @@ export default function RenovationServiceProcessSection() {
       ref={rootRef}
       className="relative overflow-hidden bg-cyprus px-[19px] py-[104px] text-white md:px-[64px] md:py-[120px] lg:flex lg:min-h-screen lg:items-center"
     >
-      <div className="mx-auto w-[1524px] max-w-full">
+      <div
+        className="absolute -inset-px bg-cover bg-center opacity-58"
+        style={{ backgroundImage: `url(${ombrieresPhotovoltaique.src})` }}
+      />
+      <div className="absolute -inset-px bg-cyprus/48" />
+      <div className="absolute -inset-px bg-gradient-to-r from-cyprus/88 via-cyprus/52 to-cyprus/12" />
+      <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-cyprus to-transparent" />
+
+      <div className="relative z-10 mx-auto w-[1524px] max-w-full">
         <div className="max-w-[980px]">
           <p
             data-renovation-process-eyebrow
@@ -172,7 +181,7 @@ export default function RenovationServiceProcessSection() {
               <article
                 data-renovation-process-card
                 key={step.number}
-                className="min-h-[300px] rounded-[18px] border border-white/14 bg-white p-5 text-cyprus shadow-[0_24px_80px_rgba(0,0,0,0.18)] lg:min-h-[300px] lg:w-[390px] lg:p-6"
+                className="min-h-[300px] rounded-[18px] border border-white/18 bg-white/94 p-5 text-cyprus shadow-[0_24px_80px_rgba(0,0,0,0.2)] backdrop-blur-md lg:min-h-[300px] lg:w-[390px] lg:p-6"
               >
                 <p className="text-[70px] font-semibold leading-none tracking-[-0.08em] text-primary/18 lg:text-[84px]">
                   {step.number}

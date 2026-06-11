@@ -1,5 +1,5 @@
 export const proofItems = [
-  { value: "30 +", label: "personnes mobilisées" },
+  { value: "40 +", label: "personnes mobilisées" },
   { value: "100 %", label: "projet étudié sur mesure" },
   { value: "1", label: "interlocuteur unique" },
 ];

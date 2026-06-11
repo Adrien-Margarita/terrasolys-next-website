@@ -32,7 +32,7 @@ export default function HomeWhySection() {
   const cardsTrackRef = React.useRef<HTMLDivElement>(null);
   const progressRef = React.useRef<HTMLDivElement>(null);
 
-  React.useEffect(() => {
+  React.useLayoutEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
 
     const context = gsap.context(() => {
@@ -75,15 +75,15 @@ export default function HomeWhySection() {
           "-=0.32",
         );
 
-      media.add("(min-width: 1024px)", () => {
+      media.add("(min-width: 1280px)", () => {
         const root = rootRef.current;
         const viewport = cardsViewportRef.current;
         if (!root || !viewport) return undefined;
 
-        const scrollLength = () => window.innerHeight * 9;
-        const step = 3;
-        const startHold = 0.95;
-        const endHold = 1.4;
+        const scrollLength = () => window.innerHeight * 3.4;
+        const step = 1.12;
+        const startHold = 0.28;
+        const endHold = 0.38;
 
         gsap.set(panels, {
           autoAlpha: 0,
@@ -116,15 +116,15 @@ export default function HomeWhySection() {
             trigger: root,
             start: "top top",
             end: () => `+=${scrollLength()}`,
-            scrub: 0.85,
+            scrub: 0.38,
             pin: true,
             pinSpacing: true,
             anticipatePin: 1,
             invalidateOnRefresh: true,
             snap: {
               snapTo: "labels",
-              duration: { min: 0.26, max: 0.58 },
-              delay: 0.08,
+              duration: { min: 0.18, max: 0.34 },
+              delay: 0.03,
               ease: "power2.out",
               inertia: false,
             },
@@ -144,7 +144,7 @@ export default function HomeWhySection() {
           const content = panel.querySelectorAll("[data-why-reveal]");
           const marker = panel.querySelector("[data-why-marker]");
 
-          sequence.addLabel(`card-${index}`, index === 0 ? 0.12 : at + 0.32);
+          sequence.addLabel(`card-${index}`, index === 0 ? 0.05 : at + 0.12);
 
           if (index > 0) {
             const previousPanel = panels[index - 1];
@@ -156,10 +156,10 @@ export default function HomeWhySection() {
                   autoAlpha: 0,
                   yPercent: -14,
                   scale: 0.98,
-                  duration: 0.46,
+                  duration: 0.32,
                   ease: "power3.inOut",
                 },
-                at - 0.16,
+                at - 0.08,
               )
               .fromTo(
                 panel,
@@ -172,7 +172,7 @@ export default function HomeWhySection() {
                   autoAlpha: 1,
                   yPercent: 0,
                   scale: 1,
-                  duration: 0.56,
+                  duration: 0.38,
                   ease: "power3.out",
                 },
                 at,
@@ -184,7 +184,7 @@ export default function HomeWhySection() {
             {
               scale: 1 + index * 0.035,
               yPercent: index * 2,
-              duration: 0.8,
+              duration: 0.46,
               ease: "none",
             },
             at,
@@ -197,8 +197,8 @@ export default function HomeWhySection() {
                 {
                   y: 0,
                   opacity: 1,
-                  duration: 0.46,
-                  stagger: 0.055,
+                  duration: 0.34,
+                  stagger: 0.04,
                   ease: "power3.out",
                 },
                 at + 0.06,
@@ -207,14 +207,14 @@ export default function HomeWhySection() {
                 marker,
                 {
                   scaleX: 1,
-                  duration: 0.7,
+                  duration: 0.42,
                   ease: "power2.out",
                 },
                 at + 0.12,
               );
           }
 
-          sequence.to({}, { duration: 1.15 }, at + 0.72);
+          sequence.to({}, { duration: 0.28 }, at + 0.46);
         });
 
         sequence.to({}, { duration: endHold });
@@ -235,12 +235,14 @@ export default function HomeWhySection() {
         ScrollTrigger.refresh();
 
         return () => {
+          sequence.scrollTrigger?.kill(true);
+          progressTween.scrollTrigger?.kill(true);
           sequence.kill();
           progressTween.kill();
         };
       });
 
-      media.add("(max-width: 1023px)", () => {
+      media.add("(max-width: 1279px)", () => {
         panels.forEach((panel, index) => {
           const content = panel.querySelectorAll("[data-why-reveal]");
           const marker = panel.querySelector("[data-why-marker]");
@@ -322,7 +324,7 @@ export default function HomeWhySection() {
       ref={rootRef}
       id="pourquoi-enervia"
       aria-labelledby="why-title"
-      className="relative overflow-hidden bg-cyprus px-[19px] py-[112px] text-white md:px-[64px] md:py-[140px] lg:flex lg:min-h-screen lg:items-center lg:pb-[72px] lg:pt-[120px]"
+      className="relative overflow-hidden bg-cyprus px-[19px] py-[112px] text-white md:px-[64px] md:py-[140px] xl:flex xl:min-h-screen xl:items-center xl:pb-[72px] xl:pt-[120px]"
     >
       <div
         ref={imageRef}
@@ -332,8 +334,8 @@ export default function HomeWhySection() {
       <div className="absolute inset-0 bg-cyprus/76" />
       <div className="absolute inset-0 bg-gradient-to-b from-cyprus via-cyprus/72 to-cyprus" />
 
-      <div className="relative mx-auto grid w-[1524px] max-w-full gap-12 lg:grid-cols-[minmax(320px,0.46fr)_minmax(0,1fr)] lg:items-center lg:gap-20">
-        <div className="lg:h-[calc(100vh-192px)]">
+      <div className="relative mx-auto grid w-[1524px] max-w-full gap-12 xl:grid-cols-[minmax(320px,0.46fr)_minmax(0,1fr)] xl:items-center xl:gap-20">
+        <div className="xl:h-[calc(100vh-192px)]">
           <p
             data-why-eyebrow
             className="mb-6 text-[15px] font-medium uppercase tracking-[0.22em] text-white/62"
@@ -388,21 +390,21 @@ export default function HomeWhySection() {
             ))}
           </div>
 
-          <div className="mt-10 hidden h-40 w-px overflow-hidden bg-white/18 lg:block">
+          <div className="mt-10 hidden h-40 w-px overflow-hidden bg-white/18 xl:block">
             <div ref={progressRef} className="h-full w-full origin-top scale-y-0 bg-primary" />
           </div>
         </div>
 
         <div
           ref={cardsViewportRef}
-          className="overflow-visible lg:h-[calc(100vh-192px)] lg:overflow-hidden"
+          className="overflow-visible xl:h-[calc(100vh-192px)] xl:overflow-hidden"
         >
-          <div ref={cardsTrackRef} className="grid gap-5 lg:relative lg:h-full">
+          <div ref={cardsTrackRef} className="grid gap-5 xl:relative xl:h-full">
             {reasons.map((reason, index) => (
               <article
                 data-why-panel
                 key={reason.kicker}
-                className="relative overflow-hidden rounded-[28px] border border-white/14 bg-white/10 p-6 shadow-[0_24px_80px_rgba(0,0,0,0.18)] backdrop-blur-md md:p-9 lg:absolute lg:inset-0 lg:flex lg:flex-col lg:justify-center"
+                className="relative overflow-hidden rounded-[28px] border border-white/14 bg-white/10 p-6 shadow-[0_24px_80px_rgba(0,0,0,0.18)] backdrop-blur-md md:p-9 xl:absolute xl:inset-0 xl:flex xl:flex-col xl:justify-center"
               >
                 <div className="absolute right-6 top-5 text-[96px] font-semibold leading-none tracking-[-0.08em] text-white/[0.04] md:text-[140px]">
                   0{index + 1}

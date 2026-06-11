@@ -26,9 +26,8 @@ export default function ServiceFaqSection({
 }: ServiceFaqSectionProps) {
   const rootRef = React.useRef<HTMLElement>(null);
   const [openIndex, setOpenIndex] = React.useState(0);
-  const answerRefs = React.useRef<HTMLDivElement[]>([]);
 
-  React.useEffect(() => {
+  React.useLayoutEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
 
     const context = gsap.context(() => {
@@ -59,7 +58,7 @@ export default function ServiceFaqSection({
         );
 
       const media = gsap.matchMedia();
-      media.add("(min-width: 1024px)", () => {
+      media.add("(min-width: 1280px)", () => {
         const trigger = ScrollTrigger.create({
           trigger: rootRef.current,
           start: "top top",
@@ -78,24 +77,11 @@ export default function ServiceFaqSection({
     return () => context.revert();
   }, [animationKey]);
 
-  React.useEffect(() => {
-    answerRefs.current.forEach((answer, index) => {
-      if (!answer) return;
-
-      gsap.to(answer, {
-        height: openIndex === index ? "auto" : 0,
-        opacity: openIndex === index ? 1 : 0,
-        duration: 0.42,
-        ease: "power3.out",
-        overwrite: "auto",
-      });
-    });
-  }, [openIndex]);
-
   return (
     <section
       ref={rootRef}
-      className="relative flex min-h-screen items-center overflow-hidden bg-mist px-[19px] py-[88px] text-cyprus md:px-[64px] md:py-[92px]"
+      id="faq"
+      className="relative flex min-h-screen items-center overflow-hidden bg-mist px-[19px] py-[88px] text-cyprus md:px-[44px] md:py-[92px] xl:px-[64px]"
     >
       <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(32,65,135,0.18)_0%,rgba(239,241,244,0.94)_36%,rgba(32,65,135,0.1)_100%)]" />
       <div className="absolute -right-[12vw] top-[8%] h-[620px] w-[620px] rounded-full bg-primary/28 blur-3xl" />
@@ -104,8 +90,8 @@ export default function ServiceFaqSection({
       <div className="absolute inset-0 bg-[linear-gradient(rgba(32,65,135,0.12)_1px,transparent_1px),linear-gradient(90deg,rgba(32,65,135,0.1)_1px,transparent_1px)] bg-[size:64px_64px] opacity-35" />
       <div className="absolute inset-x-0 top-0 h-px bg-cyprus/10" />
 
-      <div className="relative mx-auto grid w-[1524px] max-w-full gap-9 lg:grid-cols-[minmax(500px,0.52fr)_minmax(0,1fr)] lg:gap-12">
-        <div className="lg:sticky lg:top-[112px] lg:h-fit">
+      <div className="relative mx-auto grid w-[1524px] max-w-full gap-9 xl:grid-cols-[minmax(500px,0.52fr)_minmax(0,1fr)] xl:gap-12">
+        <div className="xl:sticky xl:top-[112px] xl:h-fit">
           <div>
             <p
               data-service-faq-eyebrow
@@ -144,7 +130,7 @@ export default function ServiceFaqSection({
           <div
             data-service-faq-copy
             {...{ [`data-${animationKey}-faq-copy`]: true }}
-            className="mt-7 grid max-w-[430px] grid-cols-3 gap-2"
+            className="mt-7 grid max-w-[430px] grid-cols-1 gap-2 sm:grid-cols-3"
           >
             {chips.map((item, index) => (
               <div
@@ -179,13 +165,13 @@ export default function ServiceFaqSection({
                   aria-expanded={isOpen}
                   aria-controls={answerId}
                   onClick={() => setOpenIndex(isOpen ? -1 : index)}
-                  className="flex w-full items-start justify-between gap-4 px-5 py-3 text-left md:px-5 md:py-3.5"
+                  className="flex w-full items-start justify-between gap-3 px-4 py-4 text-left md:gap-4 md:px-5 md:py-3.5"
                 >
-                  <span className="flex gap-5">
+                  <span className="flex min-w-0 gap-3 md:gap-5">
                     <span className="mt-1 text-[13px] font-semibold text-primary">
                       0{index + 1}
                     </span>
-                    <span className="text-[clamp(17px,1.25vw,22px)] font-semibold leading-[1.12] tracking-[-0.025em]">
+                    <span className="text-[clamp(17px,4.5vw,22px)] font-semibold leading-[1.16] tracking-[-0.025em]">
                       {item.question}
                     </span>
                   </span>
@@ -201,12 +187,12 @@ export default function ServiceFaqSection({
                 </button>
                 <div
                   id={answerId}
-                  ref={(element) => {
-                    if (element) answerRefs.current[index] = element;
-                  }}
-                  className="h-0 overflow-hidden opacity-0"
+                  className={[
+                    "overflow-hidden transition-[max-height,opacity] duration-300 ease-out",
+                    isOpen ? "max-h-[420px] opacity-100" : "max-h-0 opacity-0",
+                  ].join(" ")}
                 >
-                  <p className="max-w-[780px] px-5 pb-4 pl-[56px] text-[15px] leading-[1.48] text-cyprus/68 md:px-5 md:pb-5 md:pl-[68px]">
+                  <p className="max-w-[780px] px-4 pb-5 pl-[44px] text-[15px] leading-[1.5] text-cyprus/68 md:px-5 md:pb-5 md:pl-[68px]">
                     {item.answer}
                   </p>
                 </div>

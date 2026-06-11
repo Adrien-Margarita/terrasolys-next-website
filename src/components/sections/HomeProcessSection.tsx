@@ -3,7 +3,7 @@
 import React from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import batimentAgricolePhotovoltaique from "@/app/images/batiment-agricole-photovoltaique.webp";
+import batimentAgricolePhotovoltaique from "@/app/images/batiment-equestre.webp";
 
 const steps = [
   {
@@ -50,7 +50,7 @@ export default function HomeProcessSection() {
   const trackRef = React.useRef<HTMLDivElement>(null);
   const progressRef = React.useRef<HTMLDivElement>(null);
 
-  React.useEffect(() => {
+  React.useLayoutEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
 
     const context = gsap.context(() => {
@@ -91,7 +91,7 @@ export default function HomeProcessSection() {
           "-=0.3",
         );
 
-      media.add("(min-width: 1024px)", () => {
+      media.add("(min-width: 1280px)", () => {
         const root = rootRef.current;
         const viewport = viewportRef.current;
         const track = trackRef.current;
@@ -129,7 +129,7 @@ export default function HomeProcessSection() {
           })
           .to({}, { duration: 0.22 });
 
-        gsap.to(progress, {
+        const progressTween = gsap.to(progress, {
           scaleX: 1,
           transformOrigin: "left center",
           ease: "none",
@@ -142,7 +142,7 @@ export default function HomeProcessSection() {
           },
         });
 
-        gsap.to("[data-process-card]", {
+        const cardsTween = gsap.to("[data-process-card]", {
           y: 0,
           opacity: 1,
           rotate: 0,
@@ -159,11 +159,16 @@ export default function HomeProcessSection() {
         ScrollTrigger.refresh();
 
         return () => {
+          horizontalTimeline.scrollTrigger?.kill(true);
+          progressTween.scrollTrigger?.kill(true);
+          cardsTween.scrollTrigger?.kill(true);
           horizontalTimeline.kill();
+          progressTween.kill();
+          cardsTween.kill();
         };
       });
 
-      media.add("(max-width: 1023px)", () => {
+      media.add("(max-width: 1279px)", () => {
         gsap.from("[data-process-card]", {
           y: 34,
           opacity: 0,
@@ -227,7 +232,7 @@ export default function HomeProcessSection() {
       ref={rootRef}
       id="processus"
       aria-labelledby="process-title"
-      className="relative isolate overflow-hidden bg-cyprus px-[19px] py-[112px] text-white md:px-[64px] md:py-[140px] lg:flex lg:min-h-screen lg:items-center lg:py-[48px]"
+      className="relative isolate overflow-hidden bg-cyprus px-[19px] py-[88px] text-white md:px-[44px] md:py-[112px] xl:flex xl:min-h-screen xl:items-center xl:px-[64px] xl:py-[48px]"
     >
       <div
         ref={imageRef}
@@ -237,7 +242,7 @@ export default function HomeProcessSection() {
           backgroundImage: `url(${batimentAgricolePhotovoltaique.src})`,
         }}
       />
-      <div className="absolute inset-0 z-[1] bg-cyprus/42" />
+      <div className="absolute inset-0 z-[1] bg-cyprus/52" />
       <div className="absolute inset-0 z-[2] bg-gradient-to-b from-cyprus/34 via-cyprus/12 to-cyprus/64" />
       <div
         data-process-glow
@@ -283,28 +288,28 @@ export default function HomeProcessSection() {
 
         <div
           ref={viewportRef}
-          className="mt-10 overflow-visible lg:mt-9 lg:w-full lg:overflow-hidden"
+          className="mt-9 overflow-visible xl:mt-9 xl:w-full xl:overflow-hidden"
         >
           <div
             ref={trackRef}
             data-process-list
-            className="grid gap-4 lg:flex lg:w-max lg:gap-5"
+            className="grid gap-4 sm:grid-cols-2 xl:flex xl:w-max xl:gap-5"
           >
             {steps.map((step) => (
               <article
                 data-process-card
                 key={step.number}
-                className="group relative min-h-[340px] overflow-hidden rounded-[20px] border border-white/16 bg-white/92 p-6 text-cyprus shadow-[0_24px_70px_rgba(0,0,0,0.16)] backdrop-blur-md lg:min-h-[285px] lg:w-[388px] lg:p-5"
+                className="group relative min-h-[260px] overflow-hidden rounded-[20px] border border-white/16 bg-white/92 p-5 text-cyprus shadow-[0_24px_70px_rgba(0,0,0,0.16)] backdrop-blur-md md:min-h-[300px] md:p-6 xl:min-h-[285px] xl:w-[388px] xl:p-5"
               >
                 <div className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-primary transition-transform duration-500 group-hover:scale-x-100" />
-                <p className="text-[72px] font-semibold leading-none tracking-[-0.08em] text-primary/12 lg:text-[78px]">
+                <p className="text-[58px] font-semibold leading-none tracking-[-0.08em] text-primary/12 md:text-[70px] xl:text-[78px]">
                   {step.number}
                 </p>
-                <div className="mt-5">
+                <div className="mt-3 md:mt-5">
                   <p className="mb-3 text-[14px] font-semibold uppercase tracking-[0.16em] text-primary">
                     {step.eyebrow}
                   </p>
-                  <h3 className="max-w-[320px] text-[clamp(27px,2vw,36px)] font-semibold leading-[1.05] tracking-[-0.03em] text-cyprus">
+                  <h3 className="max-w-[320px] text-[clamp(24px,5.8vw,36px)] font-semibold leading-[1.05] tracking-[-0.03em] text-cyprus">
                     {step.title}
                   </h3>
                   <p className="mt-3 text-[15px] leading-[1.42] text-cyprus/68">
@@ -316,7 +321,7 @@ export default function HomeProcessSection() {
           </div>
         </div>
 
-        <div className="mt-6 hidden h-px w-full overflow-hidden bg-white/18 lg:block">
+        <div className="mt-6 hidden h-px w-full overflow-hidden bg-white/18 xl:block">
           <div
             ref={progressRef}
             className="h-full w-full origin-left scale-x-0 bg-primary"

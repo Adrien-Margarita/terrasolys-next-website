@@ -9,6 +9,7 @@ import { constructionServiceFaqItems } from "@/components/sections/construction-
 import { renovationServiceFaqItems as ombriereServiceFaqItems } from "@/components/sections/ombriere-service/renovationServiceData";
 import { renovationServiceFaqItems as panneauxSolServiceFaqItems } from "@/components/sections/panneaux-sol-service/renovationServiceData";
 import { renovationServiceFaqItems } from "@/components/sections/renovation-service/renovationServiceData";
+import { siteUrl } from "@/lib/site";
 import { getService, services } from "../data";
 
 type Props = {
@@ -16,6 +17,15 @@ type Props = {
     slug: string;
   }>;
 };
+
+const serviceProvider = {
+  "@type": "Organization",
+  "@id": `${siteUrl}/#organization`,
+  name: "ENERVIA",
+};
+
+const serializeJsonLd = (data: unknown) =>
+  JSON.stringify(data).replace(/</g, "\\u003c");
 
 export function generateStaticParams() {
   return services.map((service) => ({
@@ -173,10 +183,7 @@ export default async function ServicePage({ params }: Props) {
         "Bâtiment agricole solaire",
         "Construction de hangar agricole solaire",
       ],
-      provider: {
-        "@type": "Organization",
-        name: "Enervia",
-      },
+      provider: serviceProvider,
       areaServed: "France",
       serviceType: "Construction de bâtiments agricoles photovoltaïques",
       description:
@@ -202,11 +209,11 @@ export default async function ServicePage({ params }: Props) {
       <>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceStructuredData) }}
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(serviceStructuredData) }}
         />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqStructuredData) }}
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqStructuredData) }}
         />
         <ConstructionServicePage />
       </>
@@ -223,10 +230,7 @@ export default async function ServicePage({ params }: Props) {
         "Toiture photovoltaïque agricole",
         "Couverture agricole photovoltaïque",
       ],
-      provider: {
-        "@type": "Organization",
-        name: "Enervia",
-      },
+      provider: serviceProvider,
       areaServed: "France",
       serviceType: "Rénovation de toitures agricoles photovoltaïques",
       description:
@@ -252,11 +256,11 @@ export default async function ServicePage({ params }: Props) {
       <>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceStructuredData) }}
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(serviceStructuredData) }}
         />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqStructuredData) }}
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqStructuredData) }}
         />
         <RenovationServicePage />
       </>
@@ -274,10 +278,7 @@ export default async function ServicePage({ params }: Props) {
         "Parking photovoltaïque",
         "Ombrière photovoltaïque agricole",
       ],
-      provider: {
-        "@type": "Organization",
-        name: "Enervia",
-      },
+      provider: serviceProvider,
       areaServed: "France",
       serviceType: "Conception et accompagnement de projets d'ombrières photovoltaïques",
       description:
@@ -303,11 +304,11 @@ export default async function ServicePage({ params }: Props) {
       <>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceStructuredData) }}
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(serviceStructuredData) }}
         />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqStructuredData) }}
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqStructuredData) }}
         />
         <OmbriereServicePage />
       </>
@@ -325,10 +326,7 @@ export default async function ServicePage({ params }: Props) {
         "Installation photovoltaïque au sol",
         "Panneaux sol photovoltaïques",
       ],
-      provider: {
-        "@type": "Organization",
-        name: "Enervia",
-      },
+      provider: serviceProvider,
       areaServed: "France",
       serviceType: "Étude et accompagnement de projets photovoltaïques au sol",
       description:
@@ -354,11 +352,11 @@ export default async function ServicePage({ params }: Props) {
       <>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceStructuredData) }}
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(serviceStructuredData) }}
         />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqStructuredData) }}
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqStructuredData) }}
         />
         <PanneauxSolServicePage />
       </>

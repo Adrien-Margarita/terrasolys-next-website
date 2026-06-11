@@ -3,15 +3,15 @@
 import React from "react";
 import gsap from "gsap";
 import Image from "next/image";
+import Link from "next/link";
 import logoEnervia from "@/app/images/logo-enervia.webp";
 
 const navigation = [
+  { label: "À propos", href: "/a-propos" },
   { label: "Construction", href: "/services/construction-batiment-agricole-photovoltaique" },
   { label: "Toiture", href: "/services/renovation-toiture-photovoltaique" },
   { label: "Ombrière", href: "/services/ombriere-photovoltaique" },
   { label: "Panneaux au sol", href: "/services/panneaux-sol-photovoltaiques" },
-  { label: "Recrutement", href: "/recrutement" },
-  { label: "Blog", href: "/blog" },
 ];
 
 export default function HeaderSection() {
@@ -163,7 +163,7 @@ export default function HeaderSection() {
           "border-white/60 bg-white/85 shadow-[0_18px_60px_rgba(11,33,49,0.18)] backdrop-blur-xl",
         ].join(" ")}
       >
-        <a
+        <Link
           href="/"
           aria-label="Accueil Enervia"
           className="group flex h-12 items-center rounded-full bg-white px-3 outline-none transition-transform duration-300 hover:scale-[1.02] focus-visible:ring-2 focus-visible:ring-primary/60"
@@ -174,7 +174,7 @@ export default function HeaderSection() {
             priority
             className="h-auto w-[132px] md:w-[150px]"
           />
-        </a>
+        </Link>
 
         <nav
           ref={navRef}
@@ -185,7 +185,7 @@ export default function HeaderSection() {
           ].join(" ")}
         >
           {navigation.map((item) => (
-            <a
+            <Link
               data-nav-link
               key={item.href}
               href={item.href}
@@ -202,12 +202,12 @@ export default function HeaderSection() {
                     "bg-primary/10",
                 ].join(" ")}
               />
-            </a>
+            </Link>
           ))}
         </nav>
 
         <div className="flex items-center gap-2">
-          <a
+          <Link
             ref={ctaRef}
             data-header-cta
             href="/contact"
@@ -217,7 +217,7 @@ export default function HeaderSection() {
             <span className="relative z-10 transition-transform duration-300 ease-out group-hover:-translate-y-[1px]">
               Contact
             </span>
-          </a>
+          </Link>
 
           <button
             type="button"
@@ -254,7 +254,7 @@ export default function HeaderSection() {
       >
         <nav aria-label="Navigation mobile" className="grid gap-1">
           {navigation.map((item) => (
-            <a
+            <Link
               data-mobile-link
               key={item.href}
               href={item.href}
@@ -262,16 +262,16 @@ export default function HeaderSection() {
               className="rounded-[18px] px-4 py-3 text-[17px] font-medium text-cyprus transition hover:bg-mist focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
             >
               {item.label}
-            </a>
+            </Link>
           ))}
-          <a
+          <Link
             data-mobile-link
             href="/contact"
             onClick={() => setIsOpen(false)}
             className="mt-2 inline-flex items-center justify-center rounded-[18px] bg-primary px-4 py-3 text-[17px] font-semibold text-white transition hover:bg-cyprus focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
           >
             Étudier mon projet
-          </a>
+          </Link>
         </nav>
       </div>
     </header>

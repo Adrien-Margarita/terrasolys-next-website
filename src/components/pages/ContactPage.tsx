@@ -1,9 +1,12 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
+import Script from "next/script";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import batimentAgricolePhotovoltaique from "@/app/images/batiment-agricole-photovoltaique.webp";
+import logoEnerviaFull from "@/app/images/logo-enervia-full.webp";
 
 const projectTypes = [
   "Construction",
@@ -34,21 +37,37 @@ const contactFacts = [
   { value: "03", label: "Étude projet" },
 ];
 
+type FormStatus = "idle" | "sending" | "success" | "error";
+
+const turnstileSiteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || "";
+
 export default function ContactPage() {
   const rootRef = React.useRef<HTMLElement>(null);
   const imageRef = React.useRef<HTMLDivElement>(null);
+  const [formStatus, setFormStatus] = React.useState<FormStatus>("idle");
+  const [formMessage, setFormMessage] = React.useState("");
+  const [turnstileToken, setTurnstileToken] = React.useState("");
 
-  React.useEffect(() => {
+  React.useLayoutEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
 
     const context = gsap.context(() => {
       gsap
         .timeline({ defaults: { ease: "power3.out" } })
-        .from("[data-contact-kicker]", {
+        .from("[data-contact-logo]", {
           y: 18,
           opacity: 0,
-          duration: 0.5,
+          duration: 0.56,
         })
+        .from(
+          "[data-contact-kicker]",
+          {
+            y: 18,
+            opacity: 0,
+            duration: 0.5,
+          },
+          "-=0.34",
+        )
         .from(
           "[data-contact-title-line] > span",
           {
@@ -168,9 +187,79 @@ export default function ContactPage() {
     return () => context.revert();
   }, []);
 
+  React.useEffect(() => {
+    window.enerviaTurnstileSuccess = (token: string) => {
+      setTurnstileToken(token);
+    };
+
+    window.enerviaTurnstileExpired = () => {
+      setTurnstileToken("");
+    };
+
+    return () => {
+      delete window.enerviaTurnstileSuccess;
+      delete window.enerviaTurnstileExpired;
+    };
+  }, []);
+
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+
+    const form = event.currentTarget;
+    const formData = new FormData(form);
+
+    setFormStatus("sending");
+    setFormMessage("");
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          name: String(formData.get("name") || ""),
+          phone: String(formData.get("phone") || ""),
+          email: String(formData.get("email") || ""),
+          projectType: String(formData.get("projectType") || ""),
+          message: String(formData.get("message") || ""),
+          company: String(formData.get("company") || ""),
+          turnstileToken,
+        }),
+      });
+
+      const result = (await response.json()) as { message?: string };
+
+      if (!response.ok) {
+        throw new Error(result.message || "L'envoi a échoué.");
+      }
+
+      form.reset();
+      setTurnstileToken("");
+      window.turnstile?.reset();
+      setFormStatus("success");
+      setFormMessage("Votre demande a bien été envoyée. Nous revenons vers vous rapidement.");
+    } catch (error) {
+      setTurnstileToken("");
+      window.turnstile?.reset();
+      setFormStatus("error");
+      setFormMessage(
+        error instanceof Error
+          ? error.message
+          : "L'envoi a échoué. Vous pouvez nous contacter par email.",
+      );
+    }
+  };
+
   return (
     <main ref={rootRef} className="bg-cyprus text-white">
-      <section className="relative min-h-screen overflow-hidden px-[19px] pb-[64px] pt-[132px] md:px-[64px] md:pb-[84px] md:pt-[156px]">
+      {turnstileSiteKey ? (
+        <Script
+          src="https://challenges.cloudflare.com/turnstile/v0/api.js"
+          strategy="afterInteractive"
+        />
+      ) : null}
+      <section className="relative min-h-[100svh] overflow-hidden px-[19px] pb-[64px] pt-[128px] md:px-[44px] md:pb-[84px] md:pt-[144px] xl:min-h-[100svh] xl:overflow-visible xl:px-[64px] xl:pb-8 xl:pt-24">
         <video
           data-contact-video
           src="/videos/enervia.mp4"
@@ -186,15 +275,26 @@ export default function ContactPage() {
         <div className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-cyprus to-transparent" />
         <div className="absolute inset-0 bg-[linear-gradient(125deg,rgba(108,141,214,0.32)_0%,transparent_34%,rgba(255,255,255,0.08)_70%,transparent_100%)]" />
 
-        <div className="relative z-10 mx-auto grid min-h-[calc(100vh-220px)] w-[1524px] max-w-full gap-12 lg:grid-cols-[minmax(0,0.82fr)_minmax(560px,0.62fr)] lg:items-center lg:gap-16 xl:gap-24">
-          <div className="max-w-[980px]">
+        <div className="relative z-10 mx-auto grid min-h-[calc(100svh-220px)] w-[1524px] max-w-full gap-10 xl:min-h-[calc(100svh-128px)] xl:grid-cols-[minmax(0,0.82fr)_minmax(500px,0.58fr)] xl:items-center xl:gap-16">
+          <div className="max-w-[980px] xl:max-w-none">
+            <div
+              data-contact-logo
+              className="mb-6 inline-flex rounded-full bg-white/90 px-4 py-3 shadow-[0_18px_54px_rgba(0,0,0,0.14)] backdrop-blur md:px-5 xl:mb-5 xl:py-2.5"
+            >
+              <Image
+                src={logoEnerviaFull}
+                alt="Enervia"
+                priority
+                className="h-auto w-[min(54vw,190px)] rounded-full md:w-[220px] xl:w-[210px]"
+              />
+            </div>
             <p
               data-contact-kicker
-              className="mb-6 text-[15px] font-medium uppercase tracking-[0.22em] text-white/68"
+              className="mb-5 text-[15px] font-medium uppercase tracking-[0.22em] text-white/68 xl:mb-4"
             >
               Contact Enervia
             </p>
-            <h1 className="text-[clamp(52px,7.2vw,146px)] font-semibold leading-[1.01] tracking-[clamp(-0.7px,-0.045vw,-0.25px)]">
+            <h1 className="text-[clamp(42px,5.3vw,92px)] font-semibold leading-[1.02] tracking-[clamp(-0.6px,-0.035vw,-0.2px)]">
               <span
                 data-contact-title-line
                 className="relative block overflow-hidden pb-[0.16em]"
@@ -212,7 +312,7 @@ export default function ContactPage() {
             </h1>
             <p
               data-contact-copy
-              className="mt-8 max-w-[760px] text-[clamp(20px,1.55vw,30px)] leading-[1.38] text-white/76"
+              className="mt-6 max-w-[700px] text-[clamp(18px,1.25vw,24px)] leading-[1.42] text-white/76 xl:mt-5"
             >
               Un projet de bâtiment, de toiture ou de surface photovoltaïque se
               décide avec les bonnes données. Envoyez les premières
@@ -221,17 +321,17 @@ export default function ContactPage() {
 
             <div
               data-contact-copy
-              className="mt-10 grid max-w-[720px] gap-3 sm:grid-cols-3"
+              className="mt-8 grid max-w-[700px] gap-3 sm:grid-cols-3 xl:mt-7"
             >
               {contactFacts.map((fact) => (
                 <div
                   key={fact.label}
-                  className="border-t border-white/22 pt-4"
+                  className="border-t border-white/22 pt-4 xl:pt-3"
                 >
                   <p className="text-[14px] font-semibold text-primary">
                     {fact.value}
                   </p>
-                  <p className="mt-3 text-[16px] font-medium text-white/78">
+                  <p className="mt-3 text-[16px] font-medium text-white/78 xl:mt-2">
                     {fact.label}
                   </p>
                 </div>
@@ -241,26 +341,28 @@ export default function ContactPage() {
 
           <form
             data-contact-form
-            onSubmit={(event) => event.preventDefault()}
-            className="relative box-border w-full overflow-hidden rounded-[18px] bg-white p-6 text-cyprus shadow-[0_34px_100px_rgba(0,0,0,0.28)] md:p-9 lg:justify-self-end lg:p-10 xl:p-12"
+            onSubmit={handleSubmit}
+            className="relative box-border w-full max-w-[780px] overflow-hidden rounded-[18px] bg-white p-6 text-cyprus shadow-[0_34px_100px_rgba(0,0,0,0.28)] md:p-8 xl:max-w-none xl:justify-self-end xl:p-5 2xl:p-6"
           >
             <div className="absolute inset-x-0 top-0 h-2 bg-primary" />
-            <div className="mb-8 border-b border-cyprus/10 pb-7">
+            <div className="mb-6 border-b border-cyprus/10 pb-5 xl:mb-4 xl:pb-4">
               <p className="text-[13px] font-semibold uppercase tracking-[0.16em] text-primary">
-                Demande d'étude
+                Demande d&apos;étude
               </p>
-              <h2 className="mt-4 max-w-[520px] text-[clamp(30px,2.6vw,48px)] font-semibold leading-[1] tracking-[-0.045em]">
+              <h2 className="mt-3 max-w-[520px] text-[clamp(28px,2.2vw,40px)] font-semibold leading-[1] tracking-[-0.045em] xl:text-[34px]">
                 Dites-nous où commence le projet.
               </h2>
             </div>
 
-            <div className="grid gap-5 md:grid-cols-2 md:gap-x-7 md:gap-y-6">
+            <div className="grid gap-4 md:grid-cols-2 md:gap-x-5 md:gap-y-4 xl:gap-y-3">
               <label className="grid gap-2">
                 <span className="text-[14px] font-semibold text-cyprus/70">Nom</span>
                 <input
                   name="name"
                   type="text"
-                  className="h-[52px] min-h-[52px] rounded-[10px] border border-cyprus/10 bg-mist px-4 text-[16px] outline-none transition focus:border-primary focus:bg-white"
+                  autoComplete="name"
+                  required
+                  className="h-[48px] min-h-[48px] rounded-[10px] border border-cyprus/10 bg-mist px-4 text-[16px] outline-none transition focus:border-primary focus:bg-white xl:h-[42px] xl:min-h-[42px]"
                 />
               </label>
               <label className="grid gap-2">
@@ -268,23 +370,28 @@ export default function ContactPage() {
                 <input
                   name="phone"
                   type="tel"
-                  className="h-[52px] min-h-[52px] rounded-[10px] border border-cyprus/10 bg-mist px-4 text-[16px] outline-none transition focus:border-primary focus:bg-white"
+                  autoComplete="tel"
+                  required
+                  className="h-[48px] min-h-[48px] rounded-[10px] border border-cyprus/10 bg-mist px-4 text-[16px] outline-none transition focus:border-primary focus:bg-white xl:h-[42px] xl:min-h-[42px]"
                 />
               </label>
-              <label className="grid gap-2 md:col-span-2">
+              <label className="grid gap-2 md:col-span-2 xl:col-span-1">
                 <span className="text-[14px] font-semibold text-cyprus/70">Email</span>
                 <input
                   name="email"
                   type="email"
-                  className="h-[52px] min-h-[52px] rounded-[10px] border border-cyprus/10 bg-mist px-4 text-[16px] outline-none transition focus:border-primary focus:bg-white"
+                  autoComplete="email"
+                  required
+                  className="h-[48px] min-h-[48px] rounded-[10px] border border-cyprus/10 bg-mist px-4 text-[16px] outline-none transition focus:border-primary focus:bg-white xl:h-[42px] xl:min-h-[42px]"
                 />
               </label>
-              <label className="grid gap-2 md:col-span-2">
+              <label className="grid gap-2 md:col-span-2 xl:col-span-1">
                 <span className="text-[14px] font-semibold text-cyprus/70">Type de projet</span>
                 <select
                   name="projectType"
-                  className="h-[52px] min-h-[52px] rounded-[10px] border border-cyprus/10 bg-mist px-4 text-[16px] outline-none transition focus:border-primary focus:bg-white"
+                  className="h-[48px] min-h-[48px] rounded-[10px] border border-cyprus/10 bg-mist px-4 text-[16px] outline-none transition focus:border-primary focus:bg-white xl:h-[42px] xl:min-h-[42px]"
                   defaultValue=""
+                  required
                 >
                   <option value="" disabled>
                     Sélectionner
@@ -298,33 +405,74 @@ export default function ContactPage() {
                 <span className="text-[14px] font-semibold text-cyprus/70">Message</span>
                 <textarea
                   name="message"
-                  rows={6}
-                  className="resize-none rounded-[10px] border border-cyprus/10 bg-mist px-4 py-4 text-[16px] outline-none transition focus:border-primary focus:bg-white"
+                  rows={3}
+                  required
+                  className="resize-none rounded-[10px] border border-cyprus/10 bg-mist px-4 py-4 text-[16px] outline-none transition focus:border-primary focus:bg-white xl:py-3"
                   placeholder="Localisation, surface, bâtiment existant ou à construire, contraintes particulières..."
                 />
               </label>
+              <label className="hidden">
+                <span>Entreprise</span>
+                <input name="company" type="text" tabIndex={-1} autoComplete="off" />
+              </label>
             </div>
 
-            <div className="mt-7 flex flex-col gap-4 border-t border-cyprus/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
-              <p className="max-w-[330px] text-[14px] leading-[1.45] text-cyprus/54">
+            <div className="mt-3 min-h-[65px]">
+              {turnstileSiteKey ? (
+                <div
+                  className="cf-turnstile"
+                  data-sitekey={turnstileSiteKey}
+                  data-theme="light"
+                  data-size="normal"
+                  data-callback="enerviaTurnstileSuccess"
+                  data-expired-callback="enerviaTurnstileExpired"
+                  data-error-callback="enerviaTurnstileExpired"
+                />
+              ) : (
+                <p className="rounded-[10px] bg-amber-50 px-3 py-2 text-[13px] leading-[1.35] text-amber-800">
+                  Protection anti-spam à configurer avant mise en ligne.
+                </p>
+              )}
+            </div>
+
+            <div className="mt-3 flex flex-col gap-4 border-t border-cyprus/10 pt-3 sm:flex-row sm:items-center sm:justify-between">
+              <p className="max-w-[330px] text-[13px] leading-[1.4] text-cyprus/54">
                 Les informations transmises servent uniquement à qualifier la
                 faisabilité de votre demande.
               </p>
               <button
                 type="submit"
-                className="group relative inline-flex h-12 shrink-0 items-center justify-center overflow-hidden rounded-full bg-cyprus px-6 text-[16px] font-semibold text-white transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                disabled={
+                  formStatus === "sending" || (Boolean(turnstileSiteKey) && !turnstileToken)
+                }
+                className="group relative inline-flex h-12 shrink-0 items-center justify-center overflow-hidden rounded-full bg-cyprus px-6 text-[16px] font-semibold text-white transition disabled:cursor-not-allowed disabled:opacity-55 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
               >
                 <span className="absolute inset-0 origin-left scale-x-0 bg-primary transition-transform duration-500 ease-out group-hover:scale-x-100" />
-                <span className="relative">Envoyer ma demande</span>
+                <span className="relative">
+                  {formStatus === "sending" ? "Envoi en cours..." : "Envoyer ma demande"}
+                </span>
               </button>
             </div>
+            {formMessage ? (
+              <p
+                role="status"
+                className={[
+                  "mt-4 rounded-[10px] px-4 py-3 text-[14px] leading-[1.45]",
+                  formStatus === "success"
+                    ? "bg-primary/10 text-cyprus"
+                    : "bg-red-50 text-red-700",
+                ].join(" ")}
+              >
+                {formMessage}
+              </p>
+            ) : null}
           </form>
         </div>
       </section>
 
       <section
         data-contact-method
-        className="relative overflow-hidden bg-mist px-[19px] py-[96px] text-cyprus md:px-[64px] md:py-[130px]"
+        className="relative overflow-hidden bg-mist px-[19px] py-[96px] text-cyprus md:px-[44px] md:py-[130px] xl:px-[64px]"
       >
         <div className="absolute inset-x-0 top-0 h-px bg-cyprus/10" />
         <div className="mx-auto grid w-[1524px] max-w-full gap-12 lg:grid-cols-[minmax(360px,0.46fr)_minmax(0,1fr)] lg:items-center lg:gap-20">

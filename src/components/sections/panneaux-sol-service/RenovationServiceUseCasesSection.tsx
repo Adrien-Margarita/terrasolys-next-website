@@ -8,7 +8,7 @@ import { useCases } from "./renovationServiceData";
 export default function RenovationServiceUseCasesSection() {
   const rootRef = React.useRef<HTMLElement>(null);
 
-  React.useEffect(() => {
+  React.useLayoutEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
 
     const context = gsap.context(() => {

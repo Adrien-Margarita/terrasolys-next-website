@@ -3,13 +3,13 @@
 import React from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import batimentAgricolePhotovoltaique from "@/app/images/batiment-agricole-photovoltaique.webp";
+import batimentAgricolePhotovoltaique from "@/app/images/renovation-toiture.webp";
 import { designPillars } from "./constructionServiceData";
-
+ 
 export default function ConstructionServiceDesignSection() {
   const rootRef = React.useRef<HTMLElement>(null);
 
-  React.useEffect(() => {
+  React.useLayoutEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
 
     const context = gsap.context(() => {

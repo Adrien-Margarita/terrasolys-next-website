@@ -1,6 +1,7 @@
 import batimentAgricolePhotovoltaique from "@/app/images/batiment-agricole-photovoltaique.webp";
 import champsSolaires from "@/app/images/champs-solaires.webp";
 import ombrieresPhotovoltaique from "@/app/images/ombrieres-photovoltaique.webp";
+import batimentAgricole from "@/app/images/batiment-agricole-equestre.webp";
 
 export const services = [
   {
@@ -9,7 +10,7 @@ export const services = [
     title: "Construction de bâtiment agricole photovoltaïque",
     description:
       "Enervia accompagne les exploitations agricoles dans la création de bâtiments neufs adaptés aux usages agricoles et valorisés par une toiture photovoltaïque.",
-    image: batimentAgricolePhotovoltaique,
+    image: batimentAgricole,
     imagePosition: "center",
     benefits: [
       "Bâtiment conçu autour de l'usage agricole",

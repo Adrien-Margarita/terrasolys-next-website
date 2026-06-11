@@ -2,6 +2,10 @@ This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-
 
 ## Getting Started
 
+## Documentation projet
+
+- [Configuration du formulaire de contact](docs/configuration-formulaire-contact.md)
+
 First, run the development server:
 
 ```bash

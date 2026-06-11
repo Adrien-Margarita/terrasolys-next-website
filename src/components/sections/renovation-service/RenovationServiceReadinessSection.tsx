@@ -8,7 +8,7 @@ import { projectChecks } from "./renovationServiceData";
 export default function RenovationServiceReadinessSection() {
   const rootRef = React.useRef<HTMLElement>(null);
 
-  React.useEffect(() => {
+  React.useLayoutEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
 
     const context = gsap.context(() => {
@@ -52,9 +52,10 @@ export default function RenovationServiceReadinessSection() {
   return (
     <section
       ref={rootRef}
-      className="flex min-h-screen items-center bg-white px-[19px] py-[104px] text-cyprus md:px-[64px] md:py-[120px]"
+      className="relative flex min-h-screen items-center overflow-hidden bg-cyprus px-[19px] py-[104px] text-white md:px-[64px] md:py-[120px]"
     >
-      <div className="mx-auto w-[1524px] max-w-full">
+      <div className="absolute -inset-px bg-[linear-gradient(135deg,rgba(32,65,135,0.26)_0%,rgba(11,33,49,0.96)_42%,rgba(11,33,49,1)_100%)]" />
+      <div className="relative z-10 mx-auto w-[1524px] max-w-full">
         <p
           data-ready-kicker
           className="mb-6 text-[15px] font-medium uppercase tracking-[0.22em] text-primary"
@@ -82,17 +83,26 @@ export default function RenovationServiceReadinessSection() {
             <article
               data-ready-item
               key={block.title}
-              className="rounded-[18px] border border-cyprus/10 bg-mist p-6 md:p-7"
+              className="rounded-[18px] border border-white/14 bg-white/10 p-6 text-white shadow-[0_24px_70px_rgba(0,0,0,0.18)] backdrop-blur-md md:p-7"
             >
               <h3 className="text-[clamp(27px,2.4vw,42px)] font-semibold leading-[1.05] tracking-[-0.04em]">
                 {block.title}
               </h3>
-              <p className="mt-5 text-[17px] leading-[1.55] text-cyprus/68">
+              <p className="mt-5 text-[17px] leading-[1.55] text-white/68">
                 {block.text}
               </p>
             </article>
           ))}
         </div>
+        <a
+          href="/contact"
+          className="group relative mt-9 inline-flex min-h-[52px] items-center overflow-hidden rounded-full bg-primary px-7 py-4 text-[17px] font-semibold text-white shadow-[0_18px_48px_rgba(32,65,135,0.36)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
+        >
+          <span className="absolute inset-0 origin-left scale-x-0 rounded-full bg-white transition-transform duration-500 ease-out group-hover:scale-x-100" />
+          <span className="relative z-10 transition-colors duration-300 group-hover:text-cyprus">
+            Vérifier ma toiture
+          </span>
+        </a>
       </div>
     </section>
   );

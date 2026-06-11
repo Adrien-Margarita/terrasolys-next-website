@@ -9,7 +9,7 @@ import { designPillars, proofItems } from "./renovationServiceData";
 export default function RenovationServiceHeroSection() {
   const rootRef = React.useRef<HTMLElement>(null);
 
-  React.useEffect(() => {
+  React.useLayoutEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
 
     const context = gsap.context(() => {
