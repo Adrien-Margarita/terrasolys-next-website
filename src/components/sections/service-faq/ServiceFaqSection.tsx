@@ -14,6 +14,7 @@ type ServiceFaqItem = {
 type ServiceFaqSectionProps = {
   titleSecondLine: string;
   description: string;
+  chips?: string[];
   items: ServiceFaqItem[];
   animationKey: string;
 };
@@ -21,6 +22,7 @@ type ServiceFaqSectionProps = {
 export default function ServiceFaqSection({
   titleSecondLine,
   description,
+  chips = [],
   items,
   animationKey,
 }: ServiceFaqSectionProps) {
@@ -125,6 +127,18 @@ export default function ServiceFaqSection({
             >
               {description}
             </p>
+            {chips.length > 0 ? (
+              <ul className="mt-6 flex flex-wrap gap-2">
+                {chips.map((chip) => (
+                  <li
+                    key={chip}
+                    className="rounded-full border border-cyprus/10 bg-white px-4 py-2 text-[14px] font-semibold text-cyprus/64 shadow-[0_12px_34px_rgba(11,33,49,0.06)]"
+                  >
+                    {chip}
+                  </li>
+                ))}
+              </ul>
+            ) : null}
             <div className="mt-4 flex justify-center">
               <div className="flex h-[128px] w-[128px] items-center justify-center rounded-full bg-white/10 p-2 shadow-[0_10px_30px_rgba(11,33,49,0.12)]">
                 <Image

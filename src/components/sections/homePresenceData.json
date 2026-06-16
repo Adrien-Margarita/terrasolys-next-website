@@ -1,0 +1,182 @@
+{
+  "offices": [
+    {
+      "id": "breville-sur-mer",
+      "name": "Siège commercial",
+      "city": "Bréville-sur-Mer",
+      "address": "50290 Bréville-sur-Mer",
+      "department": "Manche",
+      "coordinates": {
+        "lat": 48.865,
+        "lng": -1.558
+      },
+      "role": "Direction générale"
+    },
+    {
+      "id": "carqueiranne",
+      "name": "Direction commerciale",
+      "city": "Carqueiranne",
+      "address": "8 avenue Victoire Mangot, 83320 Carqueiranne",
+      "department": "Var",
+      "coordinates": {
+        "lat": 43.095,
+        "lng": 6.073
+      },
+      "role": "Direction commerciale"
+    },
+    {
+      "id": "Evry",
+      "name": "Pôle administratif",
+      "city": "Evry",
+      "address": "91000 Evry",
+      "department": "Val-de-Marne",
+      "coordinates": {
+        "lat": 48.629,
+        "lng": 2.441
+      },
+      "role": "Pôle administratif"
+    }
+  ],
+  "salesRepresentatives": [
+    {
+      "id": "commercial-78",
+      "name": "Référent commercial",
+      "base": "Versailles",
+      "department": "Yvelines · 78",
+      "coordinates": {
+        "lat": 48.8049,
+        "lng": 1.8592
+      }
+    },
+    {
+      "id": "commercial-35",
+      "name": "Référent commercial",
+      "base": "Rennes",
+      "department": "Ille-et-Vilaine · 35",
+      "coordinates": {
+        "lat": 48.1173,
+        "lng": -1.6778
+      }
+    },
+    {
+      "id": "commercial-86",
+      "name": "Référent commercial",
+      "base": "Poitiers",
+      "department": "Vienne · 86",
+      "coordinates": {
+        "lat": 46.5802,
+        "lng": 0.3404
+      }
+    },
+    {
+      "id": "commercial-83",
+      "name": "Référent commercial",
+      "base": "Puget-sur-Argens",
+      "department": "Var · 83",
+      "coordinates": {
+        "lat": 43.450001,
+        "lng": 6.683330
+      }
+    },
+        {
+      "id": "commercial-83-Toulon",
+      "name": "Référent équestre",
+      "base": "Toulon",
+      "department": "Var · 83",
+      "coordinates": {
+        "lat": 43.450001,
+        "lng": 6.683330
+      }
+    },
+    {
+      "id": "commercial-57",
+      "name": "Référent commercial",
+      "base": "Nancy",
+      "department": "Moselle · 57",
+      "coordinates": {
+        "lat": 49.1193,
+        "lng": 6.1757
+      }
+    },
+    {
+      "id": "commercial-17",
+      "name": "Référent commercial",
+      "base": "Royan",
+      "department": "Charente-Maritime · 17",
+      "coordinates": {
+        "lat": 45.75,
+        "lng": -0.6333
+      }
+    },
+    {
+      "id": "commercial-85",
+      "name": "Référent commercial",
+      "base": "La Roche-sur-Yon",
+      "department": "Vendée · 85",
+      "coordinates": {
+        "lat": 46.6705,
+        "lng": -1.4264
+      }
+    },
+    {
+      "id": "commercial-10",
+      "name": "Référent commercial",
+      "base": "Troyes",
+      "department": "Aube · 10 ",
+      "coordinates": {
+        "lat": 48.2973,
+        "lng": 4.0744
+      }
+    },
+    {
+      "id": "commercial-29",
+      "name": "Référent commercial",
+      "base": "Quimper",
+      "department": "Finistère · 29",
+      "coordinates": {
+        "lat": 47.996,
+        "lng": -4.102
+      }
+    },
+    {
+      "id": "commercial-13",
+      "name": "Référent commercial",
+      "base": "Trets",
+      "department": "Bouches-du-Rhône · 13",
+      "coordinates": {
+        "lat": 43.4485,
+        "lng": 5.6849
+      }
+    },
+    {
+      "id": "commercial-56",
+      "name": "Référent commercial",
+      "base": "Lorient",
+      "department": "Morbihan · 56",
+      "coordinates": {
+        "lat": 47.7482,
+        "lng": -3.3702
+      }
+    },
+    {
+      "id": "commercial-67",
+      "name": "Référent commercial",
+      "base": "Strasbourg",
+      "department": "Bas-Rhin · 67",
+      "coordinates": {
+        "lat": 48.5734,
+        "lng": 7.7521
+      }
+    },
+    {
+      "id": "commercial-30",
+      "name": "Référent commercial",
+      "base": "Nîmes",
+      "department": "Gard · 30",
+      "coordinates": {
+        "lat": 43.8367,
+        "lng": 4.3601
+      }
+    }
+  ]
+}

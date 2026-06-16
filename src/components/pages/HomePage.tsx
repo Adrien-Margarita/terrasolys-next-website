@@ -1,10 +1,10 @@
 import HomeHeroSection from "@/components/sections/HomeHeroSection";
 import FinalCtaSection from "@/components/sections/FinalCtaSection";
 import HomeFaqSection from "@/components/sections/HomeFaqSection";
+import HomePresenceSection from "@/components/sections/HomePresenceSection";
 import HomeProcessSection from "@/components/sections/HomeProcessSection";
 import HomeSolutionsSection from "@/components/sections/HomeSolutionsSection";
 import HomeStatsSection from "@/components/sections/HomeStatsSection";
-import HomeWhySection from "@/components/sections/HomeWhySection";
 import { faqItems } from "@/components/sections/homeFaqData";
 
 export default function HomePage() {
@@ -33,6 +33,7 @@ export default function HomePage() {
       <HomeStatsSection />
       <HomeProcessSection />
       <HomeSolutionsSection />
+      <HomePresenceSection />
       <HomeFaqSection />
       <FinalCtaSection />
     </>
