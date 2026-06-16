@@ -5,6 +5,9 @@ export const metadata: Metadata = {
   title: "Mentions légales",
   description:
     "Mentions légales du site Enervia : éditeur, responsable de publication, hébergement, propriété intellectuelle et contact.",
+  alternates: {
+    canonical: "/mentions-legales",
+  },
 };
 
 const legalSections = [

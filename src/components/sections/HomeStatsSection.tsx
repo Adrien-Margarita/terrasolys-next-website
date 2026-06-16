@@ -18,15 +18,15 @@ const stats = [
     id: "projects",
     value: 600,
     suffix: "+",
-    label: "projets accompagnés",
-    description: "Des faisabilités pensées autour des usages, du foncier et du potentiel solaire.",
+    label: "permis de construire",
+    description: "Enervia développe les dossiers administratifs et agricoles pour la bonne réalisation des permis de construire.",
   },
   {
     id: "buildings",
     value: 600,
     suffix: "+",
     label: "projets accompagnés",
-    description: "Des hangars, stockages et espaces agricoles conçus pour durer.",
+    description: "Des hangars, stockages et espaces agricoles conçus pour vos activités.",
   },
   {
     id: "needs",
@@ -195,7 +195,7 @@ export default function HomeStatsSection() {
   return (
     <section
       ref={rootRef}
-      className="relative isolate flex min-h-screen items-center overflow-hidden bg-cyprus px-[19px] py-[112px] md:px-[64px] md:py-[140px]"
+      className="relative isolate flex items-center overflow-hidden bg-cyprus px-[19px] py-[88px] md:px-[64px] md:py-[110px]"
     >
       <Image
         data-stats-image
@@ -205,7 +205,7 @@ export default function HomeStatsSection() {
         sizes="100vw"
         className="absolute inset-0 -z-20 size-full object-cover"
       />
-      <div className="absolute inset-0 -z-10 bg-cyprus/72" />
+      <div className="absolute inset-0 -z-10 bg-cyprus/62" />
       <div className="absolute inset-0 -z-10 bg-gradient-to-b from-cyprus/35 via-cyprus/10 to-cyprus/82" />
 
       <div className="mx-auto grid w-[1524px] max-w-full gap-12 xl:grid-cols-[minmax(0,0.82fr)_minmax(560px,1fr)] xl:items-end xl:gap-16">
@@ -234,7 +234,7 @@ export default function HomeStatsSection() {
           </h2>
           <p
             data-stats-copy
-            className="mt-7 max-w-[660px] text-[clamp(19px,1.35vw,26px)] leading-[1.35] text-white/78"
+            className="mt-7 max-w-[660px] text-[clamp(17px,1.1vw,22px)] leading-[1.35] text-white/78"
           >
             Enervia imagine des bâtiments agricoles qui répondent d&apos;abord aux
             usages de l&apos;exploitation, puis valorisent leur toiture par la
@@ -248,7 +248,7 @@ export default function HomeStatsSection() {
           >
             <span className="absolute inset-0 origin-left scale-x-0 rounded-full bg-white transition-transform duration-500 ease-out group-hover:scale-x-100" />
             <span className="relative z-10 transition-colors duration-300 group-hover:text-cyprus">
-              Parler de mon bâtiment
+              Étude de faisabilité gratuite
             </span>
           </a>
         </div>
@@ -272,7 +272,7 @@ export default function HomeStatsSection() {
                   1{stat.suffix}
                 </span>
               </p>
-              <p className="mt-5 text-[16px] leading-[1.45] text-white/72">
+              <p className="mt-5 text-[clamp(14px,0.95vw,16px)] leading-[1.45] text-white/72">
                 {stat.description}
               </p>
             </article>

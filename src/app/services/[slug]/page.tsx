@@ -71,6 +71,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
           "Construire un bâtiment agricole utile à l'exploitation et valorisé par une toiture photovoltaïque avec Enervia.",
         type: "website",
       },
+      alternates: {
+        canonical: "/services/construction-batiment-agricole-photovoltaique",
+      },
     };
   }
 
@@ -94,6 +97,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         description:
           "Rénover une toiture agricole existante et la transformer en support photovoltaïque durable avec Enervia.",
         type: "website",
+      },
+      alternates: {
+        canonical: "/services/renovation-toiture-photovoltaique",
       },
     };
   }
@@ -157,6 +163,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: service.title,
     description: service.description,
+    alternates: {
+      canonical: `/services/${service.slug}`,
+    },
   };
 }
 

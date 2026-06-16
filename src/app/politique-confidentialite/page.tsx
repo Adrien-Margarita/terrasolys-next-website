@@ -4,6 +4,9 @@ export const metadata: Metadata = {
   title: "Politique de confidentialité",
   description:
     "Politique de confidentialité Enervia : données personnelles, formulaire de contact, cookies, mesure d'audience et droits RGPD.",
+  alternates: {
+    canonical: "/politique-confidentialite",
+  },
 };
 
 const privacySections = [

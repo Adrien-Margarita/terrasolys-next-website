@@ -3,43 +3,50 @@
 import React from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import batimentAgricolePhotovoltaique from "@/app/images/batiment-equestre.webp";
+import batimentAgricolePhotovoltaique from "@/app/images/abris-de-prairie.webp";
 
 const steps = [
   {
     number: "01",
-    eyebrow: "Diagnostic",
+    eyebrow: "Étude de faisabilité",
     title: "Comprendre votre exploitation",
     description:
       "Nous partons de vos usages agricoles : stockage, élevage, matériel, flux de circulation et contraintes du site.",
   },
   {
     number: "02",
-    eyebrow: "Faisabilité",
-    title: "Évaluer le potentiel du foncier",
+    eyebrow: "Complétude du dossier",
+    title: "Récuparation des différents éléments",
     description:
-      "Orientation, accès, raccordement, surface disponible et production solaire sont étudiés pour cadrer un projet réaliste.",
+      "Nous collectons les informations techniques et administratives nécessaires à la conception du bâtiment et à l'étude de faisabilité.",
   },
   {
     number: "03",
-    eyebrow: "Conception",
-    title: "Dessiner un bâtiment utile",
+    eyebrow: "Validation du projet",
+    title: "Concevoir votre bâtiment",
     description:
-      "Le bâtiment est pensé pour servir l'activité agricole avant tout, avec une toiture adaptée à la production photovoltaïque.",
+      "Nous réalisons les plans et documents techniques pour valider le projet du permis de construire.",
   },
   {
     number: "04",
-    eyebrow: "Montage",
+    eyebrow: "Montage de l'investisseur",
     title: "Structurer le projet",
     description:
-      "Nous coordonnons les étapes techniques, administratives et partenaires pour faire avancer le projet avec clarté.",
+      "Nous préparons le dossier pour les banques afin de structurer le projet pour le financement et la mise en service du bâtiment agricole.",
   },
   {
     number: "05",
-    eyebrow: "Réalisation",
-    title: "Construire et mettre en service",
+    eyebrow: "Demande de raccordement ERDF",
+    title: "Présentation du site pour devis",
     description:
-      "Du chantier à la mise en production, Enervia accompagne la livraison d'un bâtiment agricole durable et exploitable.",
+      "Nous préparons le dossier pour le raccordement électrique ERDF et visite sur site pour implantation.",
+  },
+  {
+    number: "06",
+    eyebrow: "Signature du bail définitif",
+    title: "Concrétisation du projet",
+    description:
+      "De la signature du bail définitif à la mise en service du bâtiment agricole photovoltaïque, Enervia est là pour vous accompagner.",
   },
 ];
 
@@ -169,25 +176,32 @@ export default function HomeProcessSection() {
       });
 
       media.add("(max-width: 1279px)", () => {
-        gsap.from("[data-process-card]", {
-          y: 34,
-          opacity: 0,
-          duration: 0.58,
-          stagger: 0.08,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: "[data-process-list]",
-            start: "top 74%",
-            once: true,
+        gsap.fromTo(
+          "[data-process-card]",
+          {
+            y: 34,
+            opacity: 0,
           },
-        });
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.58,
+            stagger: 0.08,
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: rootRef.current,
+              start: "top 90%",
+              once: true,
+            },
+          },
+        );
       });
 
       gsap.fromTo(
         imageRef.current,
         {
-          scale: 1.08,
-          yPercent: -4,
+          scale: 1.03,
+          yPercent: -2,
         },
         {
           scale: 1,
@@ -232,7 +246,7 @@ export default function HomeProcessSection() {
       ref={rootRef}
       id="processus"
       aria-labelledby="process-title"
-      className="relative isolate overflow-hidden bg-cyprus px-[19px] py-[88px] text-white md:px-[44px] md:py-[112px] xl:flex xl:min-h-screen xl:items-center xl:px-[64px] xl:py-[48px]"
+      className="relative isolate overflow-hidden bg-cyprus px-[19px] pt-[108px] pb-[48px] text-white md:px-[44px] md:pt-[120px] md:pb-[52px] xl:flex xl:min-h-[calc(100vh-96px)] xl:items-center xl:px-[64px] xl:pt-[120px] xl:pb-[40px]"
     >
       <div
         ref={imageRef}
@@ -243,17 +257,17 @@ export default function HomeProcessSection() {
         }}
       />
       <div className="absolute inset-0 z-[1] bg-cyprus/52" />
-      <div className="absolute inset-0 z-[2] bg-gradient-to-b from-cyprus/34 via-cyprus/12 to-cyprus/64" />
+      <div className="absolute inset-0 z-[2] bg-gradient-to-b from-cyprus/40 via-cyprus/28 to-cyprus/78" />
       <div
         data-process-glow
-        className="absolute left-1/2 top-10 z-[3] h-[520px] w-[520px] -translate-x-1/2 rounded-full bg-primary/22 blur-3xl"
+        className="hidden md:block absolute left-1/2 top-[180px] z-[3] h-[420px] w-[420px] -translate-x-1/2 rounded-full bg-primary/24 blur-3xl md:h-[460px] md:w-[460px] xl:top-[180px] xl:h-[520px] xl:w-[520px]"
       />
 
       <div className="relative z-10 mx-auto w-[1524px] max-w-full">
         <div className="max-w-[900px]">
           <p
             data-process-eyebrow
-            className="mb-5 text-[15px] font-medium uppercase tracking-[0.22em] text-white/70"
+            className="mb-3 text-[15px] font-medium uppercase tracking-[0.22em] text-white/80"
           >
             Accompagnement de projet agricole
           </p>
@@ -263,7 +277,7 @@ export default function HomeProcessSection() {
           >
             <span
               data-process-title-line
-              className="relative block overflow-hidden pb-[0.08em]"
+              className="relative block overflow-hidden pb-[0.05em]"
             >
               <span className="block">Du terrain au</span>
             </span>
@@ -278,7 +292,7 @@ export default function HomeProcessSection() {
           </h2>
           <p
             data-process-copy
-            className="mt-4 max-w-[720px] text-[clamp(18px,1.2vw,22px)] leading-[1.34] text-white/74"
+            className="mt-2 max-w-[720px] text-[clamp(16px,1.1vw,20px)] leading-[1.34] text-white/80"
           >
             Chaque projet de bâtiment agricole photovoltaïque avance par étapes
             claires, depuis l&apos;analyse du besoin jusqu&apos;à la mise en service de
@@ -288,7 +302,7 @@ export default function HomeProcessSection() {
 
         <div
           ref={viewportRef}
-          className="mt-9 overflow-visible xl:mt-9 xl:w-full xl:overflow-hidden"
+          className="mt-4 overflow-visible xl:w-full xl:overflow-hidden"
         >
           <div
             ref={trackRef}
@@ -299,20 +313,20 @@ export default function HomeProcessSection() {
               <article
                 data-process-card
                 key={step.number}
-                className="group relative min-h-[260px] overflow-hidden rounded-[20px] border border-white/16 bg-white/92 p-5 text-cyprus shadow-[0_24px_70px_rgba(0,0,0,0.16)] backdrop-blur-md md:min-h-[300px] md:p-6 xl:min-h-[285px] xl:w-[388px] xl:p-5"
+            className="group relative min-h-[180px] overflow-hidden rounded-[20px] border border-white/20 bg-white/95 p-4 text-cyprus shadow-[0_24px_70px_rgba(0,0,0,0.22)] backdrop-blur-xl md:min-h-[190px] md:bg-white/90 md:p-5 xl:min-h-[220px] xl:w-[320px] xl:bg-white/70 xl:p-5"
               >
                 <div className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-primary transition-transform duration-500 group-hover:scale-x-100" />
-                <p className="text-[58px] font-semibold leading-none tracking-[-0.08em] text-primary/12 md:text-[70px] xl:text-[78px]">
+                <p className="text-[44px] font-semibold leading-none tracking-[-0.08em] text-primary/62 md:text-[52px] xl:text-[56px]">
                   {step.number}
                 </p>
-                <div className="mt-3 md:mt-5">
-                  <p className="mb-3 text-[14px] font-semibold uppercase tracking-[0.16em] text-primary">
+                <div className="mt-2 md:mt-3">
+                  <p className="mb-2 text-[12px] font-semibold uppercase tracking-[0.16em] text-primary">
                     {step.eyebrow}
                   </p>
-                  <h3 className="max-w-[320px] text-[clamp(24px,5.8vw,36px)] font-semibold leading-[1.05] tracking-[-0.03em] text-cyprus">
+                  <h3 className="max-w-[280px] text-[clamp(20px,5vw,28px)] font-semibold leading-[1.05] tracking-[-0.03em] text-cyprus">
                     {step.title}
                   </h3>
-                  <p className="mt-3 text-[15px] leading-[1.42] text-cyprus/68">
+                  <p className="mt-2 text-[13px] leading-[1.45] text-cyprus/68">
                     {step.description}
                   </p>
                 </div>

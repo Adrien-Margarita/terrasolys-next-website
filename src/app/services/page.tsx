@@ -5,6 +5,9 @@ export const metadata: Metadata = {
   title: "Services photovoltaïques",
   description:
     "Découvrez les solutions Enervia pour construire, rénover ou valoriser un site avec le photovoltaïque : bâtiments, toitures, ombrières et panneaux solaires au sol.",
+  alternates: {
+    canonical: "/services",
+  },
 };
 
 export default function ServicesPage() {

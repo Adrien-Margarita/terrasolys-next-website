@@ -3,10 +3,10 @@
 import React from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import batimentAgricolePhotovoltaique from "@/app/images/batiment-agricole.webp";
+import renovationToiture from "@/app/images/batiment-agricole.webp";
 import champsSolaires from "@/app/images/champs-solaires.webp";
 import ombrieresPhotovoltaique from "@/app/images/ombrieres-photovoltaique.webp";
-import renovationToiture from "@/app/images/renovation-toiture.webp";
+import batimentAgricolePhotovoltaique from "@/app/images/batiment-agricole-equestre.webp";
 
 const solutions = [
   {
@@ -24,9 +24,9 @@ const solutions = [
     href: "/services/renovation-toiture-photovoltaique",
     title: "Rénovation de toiture",
     description:
-      "Sécuriser une couverture existante et transformer la toiture en surface de production photovoltaïque durable.",
+      "Rénover une toiture existante, désamianter votre vieux bâtiment pour le remettre aux normes, à neuf.",
     image: renovationToiture,
-    imagePosition: "62% center",
+    imagePosition: "bottom",
     details: ["Rénovation", "Couverture", "Photovoltaïque"],
   },
   {
@@ -34,14 +34,14 @@ const solutions = [
     href: "/services/ombriere-photovoltaique",
     title: "Ombrières photovoltaïques",
     description:
-      "Couvrir parkings, zones de circulation, aires de stockage ou espaces agricoles tout en produisant une énergie locale.",
+      "Couverture de parkings, zones de circulation, aires de stockage ou espaces agricoles tout en produisant une énergie locale.",
     image: ombrieresPhotovoltaique,
     imagePosition: "center 42%",
-    details: ["Protection", "Structure", "Production"],
+    details: ["Loi APER", "Structure", "Production"],
   },
   {
-    label: "Panneaux au sol",
-    href: "/services/panneaux-sol-photovoltaiques",
+    label: "Centrale au sol",
+    href: "/services/centrale-sol-photovoltaiques",
     title: "Centrales solaires au sol",
     description:
       "Valoriser un foncier adapté grâce à une implantation solaire étudiée selon le terrain et les contraintes d'exploitation.",
@@ -305,7 +305,7 @@ export default function HomeSolutionsSection() {
             data-solutions-eyebrow
             className="mb-6 text-[15px] font-medium uppercase tracking-[0.22em] text-white/62"
           >
-            Travaux photovoltaïques agricoles
+            Nos solutions
           </p>
           <div className="grid gap-8 xl:grid-cols-[minmax(0,0.88fr)_minmax(420px,0.52fr)] xl:items-end">
             <h2
@@ -316,14 +316,14 @@ export default function HomeSolutionsSection() {
                 data-solutions-title-line
                 className="relative block overflow-hidden pb-[0.08em]"
               >
-                <span className="block">Choisir la bonne</span>
+                <span className="block">S'adapter à vos</span>
               </span>
               <span
                 data-solutions-title-line
                 className="relative block overflow-hidden pb-[0.08em]"
               >
                 <span className="block">
-                  surface <span className="text-primary">solaire</span>
+                  <span className="text-primary">projets</span>
                 </span>
               </span>
             </h2>
@@ -331,9 +331,7 @@ export default function HomeSolutionsSection() {
               data-solutions-copy
               className="max-w-[560px] text-[clamp(19px,1.35vw,25px)] leading-[1.38] text-white/70"
             >
-              Enervia intervient sur les surfaces qui structurent une
-              exploitation : bâtiment neuf, toiture à rénover, ombrière ou
-              foncier disponible.
+              Enervia développe tout types de surface : bâtiments agricoles, manèges équestre, rénovation de toitures, ombrières, centrales solaire et trackers pour valoriser vos bâtiments et votre foncier.
             </p>
           </div>
         </div>
@@ -354,8 +352,8 @@ export default function HomeSolutionsSection() {
                 backgroundPosition: solution.imagePosition,
               }}
             />
-            <div className="absolute -inset-px bg-cyprus/52" />
-            <div className="absolute -inset-px bg-gradient-to-r from-cyprus/94 via-cyprus/52 to-cyprus/20" />
+            <div className="absolute -inset-px" />
+            <div className="absolute -inset-px bg-gradient-to-r from-cyprus/64 via-cyprus/32 to-cyprus/20" />
             <div className="absolute -inset-px bg-gradient-to-t from-cyprus/90 via-transparent to-cyprus/26" />
 
             <div className="relative z-10 mx-auto grid w-[1524px] max-w-full gap-8 md:gap-10 xl:grid-cols-[minmax(0,0.78fr)_minmax(380px,0.42fr)] xl:items-end">
@@ -387,7 +385,7 @@ export default function HomeSolutionsSection() {
                 </p>
                 <p
                   data-solution-reveal
-                  className="mt-4 max-w-[520px] text-[clamp(18px,4.8vw,26px)] leading-[1.34] text-white/78 md:mt-6 xl:text-[clamp(20px,1.55vw,30px)]"
+                  className="mt-4 max-w-[520px] text-[clamp(18px,4.8vw,26px)] leading-[1.34] text-white/85 md:mt-6 xl:text-[clamp(20px,1.55vw,30px)]"
                 >
                   {solution.description}
                 </p>

@@ -14,12 +14,19 @@ export default function HomeHeroSection() {
   const videoWrapper = React.useRef<HTMLDivElement>(null);
   const video = React.useRef<HTMLVideoElement>(null);
 
-  React.useEffect(() => {
+  React.useLayoutEffect(() => {
     const lines = document.querySelectorAll(".app_home_hero_section_title > span > span");
 
-    gsap.timeline().to(lines, {
-      yPercent: -100,
-      stagger: 0.1
+    gsap.set(lines, { y: 28, opacity: 0 });
+
+    gsap.timeline({ defaults: { ease: "power4.out" } }).to(lines, {
+      y: 0,
+      opacity: 1,
+      duration: 0.82,
+      stagger: 0.1,
+      onComplete: () => {
+        gsap.set(lines, { clearProps: "transform,opacity" });
+      }
     });
   }, []);
 
@@ -59,8 +66,8 @@ export default function HomeHeroSection() {
           className="size-full object-cover object-center origin-top"
         />
       </div>
-      <div className="absolute top-0 left-0 size-full bg-cyprus/60" />
-      <div className="relative mb-[32px] md:mb-[64px] w-[1524px] max-w-full">
+      <div className="absolute top-0 left-0 size-full bg-gradient-to-b from-cyprus/55 via-cyprus/40 to-cyprus/20" />
+      <div className="relative mb-[28px] md:mb-[52px] w-[1524px] max-w-full">
         <Title
           as="h1"
           elements={[
@@ -70,9 +77,9 @@ export default function HomeHeroSection() {
           ]}
           className="absolute size-0 overflow-hidden"
         />
-        <p className="app_home_hero_section_title text-white text-[clamp(36px,10.8vw,82px)] tracking-[clamp(-0.45px,-0.03vw,-0.12px)] leading-[1.18] md:text-[clamp(58px,8vw,74px)] md:leading-[1.12] lg:text-[clamp(38px,6.72vw,129px)] lg:leading-[clamp(51px,8.13vw,156px)] text-center">
-          <span className="relative block lg:hidden overflow-hidden py-[0.16em]">
-            <span className="block translate-y-full">
+        <p className="app_home_hero_section_title text-white drop-shadow-[0_10px_30px_rgba(0,0,0,0.35)] text-[clamp(36px,10.8vw,82px)] tracking-[clamp(-0.45px,-0.03vw,-0.12px)] leading-[1.08] md:text-[clamp(58px,8vw,74px)] md:leading-[1.06] lg:text-[clamp(38px,6.72vw,129px)] lg:leading-[0.98] text-center">
+          <span className="relative block overflow-visible lg:hidden">
+            <span className="block">
               <span>Des </span>
               <span className="text-primary">
                 bâtiments
@@ -80,33 +87,33 @@ export default function HomeHeroSection() {
               <span>,</span>
             </span>
           </span>
-          <span className="relative block lg:hidden overflow-hidden py-[0.16em]">
-            <span className="block translate-y-full">
-              agricoles porteurs
+          <span className="relative block overflow-visible lg:hidden">
+            <span className="block">
+              porteurs
             </span>
           </span>
-          <span className="relative block lg:hidden overflow-hidden py-[0.16em]">
-            <span className="block translate-y-full">
+          <span className="relative block overflow-visible lg:hidden">
+            <span className="block">
               d&apos;énergie
             </span>
           </span>
-          <span className="relative hidden lg:block mb-[clamp(-27px,-1.41vw,0px)] overflow-hidden">
-            <span className="block translate-y-full">
+          <span className="relative hidden overflow-visible lg:block">
+            <span className="block">
               <span>Des </span>
-              <span className="text-primary">bâtiments agricoles</span>
+              <span className="text-primary">bâtiments</span>
               <span>,</span>
             </span>
           </span>
-          <span className="relative hidden lg:block mb-[clamp(-27px,-1.41vw,0px)] overflow-hidden">
-            <span className="block translate-y-full">
+          <span className="relative hidden overflow-visible lg:block">
+            <span className="block">
               porteurs d&apos;énergie
             </span>
           </span>
         </p>
       </div>
-      <div className="relative w-[892px] max-w-full">
-        <p className="text-white text-[clamp(22px,1.67vw,32px)] leading-[clamp(26px,1.98vw,38px)] text-center">
-          Enervia accompagne les exploitations agricoles dans la création <br />de bâtiments photovoltaïques adaptés à leurs usages
+      <div className="relative w-[1220px] max-w-full">
+        <p className="text-white drop-shadow-[0_10px_30px_rgba(0,0,0,0.35)] text-[clamp(22px,1.67vw,32px)] leading-[clamp(26px,1.98vw,38px)] text-center">
+          Enervia accompagne les exploitations agricoles, les centres équestres, les collectivités dans la réalisation <br />de bâtiments financés via investisseurs solaires, adaptés à leurs usages.
         </p>
       </div>
       <button
