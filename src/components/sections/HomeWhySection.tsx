@@ -324,7 +324,7 @@ export default function HomeWhySection() {
       ref={rootRef}
       id="pourquoi-enervia"
       aria-labelledby="why-title"
-      className="relative overflow-hidden bg-cyprus px-[19px] py-[112px] text-white md:px-[64px] md:py-[140px] xl:flex xl:min-h-screen xl:items-center xl:pb-[72px] xl:pt-[120px]"
+      className="relative overflow-hidden bg-cyprus min-h-screen px-[19px] py-[112px] text-white md:px-[64px] md:py-[140px] xl:flex xl:min-h-screen xl:items-center xl:pb-[72px] xl:pt-[120px]"
     >
       <div
         ref={imageRef}

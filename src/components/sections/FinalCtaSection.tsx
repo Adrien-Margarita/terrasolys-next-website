@@ -18,8 +18,8 @@ type FinalCtaSectionProps = {
 export default function FinalCtaSection({
   kicker = "Lancer une étude",
   titleFirstLine = "Parlons de votre",
-  titleSecondLine = "bâtiment",
-  titleHighlight = "agricole",
+  titleSecondLine = "futur",
+  titleHighlight = "bâtiment",
   copy = "Une toiture à rénover, un bâtiment à construire, une ombrière ou un terrain à valoriser ? Enervia vous aide à identifier la bonne solution photovoltaïque.",
   href = "/contact",
   buttonLabel = "Étudier mon projet",
@@ -146,7 +146,7 @@ export default function FinalCtaSection({
       <div className="absolute inset-0 bg-cyprus/74" />
       <div className="absolute inset-0 bg-gradient-to-r from-cyprus via-cyprus/74 to-cyprus/24" />
       <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-cyprus to-transparent" />
-      <p className="pointer-events-none absolute -right-[4vw] bottom-[-3vw] text-[clamp(96px,22vw,360px)] font-semibold leading-none tracking-[-0.08em] text-white/[0.035]">
+      <p className="pointer-events-none absolute -right-[4vw] bottom-[-3vw] text-[clamp(96px,22vw,360px)] font-semibold leading-none tracking-[-0.08em] text-white/[0.05]">
         ÉTUDE
       </p>
 

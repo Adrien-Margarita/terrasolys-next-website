@@ -33,7 +33,6 @@ export default function HomePage() {
       <HomeStatsSection />
       <HomeProcessSection />
       <HomeSolutionsSection />
-      <HomeWhySection />
       <HomeFaqSection />
       <FinalCtaSection />
     </>

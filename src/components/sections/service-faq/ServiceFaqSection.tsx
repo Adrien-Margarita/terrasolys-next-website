@@ -1,8 +1,10 @@
 "use client";
 
+import Image from "next/image";
 import React from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import logoEnerviaFull from "@/app/images/logo-enervia-full.webp";
 
 type ServiceFaqItem = {
   question: string;
@@ -12,7 +14,6 @@ type ServiceFaqItem = {
 type ServiceFaqSectionProps = {
   titleSecondLine: string;
   description: string;
-  chips: string[];
   items: ServiceFaqItem[];
   animationKey: string;
 };
@@ -20,7 +21,6 @@ type ServiceFaqSectionProps = {
 export default function ServiceFaqSection({
   titleSecondLine,
   description,
-  chips,
   items,
   animationKey,
 }: ServiceFaqSectionProps) {
@@ -125,26 +125,16 @@ export default function ServiceFaqSection({
             >
               {description}
             </p>
-          </div>
-
-          <div
-            data-service-faq-copy
-            {...{ [`data-${animationKey}-faq-copy`]: true }}
-            className="mt-7 grid max-w-[430px] grid-cols-1 gap-2 sm:grid-cols-3"
-          >
-            {chips.map((item, index) => (
-              <div
-                key={item}
-                className="rounded-[16px] border border-cyprus/10 bg-white p-3 shadow-[0_16px_50px_rgba(11,33,49,0.06)]"
-              >
-                <p className="text-[13px] font-semibold text-primary">
-                  0{index + 1}
-                </p>
-                <p className="mt-3 text-[14px] font-medium text-cyprus/74">
-                  {item}
-                </p>
+            <div className="mt-4 flex justify-center">
+              <div className="flex h-[128px] w-[128px] items-center justify-center rounded-full bg-white/10 p-2 shadow-[0_10px_30px_rgba(11,33,49,0.12)]">
+                <Image
+                  src={logoEnerviaFull}
+                  alt="Enervia"
+                  className="h-full w-full object-contain rounded-full"
+                  priority
+                />
               </div>
-            ))}
+            </div>
           </div>
         </div>
 

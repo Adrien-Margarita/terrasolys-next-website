@@ -7,7 +7,6 @@ export default function HomeFaqSection() {
       animationKey="home"
       titleSecondLine="projet"
       description="Les premiers échanges servent à clarifier le besoin, la faisabilité et le bon format photovoltaïque pour votre exploitation."
-      chips={["Étude", "Faisabilité", "Projet"]}
       items={faqItems}
     />
   );
