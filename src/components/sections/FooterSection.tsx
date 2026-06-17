@@ -17,8 +17,8 @@ const serviceLinks = [
     href: "/services/ombriere-photovoltaique",
   },
   {
-    label: "Panneaux au sol",
-    href: "/services/panneaux-sol-photovoltaiques",
+    label: "Centrale au sol",
+    href: "/services/centrale-sol-photovoltaïque",
   },
 ];
 

@@ -198,7 +198,7 @@ export default function ServicesPage() {
         titleFirstLine="Chaque site mérite"
         titleSecondLine="son approche"
         titleHighlight="solaire"
-        copy="Vous hésitez entre toiture, ombrière, bâtiment neuf ou panneaux au sol ? Enervia vous aide à cadrer la solution la plus cohérente."
+        copy="Vous hésitez entre toiture, ombrière, bâtiment neuf ou centrale au sol ? Enervia vous aide à cadrer la solution la plus cohérente."
         buttonLabel="Demander une étude"
       />
     </main>

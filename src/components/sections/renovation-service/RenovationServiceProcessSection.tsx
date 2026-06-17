@@ -138,8 +138,8 @@ export default function RenovationServiceProcessSection() {
         className="absolute -inset-px bg-cover bg-center opacity-58"
         style={{ backgroundImage: `url(${renovationToiture.src})` }}
       />
-      <div className="absolute -inset-px bg-cyprus/48" />
-      <div className="absolute -inset-px bg-gradient-to-r from-cyprus/88 via-cyprus/52 to-cyprus/12" />
+      <div className="absolute -inset-px bg-cyprus/32" />
+      <div className="absolute -inset-px bg-gradient-to-r from-cyprus/72 via-cyprus/34 to-cyprus/12" />
       <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-cyprus to-transparent" />
 
       <div className="relative z-10 mx-auto w-[1524px] max-w-full">
@@ -155,14 +155,14 @@ export default function RenovationServiceProcessSection() {
               data-renovation-process-title-line
               className="relative block overflow-hidden pb-[0.1em]"
             >
-              <span className="block">Du diagnostic à la</span>
+              <span className="block">Du diagnostic au</span>
             </span>
             <span
               data-renovation-process-title-line
               className="relative block overflow-hidden pb-[0.1em]"
             >
               <span className="block">
-                toiture <span className="text-primary">productive</span>.
+                toit <span className="text-primary">productif</span>.
               </span>
             </span>
           </h2>
@@ -181,7 +181,7 @@ export default function RenovationServiceProcessSection() {
               <article
                 data-renovation-process-card
                 key={step.number}
-                className="min-h-[300px] rounded-[18px] border border-white/18 bg-white/94 p-5 text-cyprus shadow-[0_24px_80px_rgba(0,0,0,0.2)] backdrop-blur-md lg:min-h-[300px] lg:w-[390px] lg:p-6"
+                className="min-h-[300px] rounded-[18px] border border-white/18 bg-white/94 p-5 text-cyprus shadow-[0_24px_80px_rgba(0,0,0,0.1)] backdrop-blur-md lg:min-h-[300px] lg:w-[390px] lg:p-6"
               >
                 <p className="text-[70px] font-semibold leading-none tracking-[-0.08em] text-primary/18 lg:text-[84px]">
                   {step.number}

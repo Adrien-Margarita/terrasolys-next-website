@@ -78,13 +78,13 @@ export default function RenovationServiceDesignSection() {
             className="absolute inset-0 bg-cover bg-center opacity-90 will-change-transform"
             style={{ backgroundImage: `url(${batimentAgricolePhotovoltaique.src})` }}
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-cyprus/90 via-cyprus/20 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-cyprus/68 via-cyprus/12 to-transparent" />
           <div className="absolute bottom-0 left-0 right-0 p-7 text-white">
             <p className="text-[14px] font-semibold uppercase tracking-[0.16em] text-primary">
               Enervia
             </p>
             <p className="mt-4 max-w-[430px] text-[clamp(30px,3vw,52px)] font-semibold leading-[1] tracking-[-0.045em]">
-              Une toiture rénovée pour protéger et produire durablement.
+              Une toiture rénovée, désamiantée si nécessaire, prête à produire.
             </p>
           </div>
         </div>
@@ -94,7 +94,7 @@ export default function RenovationServiceDesignSection() {
             data-design-kicker
             className="mb-6 text-[15px] font-medium uppercase tracking-[0.22em] text-primary"
           >
-            Diagnostic de toiture
+            Diagnostic, désamiantage, rénovation
           </p>
           <h2 className="max-w-[980px] text-[clamp(42px,5.2vw,92px)] font-semibold leading-[1.02] tracking-[clamp(-0.6px,-0.04vw,-0.2px)]">
             <span

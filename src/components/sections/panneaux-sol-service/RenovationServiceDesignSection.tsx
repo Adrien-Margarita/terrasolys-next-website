@@ -78,7 +78,7 @@ export default function RenovationServiceDesignSection() {
             className="absolute inset-0 bg-cover bg-center opacity-90 will-change-transform"
             style={{ backgroundImage: `url(${champsSolaires.src})` }}
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-cyprus/90 via-cyprus/20 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-cyprus/68 via-cyprus/12 to-transparent" />
           <div className="absolute bottom-0 left-0 right-0 p-7 text-white">
             <p className="text-[14px] font-semibold uppercase tracking-[0.16em] text-primary">
               Enervia

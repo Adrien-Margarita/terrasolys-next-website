@@ -79,23 +79,24 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   if (slug === "renovation-toiture-photovoltaique") {
     return {
-      title: "Rénovation toiture photovoltaïque agricole",
+      title: "Rénovation toiture photovoltaïque et désamiantage",
       description:
-        "Enervia accompagne la rénovation de toitures agricoles photovoltaïques : diagnostic de couverture, sécurisation du bâtiment et valorisation solaire en France.",
+        "Enervia accompagne la rénovation de toitures photovoltaïques, la remise à neuf de couvertures, le traitement du fibrociment et le désamiantage avant installation solaire.",
       keywords: [
         "Enervia",
-        "rénovation toiture photovoltaïque agricole",
-        "rénovation toiture agricole",
-        "toiture photovoltaïque agricole",
-        "hangar agricole photovoltaïque",
-        "couverture agricole photovoltaïque",
-        "rénovation hangar agricole",
-        "fibrociment photovoltaïque agricole",
+        "rénovation toiture photovoltaïque",
+        "désamiantage toiture photovoltaïque",
+        "rénovation toiture amiante",
+        "toiture fibrociment photovoltaïque",
+        "rénovation couverture photovoltaïque",
+        "remplacement toiture avant panneaux solaires",
+        "toiture bâtiment photovoltaïque",
+        "rénovation hangar photovoltaïque",
       ],
       openGraph: {
-        title: "Rénovation de toiture photovoltaïque agricole | Enervia",
+        title: "Rénovation toiture photovoltaïque et désamiantage | Enervia",
         description:
-          "Rénover une toiture agricole existante et la transformer en support photovoltaïque durable avec Enervia.",
+          "Rénover une toiture existante, traiter le fibrociment ou intégrer un désamiantage pour préparer une installation photovoltaïque durable.",
         type: "website",
       },
       alternates: {
@@ -132,27 +133,28 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     };
   }
 
-  if (slug === "panneaux-sol-photovoltaiques") {
+  if (slug === "centrale-sol-photovoltaïque") {
     return {
-      title: "Panneaux photovoltaïques au sol",
+      title: "Centrale photovoltaïque au sol",
       description:
-        "Enervia accompagne les projets de panneaux photovoltaïques au sol : qualification du foncier, faisabilité solaire, implantation, raccordement et montage en France.",
+        "Enervia accompagne les projets de centrales photovoltaïques au sol : qualification foncière, faisabilité solaire, implantation, raccordement et montage en France.",
       keywords: [
         "Enervia",
-        "panneaux photovoltaïques au sol",
-        "panneaux sol photovoltaïques",
-        "centrale solaire au sol",
         "centrale photovoltaïque au sol",
+        "centrale solaire au sol",
+        "parc photovoltaïque au sol",
         "terrain photovoltaïque",
         "installation photovoltaïque au sol",
+        "panneaux photovoltaïques au sol",
+        "panneaux sol photovoltaïques",
         "foncier solaire",
         "projet solaire au sol",
       ],
       alternates: {
-        canonical: "/services/panneaux-sol-photovoltaiques",
+        canonical: "/services/centrale-sol-photovoltaïque",
       },
       openGraph: {
-        title: "Panneaux photovoltaïques au sol | Enervia",
+        title: "Centrale photovoltaïque au sol | Enervia",
         description:
           "Valoriser un terrain compatible avec une centrale solaire au sol étudiée autour du foncier, du raccordement et des contraintes du site.",
         type: "website",
@@ -233,19 +235,20 @@ export default async function ServicePage({ params }: Props) {
     const serviceStructuredData = {
       "@context": "https://schema.org",
       "@type": "Service",
-      name: "Rénovation de toiture photovoltaïque agricole",
+      name: "Rénovation de toiture photovoltaïque et désamiantage",
       alternateName: [
-        "Rénovation toiture agricole",
-        "Toiture photovoltaïque agricole",
-        "Couverture agricole photovoltaïque",
+        "Rénovation toiture photovoltaïque",
+        "Désamiantage toiture photovoltaïque",
+        "Remplacement toiture fibrociment",
+        "Rénovation couverture photovoltaïque",
       ],
       provider: serviceProvider,
       areaServed: "France",
-      serviceType: "Rénovation de toitures agricoles photovoltaïques",
+      serviceType: "Rénovation de toitures et préparation photovoltaïque",
       description:
-        "Enervia accompagne les exploitations agricoles dans la rénovation de toitures existantes, la sécurisation de couvertures agricoles et l'intégration photovoltaïque.",
+        "Enervia accompagne la rénovation de toitures existantes, la remise à neuf de couvertures, le traitement du fibrociment, le désamiantage et l'intégration photovoltaïque sur bâtiments professionnels.",
       keywords:
-        "Enervia, rénovation toiture photovoltaïque agricole, toiture agricole photovoltaïque, rénovation hangar agricole, couverture agricole photovoltaïque",
+        "Enervia, rénovation toiture photovoltaïque, désamiantage toiture, toiture fibrociment photovoltaïque, rénovation couverture photovoltaïque, bâtiment photovoltaïque",
     };
 
     const faqStructuredData = {
@@ -324,24 +327,24 @@ export default async function ServicePage({ params }: Props) {
     );
   }
 
-  if (slug === "panneaux-sol-photovoltaiques") {
+  if (slug === "centrale-sol-photovoltaïque") {
     const serviceStructuredData = {
       "@context": "https://schema.org",
       "@type": "Service",
-      name: "Panneaux photovoltaïques au sol",
+      name: "Centrale photovoltaïque au sol",
       alternateName: [
         "Centrale solaire au sol",
-        "Centrale photovoltaïque au sol",
         "Installation photovoltaïque au sol",
-        "Panneaux sol photovoltaïques",
+        "Parc photovoltaïque au sol",
+        "Panneaux photovoltaïques au sol",
       ],
       provider: serviceProvider,
       areaServed: "France",
-      serviceType: "Étude et accompagnement de projets photovoltaïques au sol",
+      serviceType: "Étude et accompagnement de projets de centrales photovoltaïques au sol",
       description:
-        "Enervia accompagne les exploitations, entreprises et propriétaires fonciers dans la qualification, l'implantation et le montage de projets de panneaux photovoltaïques au sol.",
+        "Enervia accompagne les exploitations, entreprises et propriétaires fonciers dans la qualification, l'implantation et le montage de projets de centrales photovoltaïques au sol.",
       keywords:
-        "Enervia, panneaux photovoltaïques au sol, centrale solaire au sol, centrale photovoltaïque au sol, terrain photovoltaïque, foncier solaire",
+        "Enervia, centrale photovoltaïque au sol, centrale solaire au sol, parc photovoltaïque au sol, panneaux photovoltaïques au sol, terrain photovoltaïque, foncier solaire",
     };
 
     const faqStructuredData = {

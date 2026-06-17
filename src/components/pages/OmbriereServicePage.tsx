@@ -5,6 +5,9 @@ import OmbriereServiceHeroSection from "@/components/sections/ombriere-service/R
 import OmbriereServiceProcessSection from "@/components/sections/ombriere-service/RenovationServiceProcessSection";
 import OmbriereServiceReadinessSection from "@/components/sections/ombriere-service/RenovationServiceReadinessSection";
 import OmbriereServiceUseCasesSection from "@/components/sections/ombriere-service/RenovationServiceUseCasesSection";
+import ServiceImageGallerySection from "@/components/sections/service-gallery/ServiceImageGallerySection";
+import abrisPrairie from "@/app/images/abris-de-prairie.webp";
+import ombrieresPhotovoltaique from "@/app/images/ombrieres-photovoltaique.webp";
 
 export default function OmbriereServicePage() {
   return (
@@ -12,6 +15,24 @@ export default function OmbriereServicePage() {
       <OmbriereServiceHeroSection />
       <OmbriereServiceUseCasesSection />
       <OmbriereServiceDesignSection />
+      <ServiceImageGallerySection
+        title="Des structures solaires visibles et utiles."
+        copy="Une ombrière photovoltaïque doit protéger les usages au sol, respecter les flux du site et créer une surface de production lisible."
+        images={[
+          {
+            src: ombrieresPhotovoltaique,
+            alt: "Ombrières photovoltaïques sur parking",
+            label: "Parking solaire",
+            caption: "Couvrir les stationnements sans perdre la lisibilité des circulations.",
+          },
+          {
+            src: abrisPrairie,
+            alt: "Structure photovoltaïque en prairie",
+            label: "Zone extérieure",
+            caption: "Adapter la structure aux contraintes du terrain et des usages.",
+          },
+        ]}
+      />
       <OmbriereServiceProcessSection />
       <OmbriereServiceReadinessSection />
       <OmbriereServiceFaqSection />

@@ -143,7 +143,7 @@ export default function FinalCtaSection({
         className="absolute inset-0 bg-cover bg-center opacity-36 will-change-transform"
         style={{ backgroundImage: `url(${batimentAgricolePhotovoltaique.src})` }}
       />
-      <div className="absolute inset-0 bg-cyprus/74" />
+      <div className="absolute inset-0 bg-cyprus/58" />
       <div className="absolute inset-0 bg-gradient-to-r from-cyprus via-cyprus/74 to-cyprus/24" />
       <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-cyprus to-transparent" />
       <p className="pointer-events-none absolute -right-[4vw] bottom-[-3vw] text-[clamp(96px,22vw,360px)] font-semibold leading-none tracking-[-0.08em] text-white/[0.05]">
@@ -186,7 +186,7 @@ export default function FinalCtaSection({
           ref={ctaRef}
           data-final-cta
           href={href}
-          className="group relative mt-10 inline-flex min-h-[52px] items-center overflow-hidden rounded-full bg-primary px-7 py-4 text-[17px] font-semibold text-white shadow-[0_18px_48px_rgba(32,65,135,0.36)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
+          className="group relative mt-10 inline-flex min-h-[52px] items-center overflow-hidden rounded-full bg-primary px-7 py-4 text-[17px] font-semibold text-white shadow-[0_18px_48px_rgba(32,65,135,0.24)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
         >
           <span className="absolute inset-0 origin-left scale-x-0 rounded-full bg-white transition-transform duration-500 ease-out group-hover:scale-x-100" />
           <span className="relative z-10 transition-colors duration-300 group-hover:text-cyprus">

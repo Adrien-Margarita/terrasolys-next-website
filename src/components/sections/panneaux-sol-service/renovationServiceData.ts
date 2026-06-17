@@ -73,12 +73,12 @@ export const projectChecks = [
 
 export const renovationServiceFaqItems = [
   {
-    question: "Qu'est-ce qu'une installation photovoltaïque au sol ?",
+    question: "Qu'est-ce qu'une centrale photovoltaïque au sol ?",
     answer:
-      "Une installation photovoltaïque au sol est une centrale solaire composée de panneaux posés sur des structures implantées sur une parcelle, plutôt que sur une toiture ou une ombrière.",
+      "Une centrale photovoltaïque au sol est une installation solaire composée de panneaux posés sur des structures implantées sur une parcelle, plutôt que sur une toiture ou une ombrière.",
   },
   {
-    question: "Quels terrains peuvent accueillir des panneaux solaires au sol ?",
+    question: "Quels terrains peuvent accueillir une centrale solaire au sol ?",
     answer:
       "Les terrains délaissés, friches, surfaces peu valorisées, parcelles agricoles compatibles ou fonciers techniques peuvent être étudiés selon leur usage, leur réglementation, leur accès et leur raccordement.",
   },
@@ -88,12 +88,12 @@ export const renovationServiceFaqItems = [
       "Non. La faisabilité dépend du document d'urbanisme, de l'usage agricole, des contraintes environnementales, de la topographie, du raccordement et de la cohérence globale du projet.",
   },
   {
-    question: "Quelle surface faut-il pour des panneaux photovoltaïques au sol ?",
+    question: "Quelle surface faut-il pour une centrale photovoltaïque au sol ?",
     answer:
       "La surface dépend de la puissance recherchée, de l'implantation, des espacements entre rangées, des accès de maintenance, du raccordement et des contraintes propres au site.",
   },
   {
-    question: "Peut-on autoconsommer l'énergie produite par des panneaux au sol ?",
+    question: "Peut-on autoconsommer l'énergie produite par une centrale au sol ?",
     answer:
       "Oui, si la production est cohérente avec les besoins électriques du site et si le raccordement le permet. Le projet peut aussi être étudié en revente totale ou partielle.",
   },

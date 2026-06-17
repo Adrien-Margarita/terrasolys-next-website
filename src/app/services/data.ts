@@ -21,15 +21,15 @@ export const services = [
   {
     slug: "renovation-toiture-photovoltaique",
     label: "Toitures",
-    title: "Rénovation de toiture photovoltaïque agricole",
+    title: "Rénovation de toiture photovoltaïque",
     description:
-      "Rénover une toiture agricole existante permet de sécuriser le bâtiment tout en transformant la couverture en support de production photovoltaïque.",
+      "Rénover une toiture existante, traiter le fibrociment ou intégrer un désamiantage permet de sécuriser le bâtiment avant de le transformer en support photovoltaïque.",
     image: batimentAgricolePhotovoltaique,
     imagePosition: "62% center",
     benefits: [
       "Diagnostic de la couverture existante",
-      "Rénovation adaptée au bâtiment",
-      "Intégration d'une installation photovoltaïque",
+      "Désamiantage et remise à neuf possibles",
+      "Préparation à l'installation photovoltaïque",
     ],
   },
   {
@@ -47,16 +47,16 @@ export const services = [
     ],
   },
   {
-    slug: "panneaux-sol-photovoltaiques",
-    label: "Panneaux au sol",
-    title: "Panneaux photovoltaïques au sol",
+    slug: "centrale-sol-photovoltaïque",
+    label: "Centrale au sol",
+    title: "Centrale photovoltaïque au sol",
     description:
-      "Les centrales photovoltaïques au sol valorisent les terrains compatibles grâce à une implantation étudiée selon le foncier, le raccordement et les contraintes du site.",
+      "Les centrales photovoltaïques au sol valorisent les terrains compatibles grâce à une implantation étudiée selon le foncier, le raccordement, l'environnement et les contraintes du site.",
     image: champsSolaires,
     imagePosition: "center 68%",
     benefits: [
-      "Étude du foncier disponible",
-      "Implantation solaire optimisée",
+      "Qualification du foncier disponible",
+      "Implantation de centrale solaire optimisée",
       "Production d'énergie locale et durable",
     ],
   },

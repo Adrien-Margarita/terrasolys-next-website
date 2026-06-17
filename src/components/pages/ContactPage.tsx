@@ -12,7 +12,7 @@ const projectTypes = [
   "Construction",
   "Rénovation toiture",
   "Ombrière",
-  "Panneaux au sol",
+  "Centrale au sol",
   "Autre",
 ];
 

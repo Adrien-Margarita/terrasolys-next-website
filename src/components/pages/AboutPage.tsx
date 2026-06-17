@@ -22,7 +22,7 @@ const identityCards = [
   },
   {
     value: "4",
-    label: "Solutions clés : bâtiment, toiture, ombrière et panneaux au sol.",
+    label: "Solutions clés : bâtiment, toiture, ombrière et centrale au sol.",
   },
 ];
 

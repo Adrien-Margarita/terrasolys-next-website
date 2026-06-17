@@ -11,7 +11,7 @@ const navigation = [
   { label: "Construction", href: "/services/construction-batiment-agricole-photovoltaique" },
   { label: "Toiture", href: "/services/renovation-toiture-photovoltaique" },
   { label: "Ombrière", href: "/services/ombriere-photovoltaique" },
-  { label: "Centrale au sol", href: "/services/centrale-sol-photovoltaiques" },
+  { label: "Centrale au sol", href: "/services/centrale-sol-photovoltaïque" },
 ];
 
 export default function HeaderSection() {

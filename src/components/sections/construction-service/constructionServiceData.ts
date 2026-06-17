@@ -1,3 +1,12 @@
+import abrisPrairieAgrivoltaiqueVue1 from "@/app/images/abris-prairie-agrivoltaique-vue-1.jpg";
+import abrisPrairieAgrivoltaiqueVue2 from "@/app/images/abris-de-prairie.webp";
+import batiment60x30SansPoteauxVue1 from "@/app/images/batiment-60x30-sans-poteaux-vue-1.jpg";
+import batiment60x30SansPoteauxVue2 from "@/app/images/batiment-60x30-sans-poteaux-vue-2.jpg";
+import batiment60x40SansPoteauxVue1 from "@/app/images/batiment-60-40.webp";
+import batiment60x40SansPoteauxVue2 from "@/app/images/batiment-equestre.webp";
+import batiment81mSansPoteauxVue1 from "@/app/images/batiment-81m-vue1.webp";
+import batiment81mSansPoteauxVue2 from "@/app/images/batiment-81m-vue2.webp";
+
 export const proofItems = [
   { value: "40 +", label: "personnes mobilisées" },
   { value: "100 %", label: "projet étudié sur mesure" },
@@ -68,6 +77,91 @@ export const projectChecks = [
   {
     title: "Une trajectoire maîtrisée",
     text: "Enervia structure les étapes du bâtiment agricole photovoltaïque pour garder une vision claire entre faisabilité, conception et réalisation.",
+  },
+];
+
+export const buildingModels = [
+  {
+    title: "Bâtiment 60 x 40 m",
+    subtitle: "Sans poteaux intérieurs",
+    badge: "Unique en France",
+    images: [
+      {
+        src: batiment60x40SansPoteauxVue1,
+        alt: "Vue aérienne d'un bâtiment agricole photovoltaïque 60 par 40 mètres",
+      },
+      {
+        src: batiment60x40SansPoteauxVue2,
+        alt: "Vue de face d'un bâtiment agricole 60 par 40 mètres sans poteaux intérieurs",
+      },
+    ],
+    specs: [
+      "Point le plus bas : 4 m",
+      "Point le plus haut : 7 m",
+      "Espace entre chaque poteau : 6 m",
+      "Faible inclinaison pour s'adapter à l'orientation du site",
+    ],
+  },
+  {
+    title: "Abri de prairie 60 x 10 m",
+    subtitle: "Justifiable en agrivoltaïque",
+    images: [
+      {
+        src: abrisPrairieAgrivoltaiqueVue1,
+        alt: "Vue aérienne d'un abri de prairie photovoltaïque",
+      },
+      {
+        src: abrisPrairieAgrivoltaiqueVue2,
+        alt: "Structure d'abri de prairie photovoltaïque en sous-face",
+      },
+    ],
+    specs: [
+      "Point le plus bas : 2,50 m à 3 m",
+      "Point le plus haut : 4,50 m à 5 m",
+      "Espace entre chaque poteau : 6 m",
+      "Modèle orienté plein sud",
+    ],
+  },
+  {
+    title: "Bâtiment 60 x 30 m",
+    subtitle: "Sans poteaux intérieurs",
+    images: [
+      {
+        src: batiment60x30SansPoteauxVue1,
+        alt: "Charpente de bâtiment agricole 60 par 30 mètres en cours de montage",
+      },
+      {
+        src: batiment60x30SansPoteauxVue2,
+        alt: "Vue intérieure d'un bâtiment agricole 60 par 30 mètres sans poteaux intérieurs",
+      },
+    ],
+    specs: [
+      "Point le plus bas : 4 m",
+      "Point le plus haut : 7 m",
+      "Espace entre chaque poteau : 6 m",
+      "Faible inclinaison pour s'adapter à l'orientation du site",
+    ],
+  },
+  {
+    title: "Bâtiment 81 m",
+    subtitle: "Avec ou sans casquette selon le modèle",
+    images: [
+      {
+        src: batiment81mSansPoteauxVue1,
+        alt: "Vue aérienne d'un bâtiment agricole photovoltaïque de 81 mètres",
+      },
+      {
+        src: batiment81mSansPoteauxVue2,
+        alt: "Vue de face d'un bâtiment agricole photovoltaïque de 81 mètres",
+      },
+    ],
+    specs: [
+      "Modèle n°1 : 81 x 19 m avec casquette",
+      "Modèle n°2 : 81 x 17 m sans poteaux intérieurs",
+      "Point le plus bas : 3,86 m",
+      "Point le plus haut : 7,66 m",
+      "Modèles orientés plein sud",
+    ],
   },
 ];
 

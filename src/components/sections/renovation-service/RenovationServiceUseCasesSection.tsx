@@ -59,7 +59,7 @@ export default function RenovationServiceUseCasesSection() {
           data-use-kicker
           className="mb-6 text-[15px] font-medium uppercase tracking-[0.22em] text-white/62"
         >
-          Toiture agricole existante
+          Toiture existante à sécuriser
         </p>
         <div className="grid gap-10 lg:grid-cols-[minmax(0,0.82fr)_minmax(420px,0.52fr)] lg:items-end">
           <h2 className="text-[clamp(44px,5.8vw,108px)] font-semibold leading-[1.01] tracking-[clamp(-0.6px,-0.04vw,-0.2px)]">
@@ -82,9 +82,9 @@ export default function RenovationServiceUseCasesSection() {
             data-use-item
             className="text-[clamp(19px,1.35vw,25px)] leading-[1.42] text-white/70"
           >
-            Une rénovation de toiture photovoltaïque agricole doit d'abord
-            protéger l'exploitation : étanchéité, structure, sécurité et usage
-            quotidien conditionnent la solution solaire.
+            Une rénovation de toiture photovoltaïque doit d&apos;abord protéger le
+            bâtiment : étanchéité, structure, désamiantage éventuel, sécurité
+            et usage quotidien conditionnent la solution solaire.
           </p>
         </div>
         <div className="mt-12 grid gap-4 md:grid-cols-3">

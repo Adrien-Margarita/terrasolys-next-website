@@ -6,7 +6,7 @@ export default function RenovationServiceFaqSection() {
     <ServiceFaqSection
       animationKey="renovation"
       titleSecondLine="centrale"
-      description="Ces réponses cadrent les premières questions autour des panneaux photovoltaïques au sol, de la qualification foncière et de la faisabilité solaire d'un terrain."
+      description="Ces réponses cadrent les premières questions autour d'une centrale photovoltaïque au sol, de la qualification foncière et de la faisabilité solaire d'un terrain."
       chips={["Foncier", "Études", "Raccordement"]}
       items={renovationServiceFaqItems}
     />

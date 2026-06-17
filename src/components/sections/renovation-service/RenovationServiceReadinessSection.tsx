@@ -54,13 +54,13 @@ export default function RenovationServiceReadinessSection() {
       ref={rootRef}
       className="relative flex min-h-screen items-center overflow-hidden bg-cyprus px-[19px] py-[104px] text-white md:px-[64px] md:py-[120px]"
     >
-      <div className="absolute -inset-px bg-[linear-gradient(135deg,rgba(32,65,135,0.26)_0%,rgba(11,33,49,0.96)_42%,rgba(11,33,49,1)_100%)]" />
+      <div className="absolute -inset-px bg-[linear-gradient(135deg,rgba(32,65,135,0.26)_0%,rgba(11,33,49,0.78)_42%,rgba(11,33,49,0.86)_100%)]" />
       <div className="relative z-10 mx-auto w-[1524px] max-w-full">
         <p
           data-ready-kicker
           className="mb-6 text-[15px] font-medium uppercase tracking-[0.22em] text-primary"
         >
-          Sécuriser la toiture
+          Toiture et conformité
         </p>
         <h2 className="max-w-[1120px] text-[clamp(42px,5.2vw,96px)] font-semibold leading-[1.02] tracking-[clamp(-0.6px,-0.04vw,-0.2px)]">
           <span
@@ -83,7 +83,7 @@ export default function RenovationServiceReadinessSection() {
             <article
               data-ready-item
               key={block.title}
-              className="rounded-[18px] border border-white/14 bg-white/10 p-6 text-white shadow-[0_24px_70px_rgba(0,0,0,0.18)] backdrop-blur-md md:p-7"
+              className="rounded-[18px] border border-white/14 bg-white/10 p-6 text-white shadow-[0_24px_70px_rgba(0,0,0,0.1)] backdrop-blur-md md:p-7"
             >
               <h3 className="text-[clamp(27px,2.4vw,42px)] font-semibold leading-[1.05] tracking-[-0.04em]">
                 {block.title}
@@ -96,7 +96,7 @@ export default function RenovationServiceReadinessSection() {
         </div>
         <a
           href="/contact"
-          className="group relative mt-9 inline-flex min-h-[52px] items-center overflow-hidden rounded-full bg-primary px-7 py-4 text-[17px] font-semibold text-white shadow-[0_18px_48px_rgba(32,65,135,0.36)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
+          className="group relative mt-9 inline-flex min-h-[52px] items-center overflow-hidden rounded-full bg-primary px-7 py-4 text-[17px] font-semibold text-white shadow-[0_18px_48px_rgba(32,65,135,0.24)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
         >
           <span className="absolute inset-0 origin-left scale-x-0 rounded-full bg-white transition-transform duration-500 ease-out group-hover:scale-x-100" />
           <span className="relative z-10 transition-colors duration-300 group-hover:text-cyprus">

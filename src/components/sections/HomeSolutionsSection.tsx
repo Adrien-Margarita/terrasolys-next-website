@@ -41,7 +41,7 @@ const solutions = [
   },
   {
     label: "Centrale au sol",
-    href: "/services/centrale-sol-photovoltaiques",
+    href: "/services/centrale-sol-photovoltaïque",
     title: "Centrales solaires au sol",
     description:
       "Valoriser un foncier adapté grâce à une implantation solaire étudiée selon le terrain et les contraintes d'exploitation.",

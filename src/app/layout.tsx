@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     template: "%s | Enervia",
   },
   description:
-    "Enervia accompagne les projets photovoltaïques professionnels : bâtiments agricoles, toitures solaires, ombrières photovoltaïques et panneaux solaires au sol.",
+    "Enervia accompagne les projets photovoltaïques professionnels : bâtiments agricoles, toitures solaires, ombrières photovoltaïques et centrales solaires au sol.",
   keywords: [
     "bâtiment agricole photovoltaïque",
     "construction bâtiment agricole",
@@ -37,6 +37,7 @@ export const metadata: Metadata = {
     "toiture photovoltaïque agricole",
     "ombrière photovoltaïque",
     "rénovation toiture photovoltaïque",
+    "centrale photovoltaïque au sol",
     "panneaux sol photovoltaïques",
     "centrale photovoltaïque agricole",
     "Enervia",

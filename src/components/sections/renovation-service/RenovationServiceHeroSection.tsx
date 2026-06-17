@@ -84,8 +84,8 @@ export default function RenovationServiceHeroSection() {
         aria-hidden="true"
         className="absolute inset-0 h-full w-full object-cover opacity-70"
       />
-      <div className="absolute inset-0 bg-cyprus/58" />
-      <div className="absolute inset-0 bg-gradient-to-r from-cyprus via-cyprus/74 to-cyprus/18" />
+      <div className="absolute inset-0 bg-cyprus/46" />
+      <div className="absolute inset-0 bg-gradient-to-r from-cyprus/55 via-cyprus/40 to-cyprus/20" />
       <div className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-cyprus to-transparent" />
 
       <div className="relative z-10 mx-auto grid w-[1524px] max-w-full gap-8 lg:grid-cols-[minmax(0,0.92fr)_minmax(390px,0.42fr)] lg:items-end lg:gap-16">
@@ -101,10 +101,10 @@ export default function RenovationServiceHeroSection() {
             data-renovation-kicker
             className="mb-4 text-[14px] font-medium uppercase tracking-[0.2em] text-primary"
           >
-            Rénovation toiture photovoltaïque agricole
+            Rénovation toiture photovoltaïque et désamiantage
           </p>
           <h1 className="max-w-[1120px] text-[clamp(44px,6.3vw,116px)] font-semibold leading-[1.01] tracking-[clamp(-0.7px,-0.045vw,-0.25px)]">
-            {["Rénover votre", "toiture agricole"].map((line) => (
+            {["Rénover votre", "toiture existante"].map((line) => (
               <span
                 key={line}
                 data-renovation-title-line
@@ -124,9 +124,9 @@ export default function RenovationServiceHeroSection() {
             data-renovation-hero-copy
             className="mt-5 max-w-[760px] text-[clamp(18px,1.35vw,25px)] leading-[1.38] text-white/76"
           >
-            Enervia accompagne les exploitations agricoles dans la rénovation de
-            toitures existantes, pour sécuriser le bâtiment et préparer une
-            production photovoltaïque durable.
+            Enervia accompagne la rénovation, la remise à neuf et le
+            désamiantage de toitures de bâtiments professionnels pour préparer
+            une production photovoltaïque durable.
           </p>
           <div
             data-renovation-hero-copy
@@ -148,10 +148,10 @@ export default function RenovationServiceHeroSection() {
           className="rounded-[18px] border border-white/16 bg-white/10 p-5 backdrop-blur-md md:p-6"
         >
           <p className="text-[14px] font-semibold uppercase tracking-[0.16em] text-primary">
-            Projet agricole Enervia
+            Projet toiture Enervia
           </p>
           <p className="mt-4 text-[clamp(24px,2.2vw,36px)] font-semibold leading-[1] tracking-[-0.045em]">
-            Une toiture rénovée doit protéger le bâtiment avant de produire.
+            Une toiture rénovée doit protéger, sécuriser et produire.
           </p>
           <div className="mt-5 grid gap-2">
             {proofItems.map((item) => (

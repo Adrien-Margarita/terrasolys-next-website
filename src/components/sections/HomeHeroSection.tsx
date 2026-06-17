@@ -66,7 +66,7 @@ export default function HomeHeroSection() {
           className="size-full object-cover object-center origin-top"
         />
       </div>
-      <div className="absolute top-0 left-0 size-full bg-gradient-to-b from-cyprus/55 via-cyprus/40 to-cyprus/20" />
+      <div className="absolute top-0 left-0 size-full bg-gradient-to-b from-cyprus/45 via-cyprus/30 to-cyprus/20" />
       <div className="relative mb-[28px] md:mb-[52px] w-[1524px] max-w-full">
         <Title
           as="h1"

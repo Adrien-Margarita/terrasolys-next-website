@@ -83,8 +83,8 @@ export default function ConstructionServiceUseCasesSection() {
             className="text-[clamp(19px,1.35vw,25px)] leading-[1.42] text-white/70"
           >
             Un bâtiment agricole photovoltaïque doit répondre à vos usages avant
-            de produire de l'énergie : stockage, élevage, circulation, hauteur
-            utile et évolution de l'exploitation guident la conception.
+            de produire de l&apos;énergie : stockage, élevage, circulation, hauteur
+            utile et évolution de l&apos;exploitation guident la conception.
           </p>
         </div>
         <div className="mt-12 grid gap-4 md:grid-cols-3">

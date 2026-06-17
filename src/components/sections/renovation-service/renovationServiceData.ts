@@ -1,96 +1,96 @@
 export const proofItems = [
-  { value: "40", label: "personnes mobilisables" },
-  { value: "100%", label: "toiture étudiée sur mesure" },
+  { value: "40", label: "personnes mobilisables selon le chantier" },
+  { value: "100%", label: "toiture diagnostiquée avant projet" },
   { value: "1", label: "interlocuteur unique" },
 ];
 
 export const useCases = [
   {
-    title: "Couverture vieillissante",
-    text: "Bac acier, fibrociment, infiltrations ou couverture fatiguée : la rénovation permet de sécuriser le bâtiment agricole existant.",
+    title: "Couverture vieillissante ou amiantée",
+    text: "Bac acier fatigué, fibrociment, amiante, infiltrations ou couverture dégradée : la rénovation permet de sécuriser le bâtiment avant toute valorisation solaire.",
   },
   {
-    title: "Bâtiment à valoriser",
-    text: "Une toiture agricole rénovée peut devenir un support photovoltaïque durable, utile à l'exploitation et à la production d'énergie.",
+    title: "Bâtiment professionnel à valoriser",
+    text: "Hangar, bâtiment agricole, entrepôt, atelier, local technique ou bâtiment industriel peuvent devenir des supports photovoltaïques après remise à niveau de la toiture.",
   },
   {
-    title: "Exploitation en activité",
-    text: "La rénovation doit tenir compte du quotidien agricole : accès, stockage, circulation, sécurité et continuité d'usage.",
+    title: "Site en activité",
+    text: "Le chantier doit tenir compte de l'exploitation du site : accès, sécurité, stockage, circulation, continuité d'usage et coordination des intervenants.",
   },
 ];
 
 export const designPillars = [
-  "Diagnostic de la couverture existante",
-  "Sécurisation du bâtiment agricole",
-  "Toiture adaptée au photovoltaïque",
+  "Diagnostic de toiture existante",
+  "Désamiantage et dépose encadrés",
+  "Remise à neuf de la couverture",
+  "Toiture compatible photovoltaïque",
   "Étude de structure et de faisabilité",
-  "Accompagnement administratif",
-  "Valorisation durable du patrimoine",
+  "Accompagnement technique et administratif",
 ];
 
 export const processSteps = [
   {
     number: "01",
-    title: "Diagnostic de toiture",
-    text: "Enervia analyse l'état de la couverture, la structure, les usages du bâtiment et les contraintes du site agricole.",
+    title: "Diagnostic de couverture",
+    text: "Enervia analyse l'état de la toiture, les matériaux en place, la structure, les accès, les usages du bâtiment et les contraintes du site.",
   },
   {
     number: "02",
-    title: "Faisabilité photovoltaïque",
-    text: "Orientation, surface disponible, raccordement, ombrages et potentiel solaire sont étudiés pour cadrer un projet réaliste.",
+    title: "Désamiantage et sécurisation",
+    text: "Lorsque la toiture contient de l'amiante ou du fibrociment à traiter, le projet intègre la dépose, la gestion réglementaire et la sécurisation du chantier.",
   },
   {
     number: "03",
     title: "Solution de rénovation",
-    text: "La rénovation de toiture est pensée pour protéger le bâtiment et préparer un support cohérent pour l'installation solaire.",
+    text: "La couverture est repensée pour protéger durablement le bâtiment, restaurer l'étanchéité et préparer un support cohérent pour le photovoltaïque.",
   },
   {
     number: "04",
-    title: "Montage du projet",
-    text: "Les étapes techniques, administratives et partenaires sont coordonnées pour faire avancer la rénovation avec clarté.",
+    title: "Faisabilité solaire",
+    text: "Orientation, surface disponible, structure, ombrages, raccordement et potentiel de production sont étudiés pour cadrer un projet photovoltaïque réaliste.",
   },
   {
     number: "05",
-    title: "Rénovation et mise en service",
-    text: "Du chantier à la production, Enervia accompagne la transformation d'une toiture agricole en surface photovoltaïque.",
+    title: "Chantier et mise en service",
+    text: "Du chantier de rénovation à l'installation solaire, Enervia accompagne la transformation d'une toiture vieillissante en surface productive.",
   },
 ];
 
 export const projectChecks = [
   {
-    title: "L'état réel de la couverture",
-    text: "Avant tout projet solaire, la toiture agricole doit être étudiée : matériaux, étanchéité, structure, sécurité et capacité d'accueil.",
+    title: "La nature de la couverture",
+    text: "Avant toute installation solaire, il faut identifier les matériaux : bac acier, fibrociment, plaques amiantées, étanchéité, vétusté et capacité d'accueil.",
+  },
+  {
+    title: "Le parcours de désamiantage",
+    text: "Si la toiture contient de l'amiante, la dépose doit être anticipée avec des intervenants habilités, une gestion réglementaire adaptée et un chantier sécurisé.",
   },
   {
     title: "La compatibilité photovoltaïque",
-    text: "Surface, orientation, inclinaison, ombres et raccordement influencent directement la faisabilité d'une toiture photovoltaïque agricole.",
-  },
-  {
-    title: "La continuité de l'exploitation",
-    text: "Une rénovation réussie tient compte de l'activité agricole pendant le chantier et de l'usage futur du bâtiment.",
+    text: "Surface, orientation, inclinaison, ombres, structure et raccordement influencent directement la faisabilité d'une toiture photovoltaïque.",
   },
 ];
 
 export const renovationServiceFaqItems = [
   {
-    question: "Pourquoi rénover une toiture agricole avant d'installer du photovoltaïque ?",
+    question: "Pourquoi rénover une toiture avant d'installer du photovoltaïque ?",
     answer:
-      "Une toiture vieillissante peut fragiliser le bâtiment et compromettre l'installation solaire. La rénovation permet de sécuriser la couverture avant de la valoriser par le photovoltaïque.",
+      "Une toiture vieillissante, dégradée ou insuffisamment étanche peut fragiliser le bâtiment et compromettre l'installation solaire. La rénovation permet de sécuriser la couverture avant de la valoriser par le photovoltaïque.",
   },
   {
-    question: "Qu'est-ce qu'une rénovation de toiture photovoltaïque agricole ?",
+    question: "Qu'est-ce qu'une rénovation de toiture photovoltaïque ?",
     answer:
-      "C'est un projet qui associe la remise en état d'une toiture agricole existante et l'intégration d'une installation solaire adaptée à la structure et aux usages du bâtiment.",
+      "C'est un projet qui associe la remise en état d'une toiture existante, la sécurisation du bâtiment et l'intégration d'une installation solaire adaptée à la structure, aux usages et au raccordement.",
   },
   {
-    question: "Peut-on installer des panneaux solaires sur une toiture agricole existante ?",
+    question: "Le désamiantage peut-il être intégré au projet de toiture photovoltaïque ?",
     answer:
-      "Oui, si la structure, la couverture, l'orientation, la surface disponible et le raccordement le permettent. Une étude préalable est nécessaire pour valider la faisabilité.",
+      "Oui. Lorsqu'une toiture contient de l'amiante ou du fibrociment amianté, le projet peut intégrer la dépose, le traitement réglementaire et la remise à neuf de la couverture avant l'installation photovoltaïque.",
   },
   {
-    question: "Quels bâtiments agricoles peuvent être concernés ?",
+    question: "Quels bâtiments peuvent être concernés ?",
     answer:
-      "Les bâtiments de stockage, hangars agricoles, bâtiments d'élevage, ateliers ou abris de matériel peuvent être étudiés selon leur état, leur usage et leur potentiel solaire.",
+      "Les hangars, bâtiments agricoles, entrepôts, ateliers, bâtiments industriels, locaux techniques et bâtiments professionnels peuvent être étudiés selon leur état, leur usage et leur potentiel solaire.",
   },
   {
     question: "La production solaire peut-elle financer une rénovation de toiture ?",
@@ -98,13 +98,13 @@ export const renovationServiceFaqItems = [
       "La production photovoltaïque peut contribuer à l'équilibre économique du projet. Le montage dépend de la surface, de la puissance installable, du raccordement et des conditions du site.",
   },
   {
-    question: "Enervia intervient-il sur les toitures en fibrociment ?",
+    question: "Enervia intervient-il sur les toitures en fibrociment ou amiantées ?",
     answer:
-      "Les toitures en fibrociment peuvent être étudiées dans le cadre d'un diagnostic. La solution dépend de l'état du bâtiment, des contraintes réglementaires et du projet photovoltaïque.",
+      "Les toitures en fibrociment ou susceptibles de contenir de l'amiante peuvent être étudiées dans le cadre d'un diagnostic. La solution dépend de l'état du bâtiment, des contraintes réglementaires, de la dépose à prévoir et du projet photovoltaïque.",
   },
   {
-    question: "Combien de temps prend une rénovation de toiture agricole photovoltaïque ?",
+    question: "Combien de temps prend une rénovation de toiture photovoltaïque ?",
     answer:
-      "La durée dépend du diagnostic, des études, des autorisations, du raccordement, de la préparation du chantier et de la surface à rénover.",
+      "La durée dépend du diagnostic, de la présence éventuelle d'amiante, des études, des autorisations, du raccordement, de la préparation du chantier et de la surface à rénover.",
   },
 ];

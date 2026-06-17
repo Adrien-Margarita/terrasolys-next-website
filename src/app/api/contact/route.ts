@@ -9,7 +9,7 @@ const PROJECT_TYPES = new Set([
   "Construction",
   "Rénovation toiture",
   "Ombrière",
-  "Panneaux au sol",
+  "Centrale au sol",
   "Autre",
 ]);
 
