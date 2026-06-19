@@ -1,4 +1,3 @@
-import FinalCtaSection from "@/components/sections/FinalCtaSection";
 import PanneauxSolServiceDesignSection from "@/components/sections/panneaux-sol-service/RenovationServiceDesignSection";
 import PanneauxSolServiceFaqSection from "@/components/sections/panneaux-sol-service/RenovationServiceFaqSection";
 import PanneauxSolServiceHeroSection from "@/components/sections/panneaux-sol-service/RenovationServiceHeroSection";
@@ -6,6 +5,7 @@ import PanneauxSolServiceProcessSection from "@/components/sections/panneaux-sol
 import PanneauxSolServiceReadinessSection from "@/components/sections/panneaux-sol-service/RenovationServiceReadinessSection";
 import PanneauxSolServiceUseCasesSection from "@/components/sections/panneaux-sol-service/RenovationServiceUseCasesSection";
 import ServiceImageGallerySection from "@/components/sections/service-gallery/ServiceImageGallerySection";
+import ServiceContactSection from "@/components/sections/service-contact/ServiceContactSection";
 import abrisPrairie from "@/app/images/abris-de-prairie.webp";
 import champsSolaires from "@/app/images/champs-solaires.webp";
 
@@ -36,12 +36,14 @@ export default function PanneauxSolServicePage() {
       <PanneauxSolServiceProcessSection />
       <PanneauxSolServiceReadinessSection />
       <PanneauxSolServiceFaqSection />
-      <FinalCtaSection
+      <ServiceContactSection
         kicker="Qualifier votre foncier"
-        titleFirstLine="Parlons de votre"
-        titleSecondLine="terrain"
-        titleHighlight="solaire"
+        projectType="Centrale au sol"
+        serviceLabel="Centrale photovoltaïque au sol"
+        title="Parlons de votre"
+        highlight="terrain solaire"
         copy="Terrain compatible, friche, délaissé, zone technique ou foncier à valoriser : Enervia vous aide à vérifier la faisabilité, l'implantation, le raccordement et le montage d'une centrale photovoltaïque au sol."
+        messagePlaceholder="Nature du terrain, surface approximative, accès, usage actuel, contraintes connues ou raccordement..."
       />
     </>
   );

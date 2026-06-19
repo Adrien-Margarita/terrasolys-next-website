@@ -4,7 +4,7 @@
       "id": "breville-sur-mer",
       "name": "Siège commercial",
       "city": "Bréville-sur-Mer",
-      "address": "50290 Bréville-sur-Mer",
+      "address": "Bréville-sur-Mer (50290)",
       "department": "Manche",
       "coordinates": {
         "lat": 48.865,
@@ -16,7 +16,7 @@
       "id": "carqueiranne",
       "name": "Direction commerciale",
       "city": "Carqueiranne",
-      "address": "83320 Carqueiranne",
+      "address": "Carqueiranne (83320)",
       "department": "Var",
       "coordinates": {
         "lat": 43.095,
@@ -62,18 +62,18 @@
       "base": "Puget-sur-Argens",
       "department": "Var · 83",
       "coordinates": {
-        "lat": 43.450001,
-        "lng": 6.683330
+        "lat": 43.45,
+        "lng": 6.68333
       }
     },
-        {
-      "id": "commercial-83-Toulon",
+    {
+      "id": "commercial-83-toulon",
       "name": "Référent équestre",
       "base": "Toulon",
       "department": "Var · 83",
       "coordinates": {
-        "lat": 43.450001,
-        "lng": 6.683330
+        "lat": 43.1242,
+        "lng": 5.928
       }
     },
     {
@@ -110,7 +110,7 @@
       "id": "commercial-10",
       "name": "Référent commercial",
       "base": "Troyes",
-      "department": "Aube · 10 ",
+      "department": "Aube · 10",
       "coordinates": {
         "lat": 48.2973,
         "lng": 4.0744

@@ -10,6 +10,7 @@ import AboutFinalCtaSection from "@/components/sections/about/AboutFinalCtaSecti
 import AboutHeroSection from "@/components/sections/about/AboutHeroSection";
 import AboutMethodSection from "@/components/sections/about/AboutMethodSection";
 import AboutOrganizationSection from "@/components/sections/about/AboutOrganizationSection";
+import AboutPresenceSection from "@/components/sections/about/AboutPresenceSection";
 import AboutPerspectivesSection from "@/components/sections/about/AboutPerspectivesSection";
 import AboutRiskSection from "@/components/sections/about/AboutRiskSection";
 
@@ -111,6 +112,7 @@ export default function AboutPage() {
       <AboutExpertiseSection />
       <AboutMethodSection />
       <AboutOrganizationSection />
+      <AboutPresenceSection />
       <AboutCapacitySection />
       <AboutRiskSection />
       <AboutAudiencesSection />

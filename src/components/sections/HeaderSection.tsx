@@ -153,13 +153,13 @@ export default function HeaderSection() {
   return (
     <header
       ref={rootRef}
-      className="fixed inset-x-0 top-0 z-50 px-[19px] py-4 md:px-[64px]"
+      className="pointer-events-none fixed inset-x-0 top-0 z-50 px-[19px] py-4 md:px-[64px]"
     >
       <div
         ref={shellRef}
         data-header-shell
         className={[
-          "mx-auto flex h-[68px] max-w-[1524px] items-center justify-between overflow-hidden rounded-full border px-3 transition-colors duration-300 md:px-4",
+          "pointer-events-auto mx-auto flex h-[68px] max-w-[1524px] items-center justify-between overflow-hidden rounded-full border px-3 transition-colors duration-300 md:px-4",
           "border-white/60 bg-white/85 shadow-[0_18px_60px_rgba(11,33,49,0.18)] backdrop-blur-xl",
         ].join(" ")}
       >
@@ -249,7 +249,7 @@ export default function HeaderSection() {
 
       <div
         ref={panelRef}
-        className="mx-auto mt-3 max-w-[1524px] rounded-[24px] border border-white/70 bg-white/92 p-3 opacity-0 shadow-[0_18px_60px_rgba(11,33,49,0.18)] backdrop-blur-xl lg:hidden"
+        className="pointer-events-auto mx-auto mt-3 max-w-[1524px] rounded-[24px] border border-white/70 bg-white/92 p-3 opacity-0 shadow-[0_18px_60px_rgba(11,33,49,0.18)] backdrop-blur-xl lg:hidden"
         style={{ clipPath: "inset(0% 0% 100% 0% round 24px)" }}
       >
         <nav aria-label="Navigation mobile" className="grid gap-1">

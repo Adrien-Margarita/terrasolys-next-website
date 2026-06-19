@@ -87,7 +87,7 @@ export default function ServiceImageGallerySection({
       className="relative overflow-hidden bg-white px-[19px] py-[94px] text-cyprus md:px-[64px] md:py-[124px]"
     >
       <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-cyprus/10" />
-      <div className="mx-auto grid w-[1524px] max-w-full gap-10 lg:grid-cols-[minmax(0,0.44fr)_minmax(0,0.86fr)] lg:items-end lg:gap-16">
+      <div className="mx-auto grid w-[1524px] max-w-full gap-10 lg:grid-cols-[minmax(0,0.44fr)_minmax(0,0.86fr)] lg:items-center lg:gap-16">
         <div>
           <p
             data-service-gallery-kicker
@@ -110,16 +110,13 @@ export default function ServiceImageGallerySection({
         </div>
 
         <div className="grid gap-4 md:grid-cols-2">
-          {images.map((image, index) => (
+          {images.map((image) => (
             <figure
               data-service-gallery-image
               key={image.label}
-              className={[
-                "group relative overflow-hidden rounded-[22px] border border-cyprus/8 bg-mist shadow-[0_22px_70px_rgba(11,33,49,0.09)]",
-                index === 0 ? "md:translate-y-8" : "",
-              ].join(" ")}
+              className="group relative overflow-hidden rounded-[22px] border border-cyprus/8 bg-mist shadow-[0_22px_70px_rgba(11,33,49,0.09)]"
             >
-              <div className="relative aspect-[4/5] overflow-hidden md:aspect-[3/4]">
+              <div className="relative aspect-[4/5] overflow-hidden sm:aspect-[16/12] md:aspect-[4/5] xl:aspect-[16/13]">
                 <Image
                   src={image.src}
                   alt={image.alt}

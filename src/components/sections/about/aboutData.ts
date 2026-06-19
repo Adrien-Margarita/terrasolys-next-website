@@ -52,8 +52,6 @@ export const riskCards = [
   "Suivi administratif centralisé",
 ];
 
-// Les noms du directeur commercial et des membres de l'équipe administrative pourront être ajoutés
-// lorsque les informations client seront validées.
 export const organizationNodes = [
   {
     level: "Direction générale",

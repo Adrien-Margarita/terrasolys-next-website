@@ -4,9 +4,9 @@ import React from "react";
 import dynamic from "next/dynamic";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import presenceData from "./homePresenceData.json";
+import presenceData from "./presence/presenceData.json";
 
-const HomePresenceMap = dynamic(() => import("./HomePresenceMap"), {
+const PresenceMap = dynamic(() => import("./presence/PresenceMap"), {
   ssr: false,
   loading: () => (
     <div className="grid size-full place-items-center bg-cyprus text-[15px] font-semibold text-white/62">
@@ -73,15 +73,6 @@ export default function HomePresenceSection() {
           "-=0.32",
         )
         .from(
-          "[data-presence-map]",
-          {
-            scale: 0.96,
-            opacity: 0,
-            duration: 0.74,
-          },
-          "-=0.34",
-        )
-        .from(
           "[data-presence-card]",
           {
             y: 34,
@@ -134,9 +125,10 @@ export default function HomePresenceSection() {
             data-presence-copy
             className="mt-5 max-w-[640px] text-[clamp(16px,1vw,18px)] leading-[1.42] text-cyprus/68"
           >
-            Enervia pilote ses projets depuis la Manche et le Var, avec une équipe
-            mobile structurée pour intervenir sur l&apos;ensemble des territoires à fort
-            potentiel photovoltaïque.
+            Enervia pilote ses projets depuis la Manche, le Var et son pôle
+            administratif francilien, avec une équipe mobile structurée pour
+            intervenir sur l&apos;ensemble des territoires à fort potentiel
+            photovoltaïque.
           </p>
 
           <div
@@ -181,7 +173,7 @@ export default function HomePresenceSection() {
         >
           <div className="pointer-events-none absolute inset-0 rounded-[28px] ring-1 ring-cyprus/8" />
           <div className="relative h-[420px] overflow-hidden rounded-[22px] bg-cyprus/5 md:h-[500px] xl:h-[calc(100svh-218px)] xl:min-h-[420px] xl:max-h-[620px]">
-            <HomePresenceMap />
+            <PresenceMap />
             <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-cyprus/20 to-transparent" />
           </div>
         </div>

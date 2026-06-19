@@ -1,4 +1,3 @@
-import FinalCtaSection from "@/components/sections/FinalCtaSection";
 import RenovationServiceDesignSection from "@/components/sections/renovation-service/RenovationServiceDesignSection";
 import RenovationServiceFaqSection from "@/components/sections/renovation-service/RenovationServiceFaqSection";
 import RenovationServiceHeroSection from "@/components/sections/renovation-service/RenovationServiceHeroSection";
@@ -6,6 +5,7 @@ import RenovationServiceProcessSection from "@/components/sections/renovation-se
 import RenovationServiceReadinessSection from "@/components/sections/renovation-service/RenovationServiceReadinessSection";
 import RenovationServiceUseCasesSection from "@/components/sections/renovation-service/RenovationServiceUseCasesSection";
 import ServiceImageGallerySection from "@/components/sections/service-gallery/ServiceImageGallerySection";
+import ServiceContactSection from "@/components/sections/service-contact/ServiceContactSection";
 import batimentAgricolePhotovoltaique from "@/app/images/batiment-agricole-photovoltaique.webp";
 import renovationToiture from "@/app/images/renovation-toiture.webp";
 
@@ -36,12 +36,14 @@ export default function RenovationServicePage() {
       <RenovationServiceProcessSection />
       <RenovationServiceReadinessSection />
       <RenovationServiceFaqSection />
-      <FinalCtaSection
+      <ServiceContactSection
         kicker="Lancer une étude"
-        titleFirstLine="Parlons de votre"
-        titleSecondLine="toiture"
-        titleHighlight="solaire"
+        projectType="Rénovation toiture"
+        serviceLabel="Rénovation de toiture photovoltaïque"
+        title="Parlons de votre"
+        highlight="toiture solaire"
         copy="Vous envisagez une rénovation de toiture photovoltaïque, une remise à neuf de couverture ou un désamiantage avant installation solaire ? Enervia vous aide à vérifier l'état du bâtiment, la faisabilité solaire et les prochaines étapes du projet."
+        messagePlaceholder="État de la toiture, présence éventuelle d'amiante/fibrociment, surface approximative, localisation..."
       />
     </>
   );

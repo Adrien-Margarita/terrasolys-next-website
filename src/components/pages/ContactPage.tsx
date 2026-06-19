@@ -2,11 +2,11 @@
 
 import React from "react";
 import Image from "next/image";
-import Script from "next/script";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import batimentAgricolePhotovoltaique from "@/app/images/batiment-agricole-photovoltaique.webp";
 import logoEnerviaFull from "@/app/images/logo-enervia-full.webp";
+import CloudflareTurnstile from "@/components/forms/CloudflareTurnstile";
 
 const projectTypes = [
   "Construction",
@@ -47,6 +47,7 @@ export default function ContactPage() {
   const [formStatus, setFormStatus] = React.useState<FormStatus>("idle");
   const [formMessage, setFormMessage] = React.useState("");
   const [turnstileToken, setTurnstileToken] = React.useState("");
+  const [turnstileResetKey, setTurnstileResetKey] = React.useState(0);
 
   React.useLayoutEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
@@ -187,20 +188,10 @@ export default function ContactPage() {
     return () => context.revert();
   }, []);
 
-  React.useEffect(() => {
-    window.enerviaTurnstileSuccess = (token: string) => {
-      setTurnstileToken(token);
-    };
-
-    window.enerviaTurnstileExpired = () => {
-      setTurnstileToken("");
-    };
-
-    return () => {
-      delete window.enerviaTurnstileSuccess;
-      delete window.enerviaTurnstileExpired;
-    };
-  }, []);
+  const resetCaptcha = () => {
+    setTurnstileToken("");
+    setTurnstileResetKey((current) => current + 1);
+  };
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -235,13 +226,11 @@ export default function ContactPage() {
       }
 
       form.reset();
-      setTurnstileToken("");
-      window.turnstile?.reset();
+      resetCaptcha();
       setFormStatus("success");
       setFormMessage("Votre demande a bien été envoyée. Nous revenons vers vous rapidement.");
     } catch (error) {
-      setTurnstileToken("");
-      window.turnstile?.reset();
+      resetCaptcha();
       setFormStatus("error");
       setFormMessage(
         error instanceof Error
@@ -253,12 +242,6 @@ export default function ContactPage() {
 
   return (
     <main ref={rootRef} className="bg-cyprus text-white">
-      {turnstileSiteKey ? (
-        <Script
-          src="https://challenges.cloudflare.com/turnstile/v0/api.js"
-          strategy="afterInteractive"
-        />
-      ) : null}
       <section className="relative min-h-[100svh] overflow-hidden px-[19px] pb-[64px] pt-[128px] md:px-[44px] md:pb-[84px] md:pt-[144px] xl:min-h-[100svh] xl:overflow-visible xl:px-[64px] xl:pb-8 xl:pt-24">
         <video
           data-contact-video
@@ -418,21 +401,11 @@ export default function ContactPage() {
             </div>
 
             <div className="mt-3 min-h-[65px]">
-              {turnstileSiteKey ? (
-                <div
-                  className="cf-turnstile"
-                  data-sitekey={turnstileSiteKey}
-                  data-theme="light"
-                  data-size="normal"
-                  data-callback="enerviaTurnstileSuccess"
-                  data-expired-callback="enerviaTurnstileExpired"
-                  data-error-callback="enerviaTurnstileExpired"
-                />
-              ) : (
-                <p className="rounded-[10px] bg-amber-50 px-3 py-2 text-[13px] leading-[1.35] text-amber-800">
-                  Protection anti-spam à configurer avant mise en ligne.
-                </p>
-              )}
+              <CloudflareTurnstile
+                siteKey={turnstileSiteKey}
+                resetKey={turnstileResetKey}
+                onVerify={setTurnstileToken}
+              />
             </div>
 
             <div className="mt-3 flex flex-col gap-4 border-t border-cyprus/10 pt-3 sm:flex-row sm:items-center sm:justify-between">
