@@ -16,25 +16,13 @@
       "id": "carqueiranne",
       "name": "Direction commerciale",
       "city": "Carqueiranne",
-      "address": "8 avenue Victoire Mangot, 83320 Carqueiranne",
+      "address": "83320 Carqueiranne",
       "department": "Var",
       "coordinates": {
         "lat": 43.095,
         "lng": 6.073
       },
       "role": "Direction commerciale"
-    },
-    {
-      "id": "Evry",
-      "name": "Pôle administratif",
-      "city": "Evry",
-      "address": "91000 Evry",
-      "department": "Val-de-Marne",
-      "coordinates": {
-        "lat": 48.629,
-        "lng": 2.441
-      },
-      "role": "Pôle administratif"
     }
   ],
   "salesRepresentatives": [

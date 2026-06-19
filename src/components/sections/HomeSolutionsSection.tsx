@@ -316,7 +316,7 @@ export default function HomeSolutionsSection() {
                 data-solutions-title-line
                 className="relative block overflow-hidden pb-[0.08em]"
               >
-                <span className="block">S'adapter à vos</span>
+                <span className="block">S&apos;adapter à vos</span>
               </span>
               <span
                 data-solutions-title-line

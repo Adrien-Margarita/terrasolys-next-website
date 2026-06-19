@@ -26,13 +26,23 @@ export function LocomotiveScrollProvider({
   });
 
   React.useEffect(() => {
-    setLocomotiveScrollContextValue({
-      locomotive: new LocomotiveScroll({
-        lenisOptions: {
-          duration: 3
-        }
-      })
+    let isMounted = true;
+    const locomotive = new LocomotiveScroll({
+      lenisOptions: {
+        duration: 3
+      }
     });
+
+    window.setTimeout(() => {
+      if (isMounted) {
+        setLocomotiveScrollContextValue({ locomotive });
+      }
+    }, 0);
+
+    return () => {
+      isMounted = false;
+      locomotive.destroy();
+    };
   }, []);
   React.useEffect(() => {
     locomotiveScrollContextValue.locomotive?.scrollTo(0, {
