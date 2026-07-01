@@ -40,7 +40,7 @@ export const processSteps = [
 // taux de transformation ou taille moyenne des projets.
 export const keyFigures = [
   { value: "25 à 30", unit: "MWc / mois", label: "Volume potentiel de projets étudiés" },
-  { value: "300 à 360", unit: "MWc / an", label: "Projection annuelle provisoire" },
+  { value: "300 à 360", unit: "MWc / an", label: "Projection annuelle de projets" },
   { value: "4", unit: "solutions", label: "Bâtiment, toiture, ombrière, centrale au sol" },
   { value: "Structurée", unit: "équipe", label: "Organisation commerciale et administrative" },
 ];

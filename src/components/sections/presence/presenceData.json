@@ -4,7 +4,7 @@
       "id": "breville-sur-mer",
       "name": "Siège commercial",
       "city": "Bréville-sur-Mer",
-      "address": "Bréville-sur-Mer (50290)",
+      "address": "15 rue Patrouillard, 50290 Bréville-sur-Mer",
       "department": "Manche",
       "coordinates": {
         "lat": 48.865,
@@ -16,7 +16,7 @@
       "id": "carqueiranne",
       "name": "Direction commerciale",
       "city": "Carqueiranne",
-      "address": "Carqueiranne (83320)",
+      "address": "8 avenue Victoire Mangot, 83320 Carqueiranne",
       "department": "Var",
       "coordinates": {
         "lat": 43.095,
@@ -139,11 +139,11 @@
     {
       "id": "commercial-56",
       "name": "Référent commercial",
-      "base": "Lorient",
+      "base": "Surzur",
       "department": "Morbihan · 56",
       "coordinates": {
-        "lat": 47.7482,
-        "lng": -3.3702
+        "lat": 47.5787,
+        "lng": -2.6285
       }
     },
     {
@@ -159,11 +159,71 @@
     {
       "id": "commercial-30",
       "name": "Référent commercial",
-      "base": "Nîmes",
+      "base": "Redessan",
       "department": "Gard · 30",
       "coordinates": {
-        "lat": 43.8367,
-        "lng": 4.3601
+        "lat": 43.8327,
+        "lng": 4.4961
+      }
+    },
+    {
+      "id": "commercial-59",
+      "name": "Référent commercial",
+      "base": "Seclin",
+      "department": "Nord · 59",
+      "coordinates": {
+        "lat": 50.5487,
+        "lng": 3.0273
+      }
+    },
+    {
+      "id": "commercial-33",
+      "name": "Référent commercial",
+      "base": "Carbon-Blanc",
+      "department": "Gironde · 33",
+      "coordinates": {
+        "lat": 44.8952,
+        "lng": -0.5029
+      }
+    },
+    {
+      "id": "commercial-19",
+      "name": "Référent commercial",
+      "base": "Estivaux",
+      "department": "Corrèze · 19",
+      "coordinates": {
+        "lat": 45.314,
+        "lng": 1.462
+      }
+    },
+    {
+      "id": "commercial-66",
+      "name": "Référent commercial",
+      "base": "Perpignan",
+      "department": "Pyrénées-Orientales · 66",
+      "coordinates": {
+        "lat": 42.6887,
+        "lng": 2.8948
+      }
+    },
+    {
+      "id": "commercial-73",
+      "name": "Référent commercial",
+      "base": "Beaufort",
+      "department": "Savoie · 73",
+      "coordinates": {
+        "lat": 45.7175,
+        "lng": 6.5749
+      }
+    },
+    {
+      "id": "commercial-38",
+      "name": "Référent commercial",
+      "base": "Poliénas",
+      "department": "Isère · 38",
+      "coordinates": {
+        "lat": 45.248,
+        "lng": 5.469
       }
     }
   ]

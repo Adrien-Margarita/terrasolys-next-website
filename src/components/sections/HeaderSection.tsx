@@ -4,6 +4,7 @@ import React from "react";
 import gsap from "gsap";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import logoEnervia from "@/app/images/logo-enervia.webp";
 
 const navigation = [
@@ -20,8 +21,15 @@ export default function HeaderSection() {
   const navRef = React.useRef<HTMLElement>(null);
   const ctaRef = React.useRef<HTMLAnchorElement>(null);
   const panelRef = React.useRef<HTMLDivElement>(null);
+  const pathname = usePathname();
   const [isScrolled, setIsScrolled] = React.useState(false);
   const [isOpen, setIsOpen] = React.useState(false);
+
+  React.useEffect(() => {
+    const timeout = window.setTimeout(() => setIsOpen(false), 0);
+
+    return () => window.clearTimeout(timeout);
+  }, [pathname]);
 
   React.useEffect(() => {
     const updateHeader = () => setIsScrolled(window.scrollY > 12);
