@@ -2,9 +2,9 @@
   "offices": [
     {
       "id": "breville-sur-mer",
-      "name": "Siège commercial",
+      "name": "Direction générale",
       "city": "Bréville-sur-Mer",
-      "address": "15 rue Patrouillard, 50290 Bréville-sur-Mer",
+      "address": "50290 Bréville-sur-Mer",
       "department": "Manche",
       "coordinates": {
         "lat": 48.865,
@@ -16,7 +16,7 @@
       "id": "carqueiranne",
       "name": "Direction commerciale",
       "city": "Carqueiranne",
-      "address": "8 avenue Victoire Mangot, 83320 Carqueiranne",
+      "address": "83320 Carqueiranne",
       "department": "Var",
       "coordinates": {
         "lat": 43.095,
